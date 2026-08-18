@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.GridFight;
 [Opcode(CmdIds.GridFightEquipDressCsReq)]
 public class HandlerGridFightEquipDressCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>GridFightEquipDressCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = GridFightEquipDressCsReq.Parser.ParseFrom(data);

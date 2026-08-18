@@ -26,6 +26,9 @@ public class SceneInstance
 {
     #region Scene Details
 
+    /// <summary>
+    /// 获取 <c>NearestSpring</c>。
+    /// </summary>
     public EntityProp? GetNearestSpring(long minDistSq)
     {
         EntityProp? spring = null;
@@ -50,6 +53,9 @@ public class SceneInstance
 
     #region Serialization
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public SceneInfo ToProto()
     {
         SceneInfo sceneInfo = new()
@@ -198,6 +204,9 @@ public class SceneInstance
 
     public Dictionary<int, EntitySummonUnit> SummonUnit { get; set; } = [];
 
+    /// <summary>
+    /// 初始化 <c>SceneInstance</c> 实例。
+    /// </summary>
     public SceneInstance(PlayerInstance player, MazePlaneExcel excel, int floorId, int entryId)
     {
         Player = player;
@@ -282,6 +291,9 @@ public class SceneInstance
 
     #region Scene Actions
 
+    /// <summary>
+    /// 更新 <c>GroupProperty</c>。
+    /// </summary>
     public async ValueTask<GroupPropertyRefreshData> UpdateGroupProperty(int groupId, string name, int value,
         bool callEvent = true)
     {
@@ -321,6 +333,9 @@ public class SceneInstance
         return res;
     }
 
+    /// <summary>
+    /// 更新 <c>FloorSavedValue</c>。
+    /// </summary>
     public async ValueTask UpdateFloorSavedValue(string name, int value)
     {
         if (!Player.SceneData!.FloorSavedData.TryGetValue(FloorId, out var floorSavedData))
@@ -337,11 +352,17 @@ public class SceneInstance
         await Player.MissionManager!.HandleFinishType(MissionFinishTypeEnum.FloorSavedValue);
     }
 
+    /// <summary>
+    /// 获取 <c>FloorSavedValue</c>。
+    /// </summary>
     public int GetFloorSavedValue(string name)
     {
         return Player.SceneData!.GetFloorSavedValue(FloorId, name);
     }
 
+    /// <summary>
+    /// 获取 <c>GroupProperty</c>。
+    /// </summary>
     public int GetGroupProperty(int groupId, string name)
     {
         if (!Player.SceneData!.GroupPropertyData.TryGetValue(FloorId, out var groupData))
@@ -365,6 +386,9 @@ public class SceneInstance
         return oldValue;
     }
 
+    /// <summary>
+    /// 同步 <c>Lineup</c>。
+    /// </summary>
     public async ValueTask SyncLineup(bool notSendPacket = false)
     {
         var oldAvatarInfo = AvatarInfo.Values.ToList();
@@ -424,11 +448,17 @@ public class SceneInstance
             await Player.SendPacket(new PacketSceneGroupRefreshScNotify(Player, addAvatar, removeAvatar));
     }
 
+    /// <summary>
+    /// 同步 <c>GroupInfo</c>。
+    /// </summary>
     public void SyncGroupInfo()
     {
         EntityLoader?.SyncEntity();
     }
 
+    /// <summary>
+    /// 处理 <c>UseSkill</c> 事件。
+    /// </summary>
     public async ValueTask OnUseSkill(SceneCastSkillCsReq req)
     {
         foreach (var entity in Entities.Values.OfType<AvatarSceneInfo>())
@@ -447,6 +477,9 @@ public class SceneInstance
         }
     }
 
+    /// <summary>
+    /// 处理 <c>ChangeLeader</c> 事件。
+    /// </summary>
     public async ValueTask OnChangeLeader(int curBaseAvatarId)
     {
         foreach (var entity in Entities.Values.OfType<AvatarSceneInfo>())
@@ -485,6 +518,9 @@ public class SceneInstance
         }
     }
 
+    /// <summary>
+    /// 处理 <c>Destroy</c> 事件。
+    /// </summary>
     public async ValueTask OnDestroy()
     {
         foreach (var value in AvatarInfo.Values) await value.OnDestroyInstance();
@@ -494,11 +530,17 @@ public class SceneInstance
 
     #region Components
 
+    /// <summary>
+    /// 初始化 <c>Components</c>。
+    /// </summary>
     public async ValueTask InitializeComponents()
     {
         foreach (var component in Components) await component.Initialize();
     }
 
+    /// <summary>
+    /// 获取 <c>Component</c>。
+    /// </summary>
     public T? GetComponent<T>() where T : BaseSceneComponent
     {
         return Components.FirstOrDefault(x => x is T) as T;
@@ -508,11 +550,17 @@ public class SceneInstance
 
     #region Entity Management
 
+    /// <summary>
+    /// 添加 <c>Entity</c>。
+    /// </summary>
     public async ValueTask AddEntity(BaseGameEntity entity)
     {
         await AddEntity(entity, IsLoaded);
     }
 
+    /// <summary>
+    /// 添加 <c>Entity</c>。
+    /// </summary>
     public async ValueTask AddEntity(BaseGameEntity entity, bool sendPacket)
     {
         if (entity.EntityId != 0) return;
@@ -522,6 +570,9 @@ public class SceneInstance
         if (sendPacket) await Player.SendPacket(new PacketSceneGroupRefreshScNotify(Player, entity));
     }
 
+    /// <summary>
+    /// 添加 <c>SummonUnitEntity</c>。
+    /// </summary>
     public async ValueTask<Retcode> AddSummonUnitEntity(EntitySummonUnit entity)
     {
         if (entity.EntityId != 0) return Retcode.RetServerInternalError;
@@ -554,11 +605,17 @@ public class SceneInstance
         return Retcode.RetSucc;
     }
 
+    /// <summary>
+    /// 移除 <c>Entity</c>。
+    /// </summary>
     public async ValueTask RemoveEntity(BaseGameEntity monster)
     {
         await RemoveEntity(monster, IsLoaded);
     }
 
+    /// <summary>
+    /// 移除 <c>Entity</c>。
+    /// </summary>
     public async ValueTask RemoveEntity(BaseGameEntity monster, bool sendPacket)
     {
         Entities.Remove(monster.EntityId);
@@ -566,6 +623,9 @@ public class SceneInstance
         if (sendPacket) await Player.SendPacket(new PacketSceneGroupRefreshScNotify(Player, null, monster));
     }
 
+    /// <summary>
+    /// 获取 <c>EntitiesInGroup</c>。
+    /// </summary>
     public List<T> GetEntitiesInGroup<T>(int groupId)
     {
         List<T> entities = [];
@@ -579,6 +639,9 @@ public class SceneInstance
 
     #region SummonUnit
 
+    /// <summary>
+    /// 触发 <c>SummonUnit</c>。
+    /// </summary>
     public async ValueTask<Retcode> TriggerSummonUnit(int entityId, string triggerName, List<uint> targetIds)
     {
         var summonUnit = SummonUnit.Values.FirstOrDefault(x => x.EntityId == entityId);
@@ -658,6 +721,9 @@ public class SceneInstance
         return Retcode.RetSucc;
     }
 
+    /// <summary>
+    /// 移除 <c>SummonUnitById</c>。
+    /// </summary>
     public async ValueTask RemoveSummonUnitById(int summonUnitId)
     {
         var summonUnit = SummonUnit.FirstOrDefault(x => x.Value.SummonUnitId == summonUnitId);
@@ -678,6 +744,9 @@ public class SceneInstance
         }
     }
 
+    /// <summary>
+    /// 处理 <c>EnterStage</c> 事件。
+    /// </summary>
     public async ValueTask OnEnterStage()
     {
         List<BaseGameEntity> removeEntities = [];
@@ -703,6 +772,9 @@ public class SceneInstance
         await Player.SendPacket(new PacketSceneGroupRefreshScNotify(Player, [], removeEntities));
     }
 
+    /// <summary>
+    /// 处理 <c>HeartBeat</c> 事件。
+    /// </summary>
     public async ValueTask OnHeartBeat()
     {
         foreach (var gameEntity in Entities.Values.Clone().Where(x => x is EntityMonster).OfType<EntityMonster>())
@@ -727,6 +799,9 @@ public class SceneInstance
 
 public class AvatarSceneInfo : BaseGameEntity, IGameModifier
 {
+    /// <summary>
+    /// 初始化 <c>AvatarSceneInfo</c> 实例。
+    /// </summary>
     public AvatarSceneInfo(BaseAvatarInfo avatarInfo, AvatarType avatarType, PlayerInstance player)
     {
         AvatarInfo = avatarInfo;
@@ -761,6 +836,9 @@ public class AvatarSceneInfo : BaseGameEntity, IGameModifier
 
     public List<string> Modifiers { get; set; } = [];
 
+    /// <summary>
+    /// 添加 <c>Modifier</c>。
+    /// </summary>
     public async ValueTask AddModifier(string modifierName)
     {
         if (Modifiers.Contains(modifierName)) return;
@@ -791,6 +869,9 @@ public class AvatarSceneInfo : BaseGameEntity, IGameModifier
             });
     }
 
+    /// <summary>
+    /// 移除 <c>Modifier</c>。
+    /// </summary>
     public async ValueTask RemoveModifier(string modifierName)
     {
         if (!Modifiers.Contains(modifierName)) return;
@@ -804,6 +885,9 @@ public class AvatarSceneInfo : BaseGameEntity, IGameModifier
             new SceneCastSkillCsReq());
     }
 
+    /// <summary>
+    /// 添加 <c>Buff</c>。
+    /// </summary>
     public override async ValueTask AddBuff(SceneBuff buff)
     {
         if (!GameData.MazeBuffData.TryGetValue(buff.BuffId * 10 + buff.BuffLevel, out var buffExcel)) return;
@@ -831,6 +915,9 @@ public class AvatarSceneInfo : BaseGameEntity, IGameModifier
         await AddModifier(buffExcel.ModifierName);
     }
 
+    /// <summary>
+    /// 应用 <c>Buff</c>。
+    /// </summary>
     public override async ValueTask ApplyBuff(BattleInstance instance)
     {
         if (BuffList.Count == 0) return;
@@ -849,6 +936,9 @@ public class AvatarSceneInfo : BaseGameEntity, IGameModifier
         BuffList.Clear();
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public override SceneEntityInfo ToProto()
     {
         return new SceneEntityInfo
@@ -867,6 +957,9 @@ public class AvatarSceneInfo : BaseGameEntity, IGameModifier
         };
     }
 
+    /// <summary>
+    /// 移除 <c>Buff</c>。
+    /// </summary>
     public async ValueTask RemoveBuff(int buffId)
     {
         if (!GameData.MazeBuffData.TryGetValue(buffId * 10 + 1, out var buffExcel)) return;
@@ -880,6 +973,9 @@ public class AvatarSceneInfo : BaseGameEntity, IGameModifier
         await RemoveModifier(buffExcel.ModifierName);
     }
 
+    /// <summary>
+    /// 清空 <c>AllBuff</c>。
+    /// </summary>
     public async ValueTask ClearAllBuff()
     {
         if (BuffList.Count == 0) return;
@@ -896,6 +992,9 @@ public class AvatarSceneInfo : BaseGameEntity, IGameModifier
         BuffList.Clear();
     }
 
+    /// <summary>
+    /// 处理 <c>DestroyInstance</c> 事件。
+    /// </summary>
     public async ValueTask OnDestroyInstance()
     {
         foreach (var modifier in Modifiers.ToArray()) await RemoveModifier(modifier);

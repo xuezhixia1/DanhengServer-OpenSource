@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Challenge;
 [Opcode(CmdIds.StartChallengeCsReq)]
 public class HandlerStartChallengeCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>StartChallengeCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = StartChallengeCsReq.Parser.ParseFrom(data);

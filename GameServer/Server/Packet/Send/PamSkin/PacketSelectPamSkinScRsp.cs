@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.PamSkin;
 
 public class PacketSelectPamSkinScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>SelectPamSkinScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketSelectPamSkinScRsp(PlayerInstance player, int prevSkinId) : base(CmdIds.SelectPamSkinScRsp)
     {
         var proto = new SelectPamSkinScRsp

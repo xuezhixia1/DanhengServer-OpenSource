@@ -14,6 +14,9 @@ public class ChessRogueEntityLoader(SceneInstance scene) : SceneEntityLoader(sce
 {
     public ChessRogueInstance instance = scene.Player.ChessRogueManager!.RogueInstance!;
 
+    /// <summary>
+    /// 加载 <c>Entity</c> 数据。
+    /// </summary>
     public override async ValueTask LoadEntity()
     {
         if (Scene.IsLoaded) return;
@@ -30,6 +33,9 @@ public class ChessRogueEntityLoader(SceneInstance scene) : SceneEntityLoader(sce
     }
 
 
+    /// <summary>
+    /// 加载 <c>Npc</c> 数据。
+    /// </summary>
     public override async ValueTask<EntityNpc?> LoadNpc(NpcInfo info, GroupInfo group, bool sendPacket = false)
     {
         if (info.IsClientOnly || info.IsDelete) return null;
@@ -53,6 +59,9 @@ public class ChessRogueEntityLoader(SceneInstance scene) : SceneEntityLoader(sce
         return npc;
     }
 
+    /// <summary>
+    /// 加载 <c>Monster</c> 数据。
+    /// </summary>
     public override async ValueTask<EntityMonster?> LoadMonster(MonsterInfo info, GroupInfo group,
         bool sendPacket = false)
     {
@@ -105,6 +114,9 @@ public class ChessRogueEntityLoader(SceneInstance scene) : SceneEntityLoader(sce
         return entity;
     }
 
+    /// <summary>
+    /// 加载 <c>Prop</c> 数据。
+    /// </summary>
     public override async ValueTask<EntityProp?> LoadProp(PropInfo info, GroupInfo group, bool sendPacket = false)
     {
         GameData.MazePropData.TryGetValue(info.PropID, out var propExcel);

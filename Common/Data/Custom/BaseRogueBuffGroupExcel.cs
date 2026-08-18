@@ -8,6 +8,9 @@ public class BaseRogueBuffGroupExcel : ExcelResource
     [JsonIgnore] public List<BaseRogueBuffExcel> BuffList { get; set; } = [];
     [JsonIgnore] public bool IsLoaded { get; set; }
 
+    /// <summary>
+    /// 获取当前资源的唯一标识。
+    /// </summary>
     public override int GetId()
     {
         return GroupId;

@@ -32,6 +32,9 @@ public static class TournRoomGenerator
     };
 
     #endregion
+    /// <summary>
+    /// 生成 <c>File</c>。
+    /// </summary>
     public static void GenerateFile(string path)
     {
         // get floor info
@@ -130,6 +133,9 @@ public static class TournRoomGenerator
         Logger.GetByClassName().Info($"Generated in {path} Successfully!");
     }
 
+    /// <summary>
+    /// 刷新并写出 <c>Room</c>。
+    /// </summary>
     public static void FlushRoom(int entranceId, int floorId, int areaGroupId, int baseGroupId, List<int> contentGroupIds,
         RogueTournRoomTypeEnum type)
     {

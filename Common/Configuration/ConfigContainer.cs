@@ -19,11 +19,17 @@ public class HttpServerConfig
     public bool UseSSL { get; set; } = false;
     public bool UseFetchRemoteHotfix { get; set; } = false;
 
+    /// <summary>
+    /// 获取 <c>DisplayAddress</c>。
+    /// </summary>
     public string GetDisplayAddress()
     {
         return (UseSSL ? "https" : "http") + "://" + PublicAddress + ":" + Port;
     }
 
+    /// <summary>
+    /// 获取 <c>BindDisplayAddress</c>。
+    /// </summary>
     public string GetBindDisplayAddress()
     {
         return (UseSSL ? "https" : "http") + "://" + BindAddress + ":" + Port;
@@ -46,6 +52,9 @@ public class GameServerConfig
     public string GameServerDescription { get; set; } = "A re-implementation of StarRail server";
     public bool UsePacketEncryption { get; set; } = true;
 
+    /// <summary>
+    /// 获取 <c>DisplayAddress</c>。
+    /// </summary>
     public string GetDisplayAddress()
     {
         return PublicAddress + ":" + Port;
@@ -90,6 +99,9 @@ public class ServerOption
     public int FarmingDropRate { get; set; } = 1;
     public bool UseCache { get; set; } = false; // didnt recommend
 
+    /// <summary>
+    /// 校验 <c>FarmingDropRate</c>。
+    /// </summary>
     public int ValidFarmingDropRate()
     {
         return Math.Max(Math.Min(FarmingDropRate, 999), 1);

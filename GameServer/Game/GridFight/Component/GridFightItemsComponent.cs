@@ -16,6 +16,9 @@ public class GridFightItemsComponent(GridFightInstance inst) : BaseGridFightComp
 
     #region Add & Remove & Craft
 
+    /// <summary>
+    /// 添加 <c>Equipment</c>。
+    /// </summary>
     public async ValueTask<(GridFightEquipmentItemPb?, List<BaseGridFightSyncData>)> AddEquipment(uint equipmentId, GridFightSrc src = GridFightSrc.KGridFightSrcNone, bool sendPacket = true, uint groupId = 0, params uint[] param)
     {
         if (!GameData.GridFightEquipmentData.ContainsKey(equipmentId))
@@ -37,6 +40,9 @@ public class GridFightItemsComponent(GridFightInstance inst) : BaseGridFightComp
         return (info, [syncData]);
     }
 
+    /// <summary>
+    /// 更新 <c>Consumable</c>。
+    /// </summary>
     public async ValueTask<List<BaseGridFightSyncData>> UpdateConsumable(uint consumableId, int count, GridFightSrc src = GridFightSrc.KGridFightSrcNone, bool sendPacket = true, uint groupId = 0, params uint[] param)
     {
         if (!GameData.GridFightConsumablesData.ContainsKey(consumableId) || count == 0)
@@ -91,6 +97,9 @@ public class GridFightItemsComponent(GridFightInstance inst) : BaseGridFightComp
         return [syncData];
     }
 
+    /// <summary>
+    /// 移除 <c>Equipment</c>。
+    /// </summary>
     public async ValueTask<List<BaseGridFightSyncData>> RemoveEquipment(uint uniqueId, GridFightSrc src = GridFightSrc.KGridFightSrcNone, bool sendPacket = true, params uint[] param)
     {
         var existingItem = Data.EquipmentItems.FirstOrDefault(x => x.UniqueId == uniqueId);
@@ -121,6 +130,9 @@ public class GridFightItemsComponent(GridFightInstance inst) : BaseGridFightComp
         return syncDatas;
     }
 
+    /// <summary>
+    /// 制作 <c>Equipment</c>。
+    /// </summary>
     public async ValueTask<List<BaseGridFightSyncData>> CraftEquipment(uint targetEquipId, List<uint> materials)
     {
         List<BaseGridFightSyncData> syncDatas = [];
@@ -157,6 +169,9 @@ public class GridFightItemsComponent(GridFightInstance inst) : BaseGridFightComp
 
     #region Rewards
 
+    /// <summary>
+    /// 领取或取出 <c>Drop</c>。
+    /// </summary>
     public async ValueTask<List<BaseGridFightSyncData>> TakeDrop(List<GridFightDropItemInfo> drops,
         bool sendPacket = false, GridFightSrc src = GridFightSrc.KGridFightSrcNone, uint groupId = 0,
         params uint[] param)
@@ -238,6 +253,9 @@ public class GridFightItemsComponent(GridFightInstance inst) : BaseGridFightComp
         return syncs;
     }
 
+    /// <summary>
+    /// 领取或取出 <c>BasicBonusItems</c>。
+    /// </summary>
     public async ValueTask<(List<BaseGridFightSyncData>, List<GridFightDropItemInfo>)> TakeBasicBonusItems(
         List<GridFightBasicBonusPoolV2Excel> bonuses, GridFightSrc src = GridFightSrc.KGridFightSrcNone, uint groupId = 0, bool sendPacket = true)
     {
@@ -434,6 +452,9 @@ public class GridFightItemsComponent(GridFightInstance inst) : BaseGridFightComp
 
     #region Consumables
 
+    /// <summary>
+    /// 使用 <c>Consumable</c>。
+    /// </summary>
     public async ValueTask<Retcode> UseConsumable(uint itemId, GridFightConsumableTargetInfo target)
     {
         if (!GameData.GridFightConsumablesData.TryGetValue(itemId, out var consumablesExcel)) return Retcode.RetGridFightConfMiss;
@@ -467,6 +488,9 @@ public class GridFightItemsComponent(GridFightInstance inst) : BaseGridFightComp
         return res.Item1;
     }
 
+    /// <summary>
+    /// 处理 <c>RemoveConsumable</c>。
+    /// </summary>
     private async ValueTask<(Retcode, List<BaseGridFightSyncData>)> HandleRemoveConsumable(GridFightConsumableTargetInfo target)
     {
         List<BaseGridFightSyncData> syncs = [];
@@ -495,6 +519,9 @@ public class GridFightItemsComponent(GridFightInstance inst) : BaseGridFightComp
         return (Retcode.RetSucc, syncs);
     }
 
+    /// <summary>
+    /// 处理 <c>RollConsumable</c>。
+    /// </summary>
     private async ValueTask<(Retcode, List<BaseGridFightSyncData>)> HandleRollConsumable(GridFightConsumableTargetInfo target)
     {
         List<BaseGridFightSyncData> syncs = [];
@@ -528,6 +555,9 @@ public class GridFightItemsComponent(GridFightInstance inst) : BaseGridFightComp
         return (Retcode.RetSucc, syncs);
     }
 
+    /// <summary>
+    /// 随机抽取 <c>Equipment</c>。
+    /// </summary>
     private async ValueTask<List<BaseGridFightSyncData>> RollEquipment(uint uniqueId)
     {
         List<BaseGridFightSyncData> syncs = [];
@@ -548,6 +578,9 @@ public class GridFightItemsComponent(GridFightInstance inst) : BaseGridFightComp
         return syncs;
     }
 
+    /// <summary>
+    /// 处理 <c>UpgradeConsumable</c>。
+    /// </summary>
     private async ValueTask<(Retcode, List<BaseGridFightSyncData>)> HandleUpgradeConsumable(GridFightConsumableTargetInfo target)
     {
         List<BaseGridFightSyncData> syncs = [];
@@ -570,6 +603,9 @@ public class GridFightItemsComponent(GridFightInstance inst) : BaseGridFightComp
         return (Retcode.RetSucc, syncs);
     }
 
+    /// <summary>
+    /// 处理 <c>CopyConsumable</c>。
+    /// </summary>
     private async ValueTask<(Retcode, List<BaseGridFightSyncData>)> HandleCopyConsumable(GridFightConsumableTargetInfo target, List<uint> param)
     {
         List<BaseGridFightSyncData> syncs = [];
@@ -602,6 +638,9 @@ public class GridFightItemsComponent(GridFightInstance inst) : BaseGridFightComp
         return (Retcode.RetSucc, syncs);
     }
 
+    /// <summary>
+    /// 处理 <c>GainRecommendEquipConsumable</c>。
+    /// </summary>
     private async ValueTask<(Retcode, List<BaseGridFightSyncData>)> HandleGainRecommendEquipConsumable(
         GridFightConsumableTargetInfo target, List<uint> param)
     {
@@ -632,6 +671,9 @@ public class GridFightItemsComponent(GridFightInstance inst) : BaseGridFightComp
 
     #region Equipment Func
 
+    /// <summary>
+    /// 处理 <c>EquipmentEquipped</c> 事件。
+    /// </summary>
     public async ValueTask<List<BaseGridFightSyncData>> OnEquipmentEquipped(uint uniqueId, GridFightRoleInfoPb role)
     {
         List<BaseGridFightSyncData> syncData = [];
@@ -702,6 +744,9 @@ public class GridFightItemsComponent(GridFightInstance inst) : BaseGridFightComp
         return syncData;
     }
 
+    /// <summary>
+    /// 处理 <c>EnterSection</c> 事件。
+    /// </summary>
     public async ValueTask<List<BaseGridFightSyncData>> OnEnterSection()
     {
         List<BaseGridFightSyncData> syncData = [];
@@ -787,6 +832,9 @@ public class GridFightItemsComponent(GridFightInstance inst) : BaseGridFightComp
         return syncData;
     }
 
+    /// <summary>
+    /// 处理 <c>EquipmentUnEquipped</c> 事件。
+    /// </summary>
     public async ValueTask<List<BaseGridFightSyncData>> OnEquipmentUnEquipped(uint uniqueId, GridFightRoleInfoPb role)
     {
         List<BaseGridFightSyncData> syncData = [];
@@ -848,6 +896,9 @@ public class GridFightItemsComponent(GridFightInstance inst) : BaseGridFightComp
 
     #region Serialization
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public override GridFightGameInfo ToProto()
     {
         return new GridFightGameInfo
@@ -865,6 +916,9 @@ public class GridFightItemsComponent(GridFightInstance inst) : BaseGridFightComp
 
 public static class GridFightItemsComponentExtensions
 {
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public static GridFightEquipmentInfo ToProto(this GridFightEquipmentItemPb equipment)
     {
         return new GridFightEquipmentInfo
@@ -874,6 +928,9 @@ public static class GridFightItemsComponentExtensions
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public static GridFightConsumableInfo ToProto(this GridFightConsumableItemPb consumable)
     {
         return new GridFightConsumableInfo
@@ -883,6 +940,9 @@ public static class GridFightItemsComponentExtensions
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>UpdateInfo</c>。
+    /// </summary>
     public static GridFightConsumableUpdateInfo ToUpdateInfo(this GridFightConsumableItemPb consumable, int updateCount)
     {
         return new GridFightConsumableUpdateInfo
@@ -893,6 +953,9 @@ public static class GridFightItemsComponentExtensions
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>BattleInfo</c>。
+    /// </summary>
     public static BattleGridFightEquipmentInfo ToBattleInfo(this GridFightEquipmentItemPb equipment)
     {
         return new BattleGridFightEquipmentInfo

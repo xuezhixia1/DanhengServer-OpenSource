@@ -5,6 +5,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Player;
 [Opcode(CmdIds.PlayerLogoutCsReq)]
 public class HandlerPlayerLogoutCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>PlayerLogoutCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var room = ServerUtils.LobbyServerManager.GetPlayerJoinedRoom(connection.Player!.Uid);

@@ -9,6 +9,9 @@ namespace EggLink.DanhengServer.GameServer.Game.Battle;
 
 public class SceneSkillManager(PlayerInstance player) : BasePlayerManager(player)
 {
+    /// <summary>
+    /// 处理 <c>Cast</c> 事件。
+    /// </summary>
     public async ValueTask<SkillResultData> OnCast(SceneCastSkillCsReq req)
     {
         // get entities
@@ -60,6 +63,9 @@ public class SceneSkillManager(PlayerInstance player) : BasePlayerManager(player
         return new SkillResultData(Retcode.RetSucc, res.Instance, res.BattleInfos);
     }
 
+    /// <summary>
+    /// 获取 <c>AbilityConfig</c>。
+    /// </summary>
     private AdventureAbilityConfigListInfo? GetAbilityConfig(BaseGameEntity entity)
     {
         if (entity is EntityMonster monster)

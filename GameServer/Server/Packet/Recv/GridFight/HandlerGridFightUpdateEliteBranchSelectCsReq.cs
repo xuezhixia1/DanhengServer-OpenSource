@@ -9,6 +9,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.GridFight;
 [Opcode(CmdIds.GridFightUpdateEliteBranchSelectCsReq)]
 public class HandlerGridFightUpdateEliteBranchSelectCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>GridFightUpdateEliteBranchSelectCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = GridFightUpdateEliteBranchSelectCsReq.Parser.ParseFrom(data);

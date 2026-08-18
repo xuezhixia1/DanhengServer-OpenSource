@@ -15,6 +15,9 @@ namespace EggLink.DanhengServer.GameServer.Game.Lineup;
 
 public class LineupManager : BasePlayerManager
 {
+    /// <summary>
+    /// 初始化 <c>LineupManager</c> 实例。
+    /// </summary>
     public LineupManager(PlayerInstance player) : base(player)
     {
         LineupData = DatabaseHelper.Instance!.GetInstanceOrCreateNew<LineupData>(player.Uid);
@@ -29,12 +32,18 @@ public class LineupManager : BasePlayerManager
 
     #region Detail
 
+    /// <summary>
+    /// 获取 <c>Lineup</c>。
+    /// </summary>
     public LineupInfo? GetLineup(int lineupIndex)
     {
         LineupData.Lineups.TryGetValue(lineupIndex, out var lineup);
         return lineup;
     }
 
+    /// <summary>
+    /// 获取 <c>ExtraLineup</c>。
+    /// </summary>
     public LineupInfo? GetExtraLineup(ExtraLineupType type)
     {
         var index = (int)type + 10;
@@ -42,17 +51,26 @@ public class LineupManager : BasePlayerManager
         return lineup;
     }
 
+    /// <summary>
+    /// 获取 <c>CurLineup</c>。
+    /// </summary>
     public LineupInfo? GetCurLineup()
     {
         var lineup = GetLineup(LineupData.GetCurLineupIndex());
         return lineup;
     }
 
+    /// <summary>
+    /// 获取 <c>MaxMp</c>。
+    /// </summary>
     public int GetMaxMp()
     {
         return 5 + LineupData.ExtraMpCount;
     }
 
+    /// <summary>
+    /// 获取 <c>AvatarsFromTeam</c>。
+    /// </summary>
     public List<AvatarLineupData> GetAvatarsFromTeam(int index)
     {
         var lineup = GetLineup(index);
@@ -92,11 +110,17 @@ public class LineupManager : BasePlayerManager
         return avatarList;
     }
 
+    /// <summary>
+    /// 获取 <c>AvatarsFromCurTeam</c>。
+    /// </summary>
     public List<AvatarLineupData> GetAvatarsFromCurTeam()
     {
         return GetAvatarsFromTeam(LineupData.GetCurLineupIndex());
     }
 
+    /// <summary>
+    /// 获取 <c>AllLineup</c>。
+    /// </summary>
     public List<LineupInfo> GetAllLineup()
     {
         var lineupList = new List<LineupInfo>();
@@ -123,6 +147,9 @@ public class LineupManager : BasePlayerManager
 
     #region Management
 
+    /// <summary>
+    /// 设置 <c>CurLineup</c>。
+    /// </summary>
     public async ValueTask<bool> SetCurLineup(int lineupIndex)
     {
         if (lineupIndex < 0 || !LineupData.Lineups.ContainsKey(lineupIndex)) return false;
@@ -136,6 +163,9 @@ public class LineupManager : BasePlayerManager
         return true;
     }
 
+    /// <summary>
+    /// 设置 <c>ExtraLineup</c>。
+    /// </summary>
     public void SetExtraLineup(ExtraLineupType type, List<int> baseAvatarIds, bool refresh = false)
     {
         if (type == ExtraLineupType.LineupNone)
@@ -186,6 +216,9 @@ public class LineupManager : BasePlayerManager
         LineupData.CurExtraLineup = index;
     }
 
+    /// <summary>
+    /// 设置 <c>ExtraLineup</c>。
+    /// </summary>
     public async ValueTask SetExtraLineup(ExtraLineupType type, bool notify = true)
     {
         if (type == ExtraLineupType.LineupNone)
@@ -208,6 +241,9 @@ public class LineupManager : BasePlayerManager
         if (notify) await Player.SendPacket(new PacketSyncLineupNotify(GetCurLineup()!));
     }
 
+    /// <summary>
+    /// 添加 <c>Avatar</c>。
+    /// </summary>
     public async ValueTask AddAvatar(int lineupIndex, int avatarId, bool sendPacket = true)
     {
         if (lineupIndex < 0) return;
@@ -272,11 +308,17 @@ public class LineupManager : BasePlayerManager
         }
     }
 
+    /// <summary>
+    /// 添加 <c>AvatarToCurTeam</c>。
+    /// </summary>
     public async ValueTask AddAvatarToCurTeam(int avatarId, bool sendPacket = true)
     {
         await AddAvatar(LineupData.GetCurLineupIndex(), avatarId, sendPacket);
     }
 
+    /// <summary>
+    /// 添加 <c>SpecialAvatarToCurTeam</c>。
+    /// </summary>
     public async ValueTask AddSpecialAvatarToCurTeam(int specialAvatarId, bool sendPacket = true)
     {
         LineupData.Lineups.TryGetValue(LineupData.GetCurLineupIndex(), out var lineup);
@@ -315,6 +357,9 @@ public class LineupManager : BasePlayerManager
         }
     }
 
+    /// <summary>
+    /// 移除 <c>Avatar</c>。
+    /// </summary>
     public async ValueTask RemoveAvatar(int lineupIndex, int avatarId, bool sendPacket = true)
     {
         if (lineupIndex < 0) return;
@@ -335,11 +380,17 @@ public class LineupManager : BasePlayerManager
         }
     }
 
+    /// <summary>
+    /// 移除 <c>AvatarFromCurTeam</c>。
+    /// </summary>
     public async ValueTask RemoveAvatarFromCurTeam(int avatarId, bool sendPacket = true)
     {
         await RemoveAvatar(LineupData.GetCurLineupIndex(), avatarId, sendPacket);
     }
 
+    /// <summary>
+    /// 替换 <c>Lineup</c>。
+    /// </summary>
     public async ValueTask ReplaceLineup(int lineupIndex, List<int> lineupSlotList,
         ExtraLineupType extraLineupType = ExtraLineupType.LineupNone)
     {
@@ -365,6 +416,9 @@ public class LineupManager : BasePlayerManager
         await Player.SendPacket(new PacketSyncLineupNotify(lineup));
     }
 
+    /// <summary>
+    /// 替换 <c>Lineup</c>。
+    /// </summary>
     public async ValueTask ReplaceLineup(ReplaceLineupCsReq req)
     {
         if (req.ExtraLineupType != ExtraLineupType.LineupNone)
@@ -389,6 +443,9 @@ public class LineupManager : BasePlayerManager
         await Player.SendPacket(new PacketSyncLineupNotify(lineup));
     }
 
+    /// <summary>
+    /// 销毁 <c>ExtraLineup</c>。
+    /// </summary>
     public async ValueTask DestroyExtraLineup(ExtraLineupType type)
     {
         var index = (int)type + 10;
@@ -396,6 +453,9 @@ public class LineupManager : BasePlayerManager
         await Player.SendPacket(new PacketExtraLineupDestroyNotify(type));
     }
 
+    /// <summary>
+    /// 消耗 <c>Mp</c>。
+    /// </summary>
     public async ValueTask CostMp(int count, uint castEntityId = 1)
     {
         var curLineup = GetCurLineup()!;
@@ -405,6 +465,9 @@ public class LineupManager : BasePlayerManager
         await Player.SendPacket(new PacketSceneCastSkillMpUpdateScNotify(castEntityId, curLineup.Mp));
     }
 
+    /// <summary>
+    /// 增加 <c>Mp</c>。
+    /// </summary>
     public async ValueTask GainMp(int count, bool sendPacket = true,
         SyncLineupReason reason = SyncLineupReason.SyncReasonNone)
     {

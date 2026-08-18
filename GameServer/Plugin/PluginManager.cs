@@ -13,6 +13,9 @@ public class PluginManager
 
     public static readonly Dictionary<IPlugin, List<Type>> PluginAssemblies = [];
 
+    /// <summary>
+    /// 获取 <c>PluginAssemblies</c>。
+    /// </summary>
     public static List<Type> GetPluginAssemblies()
     {
         var assemblies = new List<Type>();
@@ -25,6 +28,9 @@ public class PluginManager
 
     #region Plugin Manager
 
+    /// <summary>
+    /// 加载 <c>Plugins</c> 数据。
+    /// </summary>
     public static void LoadPlugins()
     {
         // get all the plugins in the plugin directory
@@ -50,6 +56,9 @@ public class PluginManager
         //I18NManager.LoadPluginLanguage(dict);
     }
 
+    /// <summary>
+    /// 加载 <c>Plugin</c> 数据。
+    /// </summary>
     public static void LoadPlugin(string plugin)
     {
         try
@@ -124,6 +133,9 @@ public class PluginManager
         }
     }
 
+    /// <summary>
+    /// 卸载 <c>Plugin</c>。
+    /// </summary>
     public static void UnloadPlugin(IPlugin plugin)
     {
         if (!Plugins.TryGetValue(plugin, out var value)) return;
@@ -135,6 +147,9 @@ public class PluginManager
     }
 
 
+    /// <summary>
+    /// 卸载 <c>Plugins</c>。
+    /// </summary>
     public static void UnloadPlugins()
     {
         foreach (var plugin in Plugins.Keys) UnloadPlugin(plugin);

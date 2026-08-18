@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Item;
 [Opcode(CmdIds.RankUpEquipmentCsReq)]
 public class HandlerRankUpEquipmentCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>RankUpEquipmentCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = RankUpEquipmentCsReq.Parser.ParseFrom(data);

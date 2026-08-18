@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.Command.Command.Cmd;
 [CommandInfo("setlevel", "Game.Command.Setlevel.Desc", "Game.Command.Setlevel.Usage", ["level"])]
 public class CommandSetlevel : ICommand
 {
+    /// <summary>
+    /// 设置 <c>Level</c>。
+    /// </summary>
     [CommandDefault]
     public async ValueTask SetLevel(CommandArg arg)
     {

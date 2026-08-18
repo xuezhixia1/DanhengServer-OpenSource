@@ -30,16 +30,25 @@ public class RogueTournFormulaExcel : ExcelResource
     public int MainBuffNum { get; set; }
     public int SubBuffTypeID { get; set; }
 
+    /// <summary>
+    /// 获取当前资源的唯一标识。
+    /// </summary>
     public override int GetId()
     {
         return FormulaID;
     }
 
+    /// <summary>
+    /// 在当前资源加载后登记或补充派生数据。
+    /// </summary>
     public override void Loaded()
     {
         GameData.RogueTournFormulaData.TryAdd(GetId(), this);
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public FormulaInfo ToProto(List<int> buffIdList)
     {
         var proto = new FormulaInfo
@@ -64,6 +73,9 @@ public class RogueTournFormulaExcel : ExcelResource
         return proto;
     }
 
+    /// <summary>
+    /// 判断是否为 <c>Expanded</c>。
+    /// </summary>
     public bool IsExpanded(List<int> buffIdList)
     {
         Dictionary<int, int> buffTypeNumDict = new();
@@ -77,6 +89,9 @@ public class RogueTournFormulaExcel : ExcelResource
         return SubBuffTypeID == 0 || buffTypeNumDict.GetValueOrDefault(SubBuffTypeID, 0) >= SubBuffNum;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>ResultProto</c>。
+    /// </summary>
     public RogueCommonActionResult ToResultProto(RogueCommonActionResultSourceType select, List<int> buffIdList)
     {
         return new RogueCommonActionResult
@@ -92,6 +107,9 @@ public class RogueTournFormulaExcel : ExcelResource
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>RemoveResultProto</c>。
+    /// </summary>
     public RogueCommonActionResult ToRemoveResultProto(RogueCommonActionResultSourceType select, List<int> buffIdList)
     {
         return new RogueCommonActionResult
@@ -107,6 +125,9 @@ public class RogueTournFormulaExcel : ExcelResource
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>ExpandResultProto</c>。
+    /// </summary>
     public RogueCommonActionResult ToExpandResultProto(RogueCommonActionResultSourceType select, List<int> buffIdList)
     {
         return new RogueCommonActionResult
@@ -122,6 +143,9 @@ public class RogueTournFormulaExcel : ExcelResource
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>ContractResultProto</c>。
+    /// </summary>
     public RogueCommonActionResult ToContractResultProto(RogueCommonActionResultSourceType select, List<int> buffIdList)
     {
         return new RogueCommonActionResult

@@ -29,6 +29,9 @@ public class GridFightLevelComponent : BaseGridFightComponent
 
     #region Constructors
 
+    /// <summary>
+    /// 初始化 <c>GridFightLevelComponent</c> 实例。
+    /// </summary>
     public GridFightLevelComponent(GridFightInstance inst) : base(inst)
     {
         // TODO: randomly select a base route id
@@ -81,6 +84,9 @@ public class GridFightLevelComponent : BaseGridFightComponent
 
     #region Stt
 
+    /// <summary>
+    /// 添加 <c>RoleDamageStt</c>。
+    /// </summary>
     public async ValueTask<(Retcode, GridFightRoleDamageSttInfo?)> AddRoleDamageStt(uint roleId, double damage, bool sendPacket = true)
     {
         var roleComp = Inst.GetComponent<GridFightRoleComponent>();
@@ -126,6 +132,9 @@ public class GridFightLevelComponent : BaseGridFightComponent
         return (Retcode.RetSucc, res);
     }
 
+    /// <summary>
+    /// 添加 <c>TraitDamageStt</c>。
+    /// </summary>
     public async ValueTask<(Retcode, GridFightTraitDamageSttInfo?)> AddTraitDamageStt(uint traitId, double damage, bool sendPacket = true)
     {
         var info = TraitDamageSttInfos.FirstOrDefault(x => x.TraitId == traitId);
@@ -163,12 +172,18 @@ public class GridFightLevelComponent : BaseGridFightComponent
 
     #region Actions
 
+    /// <summary>
+    /// 判断是否为 <c>LastSection</c>。
+    /// </summary>
     public bool IsLastSection()
     {
         if (_curSectionId < Sections[_curChapterId].Count) return false;
         return _curChapterId >= Sections.Count; // end of game
     }
 
+    /// <summary>
+    /// 进入 <c>Section</c>。
+    /// </summary>
     public async ValueTask<List<BaseGridFightSyncData>> EnterSection(uint chapterId, uint sectionId,
         bool sendPacket = true, GridFightSrc src = GridFightSrc.KGridFightSrcBattleEnd)
     {
@@ -216,6 +231,9 @@ public class GridFightLevelComponent : BaseGridFightComponent
         return syncs;
     }
 
+    /// <summary>
+    /// 进入 <c>NextSection</c>。
+    /// </summary>
     public async ValueTask<List<BaseGridFightSyncData>> EnterNextSection(bool sendPacket = true, GridFightSrc src = GridFightSrc.KGridFightSrcBattleEnd)
     {
         // if last section of chapter
@@ -238,6 +256,9 @@ public class GridFightLevelComponent : BaseGridFightComponent
         return await EnterSection(_curChapterId, _curSectionId, sendPacket, src);
     }
 
+    /// <summary>
+    /// 添加 <c>PortalBuff</c>。
+    /// </summary>
     public async ValueTask<List<BaseGridFightSyncData>> AddPortalBuff(uint portalBuffId, bool sendPacket = true, GridFightSrc src = GridFightSrc.KGridFightSrcSelectPortalBuff)
     {
         var info = new GridFightPortalBuffInfo
@@ -260,6 +281,9 @@ public class GridFightLevelComponent : BaseGridFightComponent
 
     #region Information
 
+    /// <summary>
+    /// 获取 <c>BossMonsters</c>。
+    /// </summary>
     public List<GridFightMonsterInfo> GetBossMonsters()
     {
         // get every chapter last section camp
@@ -287,6 +311,9 @@ public class GridFightLevelComponent : BaseGridFightComponent
 
     #region Serialization
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public override GridFightGameInfo ToProto()
     {
         return new GridFightGameInfo
@@ -330,6 +357,9 @@ public class GridFightLevelComponent : BaseGridFightComponent
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>DamageSttInfo</c>。
+    /// </summary>
     public GridFightDamageSttInfo ToDamageSttInfo()
     {
         var traitComp = Inst.GetComponent<GridFightTraitComponent>();
@@ -352,6 +382,9 @@ public class GridFightRoleDamageSttInfo
     public bool IsTrialAvatar { get; set; }
     public bool IsUpgrade { get; set; }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public GridFightRoleDamageStt ToProto()
     {
         return new GridFightRoleDamageStt
@@ -370,6 +403,9 @@ public class GridFightTraitDamageSttInfo
     public uint TraitId { get; set; }
     public double TotalDamage { get; set; }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public GridFightTraitDamageStt ToProto(GridFightTraitComponent trait)
     {
         return new GridFightTraitDamageStt
@@ -386,6 +422,9 @@ public class GridFightPortalBuffInfo
     public uint PortalBuffId { get; set; }
     public Dictionary<string, uint> SavedValue { get; set; } = [];
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public GridFightGamePortalBuffInfo ToProto()
     {
         return new GridFightGamePortalBuffInfo
@@ -395,6 +434,9 @@ public class GridFightPortalBuffInfo
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>BattleInfo</c>。
+    /// </summary>
     public BattleGridFightPortalBuffInfo ToBattleInfo()
     {
         return new BattleGridFightPortalBuffInfo
@@ -404,6 +446,9 @@ public class GridFightPortalBuffInfo
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>SyncInfo</c>。
+    /// </summary>
     public GridFightPortalBuffSyncInfo ToSyncInfo()
     {
         return new GridFightPortalBuffSyncInfo
@@ -424,6 +469,9 @@ public class GridFightGameSectionInfo
     public GridFightCampExcel MonsterCamp { get; set; }
     public List<GridFightGameEncounterInfo> Encounters { get; } = [];
 
+    /// <summary>
+    /// 初始化 <c>GridFightGameSectionInfo</c> 实例。
+    /// </summary>
     public GridFightGameSectionInfo(GridFightStageRouteExcel excel, GridFightCampExcel camp, uint eliteGroupId)
     {
         Excel = excel;
@@ -453,6 +501,9 @@ public class GridFightGameSectionInfo
         EliteGroupId = eliteGroupId;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>RouteInfo</c>。
+    /// </summary>
     public GridFightRouteInfo ToRouteInfo()
     {
         return new GridFightRouteInfo
@@ -463,6 +514,9 @@ public class GridFightGameSectionInfo
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public GridFightSectionInfo ToProto()
     {
         return new GridFightSectionInfo
@@ -475,6 +529,9 @@ public class GridFightGameSectionInfo
 
 public class GridFightGameEncounterInfo
 {
+    /// <summary>
+    /// 初始化 <c>GridFightGameEncounterInfo</c> 实例。
+    /// </summary>
     public GridFightGameEncounterInfo(uint index, uint difficulty, GridFightGameSectionInfo section, uint rewardLevel = 0)
     {
         EncounterIndex = index;
@@ -582,6 +639,9 @@ public class GridFightGameEncounterInfo
     public List<GridFightGameMonsterWaveInfo> MonsterWaves { get; } = [];
     public List<GridFightDropItemInfo> DropItems { get; } = [];
 
+    /// <summary>
+    /// 领取或取出 <c>MonsterDrop</c>。
+    /// </summary>
     public async ValueTask<(List<BaseGridFightSyncData>, List<GridFightDropItemInfo>)> TakeMonsterDrop(GridFightItemsComponent itemsComp)
     {
         List<BaseGridFightSyncData> syncs = [];
@@ -598,12 +658,18 @@ public class GridFightGameEncounterInfo
         return (syncs, items);
     }
 
+    /// <summary>
+    /// 领取或取出 <c>EncounterDrop</c>。
+    /// </summary>
     public async ValueTask<List<BaseGridFightSyncData>> TakeEncounterDrop(GridFightItemsComponent itemsComp)
     {
         return await itemsComp.TakeDrop(DropItems, false, GridFightSrc.KGridFightSrcEliteBranchBattleBonus, 0,
             ParentSection.ChapterId, ParentSection.SectionId);
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public GridFightEncounterInfo ToProto()
     {
         return new GridFightEncounterInfo
@@ -622,6 +688,9 @@ public class GridFightGameEncounterInfo
 public class GridFightGameMonsterWaveInfo
 {
     public static readonly List<List<uint>> OrbList = [[102, 199], [203, 204, 205, 206, 207, 208], [120031]];
+    /// <summary>
+    /// 初始化 <c>GridFightGameMonsterWaveInfo</c> 实例。
+    /// </summary>
     public GridFightGameMonsterWaveInfo(uint wave, List<GridFightMonsterExcel> monsters, uint campId,
         uint addOrbNum = 0)
     {
@@ -655,6 +724,9 @@ public class GridFightGameMonsterWaveInfo
 
     public List<GridFightGameMonsterInfo> Monsters { get; } = [];
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public GridEncounterMonsterWave ToProto()
     {
         return new GridEncounterMonsterWave
@@ -675,6 +747,9 @@ public class GridFightGameMonsterInfo(GridFightMonsterExcel monsters, uint campI
     public uint Tier { get; } = tier;
     public List<GridFightDropItemInfo> DropItems { get; } = [];
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public GridFightMonsterInfo ToProto()
     {
         return new GridFightMonsterInfo
@@ -696,6 +771,9 @@ public static class GridFightEncounterGenerateHelper
         [[2, 2, 2, 2, 3, 3]]
     ];
 
+    /// <summary>
+    /// 生成 <c>MonsterWaves</c>。
+    /// </summary>
     public static List<GridFightGameMonsterWaveInfo> GenerateMonsterWaves(GridFightGameSectionInfo section)
     {
         switch (section.Excel.NodeType)
@@ -714,6 +792,9 @@ public static class GridFightEncounterGenerateHelper
         return [];
     }
 
+    /// <summary>
+    /// 生成 <c>MonsterType</c>。
+    /// </summary>
     public static List<GridFightGameMonsterWaveInfo> GenerateMonsterType(GridFightGameSectionInfo section)
     {
         List<GridFightGameMonsterWaveInfo> waves = [];
@@ -733,6 +814,9 @@ public static class GridFightEncounterGenerateHelper
         return waves;
     }
 
+    /// <summary>
+    /// 生成 <c>CampMonsterType</c>。
+    /// </summary>
     public static List<GridFightGameMonsterWaveInfo> GenerateCampMonsterType(GridFightGameSectionInfo section)
     {
         List<GridFightGameMonsterWaveInfo> waves = [];
@@ -761,6 +845,9 @@ public static class GridFightEncounterGenerateHelper
         return waves;
     }
 
+    /// <summary>
+    /// 生成 <c>BossType</c>。
+    /// </summary>
     public static List<GridFightGameMonsterWaveInfo> GenerateBossType(GridFightGameSectionInfo section)
     {
         List<GridFightGameMonsterWaveInfo> waves = [];

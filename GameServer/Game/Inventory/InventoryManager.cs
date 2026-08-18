@@ -22,6 +22,9 @@ public class InventoryManager(PlayerInstance player) : BasePlayerManager(player)
 {
     public InventoryData Data = DatabaseHelper.Instance!.GetInstanceOrCreateNew<InventoryData>(player.Uid);
 
+    /// <summary>
+    /// 添加 <c>Item</c>。
+    /// </summary>
     public async ValueTask AddItem(ItemData itemData, bool notify = true)
     {
         await PutItem(itemData.ItemId, itemData.Count,
@@ -34,6 +37,9 @@ public class InventoryManager(PlayerInstance player) : BasePlayerManager(player)
         if (notify) await Player.SendPacket(new PacketScenePlaneEventScNotify(itemData));
     }
 
+    /// <summary>
+    /// 添加 <c>Items</c>。
+    /// </summary>
     public async ValueTask AddItems(List<ItemData> items, bool notify = true)
     {
         var syncItems = new List<ItemData>();
@@ -47,6 +53,9 @@ public class InventoryManager(PlayerInstance player) : BasePlayerManager(player)
         if (notify) await Player.SendPacket(new PacketScenePlaneEventScNotify(items));
     }
 
+    /// <summary>
+    /// 添加 <c>Item</c>。
+    /// </summary>
     public async ValueTask<ItemData?> AddItem(int itemId, int count, bool notify = true, int rank = 1, int level = 1,
         bool sync = true, bool returnRaw = false)
     {
@@ -208,6 +217,9 @@ public class InventoryManager(PlayerInstance player) : BasePlayerManager(player)
         return returnRaw ? itemData : clone;
     }
 
+    /// <summary>
+    /// 将物品加入玩家背包。
+    /// </summary>
     public async ValueTask<ItemData> PutItem(int itemId, int count, int rank = 0, int promotion = 0, int level = 0,
         int exp = 0, int totalExp = 0, int mainAffix = 0, List<ItemSubAffix>? subAffixes = null,
         List<ItemSubAffix>? regorgeSubAffixes = null, int uniqueId = 0)
@@ -269,6 +281,9 @@ public class InventoryManager(PlayerInstance player) : BasePlayerManager(player)
         return item;
     }
 
+    /// <summary>
+    /// 移除 <c>Items</c>。
+    /// </summary>
     public async ValueTask<List<ItemData>> RemoveItems(List<(int itemId, int count, int uniqueId)> items,
         bool sync = true)
     {
@@ -283,6 +298,9 @@ public class InventoryManager(PlayerInstance player) : BasePlayerManager(player)
         return removedItems;
     }
 
+    /// <summary>
+    /// 移除 <c>Item</c>。
+    /// </summary>
     public async ValueTask<ItemData?> RemoveItem(int itemId, int count, int uniqueId = 0, bool sync = true)
     {
         GameData.ItemConfigData.TryGetValue(itemId, out var itemConfig);
@@ -430,6 +448,9 @@ public class InventoryManager(PlayerInstance player) : BasePlayerManager(player)
         return null;
     }
 
+    /// <summary>
+    /// 处理 <c>PlaneEvent</c>。
+    /// </summary>
     public void HandlePlaneEvent(int eventId)
     {
         GameData.PlaneEventData.TryGetValue(eventId * 10 + Player.Data.WorldLevel, out var planeEvent);
@@ -444,6 +465,9 @@ public class InventoryManager(PlayerInstance player) : BasePlayerManager(player)
         }
     }
 
+    /// <summary>
+    /// 处理 <c>Reward</c>。
+    /// </summary>
     public async ValueTask<List<ItemData>> HandleReward(int rewardId, bool notify = false, bool sync = true)
     {
         GameData.RewardDataData.TryGetValue(rewardId, out var rewardData);
@@ -466,6 +490,9 @@ public class InventoryManager(PlayerInstance player) : BasePlayerManager(player)
         return items;
     }
 
+    /// <summary>
+    /// 处理 <c>MappingInfo</c>。
+    /// </summary>
     public async ValueTask<List<ItemData>> HandleMappingInfo(int mappingId, int worldLevel)
     {
         // calculate drops
@@ -515,6 +542,9 @@ public class InventoryManager(PlayerInstance player) : BasePlayerManager(player)
         return resItems;
     }
 
+    /// <summary>
+    /// 处理 <c>Relic</c>。
+    /// </summary>
     public async ValueTask<(int, ItemData?)> HandleRelic(
         int relicId, int uniqueId, int level, int mainAffixId = 0, List<(int, int)>? subAffixes = null)
     {
@@ -559,6 +589,9 @@ public class InventoryManager(PlayerInstance player) : BasePlayerManager(player)
         return (0, relic);
     }
 
+    /// <summary>
+    /// 合成 <c>Item</c>。
+    /// </summary>
     public async ValueTask<ItemData?> ComposeItem(int composeId, int count, List<ItemCost> costData)
     {
         // Cost items in req
@@ -576,6 +609,9 @@ public class InventoryManager(PlayerInstance player) : BasePlayerManager(player)
         return await AddItem(composeConfig.ItemID, count, false);
     }
 
+    /// <summary>
+    /// 合成 <c>Relic</c>。
+    /// </summary>
     public async ValueTask<ItemData?> ComposeRelic(ComposeSelectedRelicCsReq req)
     {
         // Cost items in req
@@ -616,6 +652,9 @@ public class InventoryManager(PlayerInstance player) : BasePlayerManager(player)
         return itemData;
     }
 
+    /// <summary>
+    /// 出售 <c>Item</c>。
+    /// </summary>
     public async ValueTask<List<ItemData>> SellItem(ItemCostData costData, bool toMaterial)
     {
         List<ItemData> items = [];
@@ -701,6 +740,9 @@ public class InventoryManager(PlayerInstance player) : BasePlayerManager(player)
         return items;
     }
 
+    /// <summary>
+    /// 使用 <c>Item</c>。
+    /// </summary>
     public async ValueTask<(Retcode, List<ItemData>? returnItems)> UseItem(int itemId, int count = 1,
         int baseAvatarId = 0)
     {
@@ -804,6 +846,9 @@ public class InventoryManager(PlayerInstance player) : BasePlayerManager(player)
 
     #region Equip
 
+    /// <summary>
+    /// 装备 <c>Avatar</c>。
+    /// </summary>
     public async ValueTask EquipAvatar(int avatarId, int equipmentUniqueId)
     {
         var itemData = Data.EquipmentItems.Find(x => x.UniqueId == equipmentUniqueId);
@@ -841,6 +886,9 @@ public class InventoryManager(PlayerInstance player) : BasePlayerManager(player)
         await Player.SendPacket(new PacketPlayerSyncScNotify(avatarData, itemData));
     }
 
+    /// <summary>
+    /// 装备 <c>Relic</c>。
+    /// </summary>
     public async ValueTask EquipRelic(int avatarId, int relicUniqueId, int slot)
     {
         var itemData = Data.RelicItems.Find(x => x.UniqueId == relicUniqueId);
@@ -881,6 +929,9 @@ public class InventoryManager(PlayerInstance player) : BasePlayerManager(player)
         await Player.SendPacket(new PacketPlayerSyncScNotify(avatarData, itemData));
     }
 
+    /// <summary>
+    /// 卸下 <c>Relic</c>。
+    /// </summary>
     public async ValueTask UnequipRelic(int avatarId, int slot)
     {
         var avatarData = Player.AvatarManager!.GetFormalAvatar(avatarId);
@@ -894,6 +945,9 @@ public class InventoryManager(PlayerInstance player) : BasePlayerManager(player)
         await Player.SendPacket(new PacketPlayerSyncScNotify(avatarData, itemData));
     }
 
+    /// <summary>
+    /// 卸下 <c>Equipment</c>。
+    /// </summary>
     public async ValueTask UnequipEquipment(int avatarId)
     {
         var avatarData = Player.AvatarManager!.GetFormalAvatar(avatarId);
@@ -906,6 +960,9 @@ public class InventoryManager(PlayerInstance player) : BasePlayerManager(player)
         await Player.SendPacket(new PacketPlayerSyncScNotify(avatarData, itemData));
     }
 
+    /// <summary>
+    /// 提升 <c>Avatar</c> 的等级。
+    /// </summary>
     public async ValueTask<List<ItemData>> LevelUpAvatar(int baseAvatarId, ItemCostData item)
     {
         var avatarData = Player.AvatarManager!.GetFormalAvatar(baseAvatarId);
@@ -997,6 +1054,9 @@ public class InventoryManager(PlayerInstance player) : BasePlayerManager(player)
 
     #region Levelup
 
+    /// <summary>
+    /// 提升 <c>Equipment</c> 的等级。
+    /// </summary>
     public async ValueTask<List<ItemData>> LevelUpEquipment(int equipmentUniqueId, ItemCostData item)
     {
         var itemData = Data.EquipmentItems.Find(x => x.UniqueId == equipmentUniqueId);
@@ -1100,6 +1160,9 @@ public class InventoryManager(PlayerInstance player) : BasePlayerManager(player)
         return [.. list.Values];
     }
 
+    /// <summary>
+    /// 晋升 <c>Avatar</c>。
+    /// </summary>
     public async ValueTask<bool> PromoteAvatar(int avatarId)
     {
         // Get avatar
@@ -1132,6 +1195,9 @@ public class InventoryManager(PlayerInstance player) : BasePlayerManager(player)
         return true;
     }
 
+    /// <summary>
+    /// 晋升 <c>Equipment</c>。
+    /// </summary>
     public async ValueTask<bool> PromoteEquipment(int equipmentUniqueId)
     {
         var equipmentData =
@@ -1154,6 +1220,9 @@ public class InventoryManager(PlayerInstance player) : BasePlayerManager(player)
         return true;
     }
 
+    /// <summary>
+    /// 提升 <c>Relic</c> 的等级。
+    /// </summary>
     public async ValueTask<List<ItemData>> LevelUpRelic(int uniqueId, ItemCostData costData)
     {
         var relicItem = Data.RelicItems.Find(x => x.UniqueId == uniqueId);
@@ -1275,6 +1344,9 @@ public class InventoryManager(PlayerInstance player) : BasePlayerManager(player)
         return [.. list.Values];
     }
 
+    /// <summary>
+    /// 提升 <c>Avatar</c> 的阶级。
+    /// </summary>
     public async ValueTask RankUpAvatar(int avatarId, ItemCostData costData)
     {
         foreach (var cost in costData.ItemList) await RemoveItem((int)cost.PileItem.ItemId, (int)cost.PileItem.ItemNum);
@@ -1287,6 +1359,9 @@ public class InventoryManager(PlayerInstance player) : BasePlayerManager(player)
         await Player.SendPacket(new PacketPlayerSyncScNotify(avatarData));
     }
 
+    /// <summary>
+    /// 提升 <c>Equipment</c> 的阶级。
+    /// </summary>
     public async ValueTask RankUpEquipment(int equipmentUniqueId, ItemCostData costData)
     {
         var rank = 0;
@@ -1308,6 +1383,9 @@ public class InventoryManager(PlayerInstance player) : BasePlayerManager(player)
 
     #region Mark
 
+    /// <summary>
+    /// 锁定 <c>Items</c>。
+    /// </summary>
     public async ValueTask<bool> LockItems(RepeatedField<uint> ids, bool isLocked,
         ItemMainTypeEnum itemType = ItemMainTypeEnum.Unknown)
     {
@@ -1347,6 +1425,9 @@ public class InventoryManager(PlayerInstance player) : BasePlayerManager(player)
         return true;
     }
 
+    /// <summary>
+    /// 丢弃玩家选定的物品。
+    /// </summary>
     public async ValueTask<bool> DiscardItems(RepeatedField<uint> ids, bool discarded,
         ItemMainTypeEnum itemType = ItemMainTypeEnum.Unknown)
     {

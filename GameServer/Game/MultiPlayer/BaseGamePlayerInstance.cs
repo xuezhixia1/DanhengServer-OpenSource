@@ -11,6 +11,9 @@ public abstract class BaseGamePlayerInstance(LobbyPlayerInstance lobby)
     public bool LeaveGame { get; set; }
     public Connection? Connection { get; set; }
 
+    /// <summary>
+    /// 发送 <c>Packet</c>。
+    /// </summary>
     public async ValueTask SendPacket(BasePacket packet)
     {
         if (Connection == null) return;

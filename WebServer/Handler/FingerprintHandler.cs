@@ -5,6 +5,9 @@ namespace EggLink.DanhengServer.WebServer.Handler;
 
 public class FingerprintHandler
 {
+    /// <summary>
+    /// 获取 <c>Fp</c>。
+    /// </summary>
     public JsonResult GetFp(string device_fp)
     {
         FingerprintResJson res = new();
@@ -31,6 +34,9 @@ public class FingerprintResJson
 
     public class FingerprintDataJson
     {
+        /// <summary>
+        /// 初始化 <c>FingerprintDataJson</c> 实例。
+        /// </summary>
         public FingerprintDataJson(string fp)
         {
             code = 200;

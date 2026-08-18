@@ -9,6 +9,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Player;
 [Opcode(CmdIds.SetAvatarPathCsReq)]
 public class HandlerSetAvatarPathCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>SetAvatarPathCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = SetAvatarPathCsReq.Parser.ParseFrom(data);

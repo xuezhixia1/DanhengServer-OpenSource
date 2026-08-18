@@ -11,6 +11,9 @@ namespace EggLink.DanhengServer.Command.Command.Cmd;
 [CommandInfo("giveall", "Game.Command.GiveAll.Desc", "Game.Command.GiveAll.Usage", ["ga"])]
 public class CommandGiveall : ICommand
 {
+    /// <summary>
+    /// 向目标发放 <c>AllAvatar</c>。
+    /// </summary>
     [CommandMethod("0 avatar")]
     public async ValueTask GiveAllAvatar(CommandArg arg)
     {
@@ -64,6 +67,9 @@ public class CommandGiveall : ICommand
             I18NManager.Translate("Word.Avatar"), "1"));
     }
 
+    /// <summary>
+    /// 向目标发放 <c>AllLightcone</c>。
+    /// </summary>
     [CommandMethod("0 equipment")]
     public async ValueTask GiveAllLightcone(CommandArg arg)
     {
@@ -106,6 +112,9 @@ public class CommandGiveall : ICommand
             I18NManager.Translate("Word.Equipment"), amount.ToString()));
     }
 
+    /// <summary>
+    /// 向目标发放 <c>AllMaterial</c>。
+    /// </summary>
     [CommandMethod("0 material")]
     public async ValueTask GiveAllMaterial(CommandArg arg)
     {
@@ -141,6 +150,9 @@ public class CommandGiveall : ICommand
             I18NManager.Translate("Word.Material"), amount.ToString()));
     }
 
+    /// <summary>
+    /// 向目标发放 <c>AllPet</c>。
+    /// </summary>
     [CommandMethod("0 pet")]
     public async ValueTask GiveAllPet(CommandArg arg)
     {
@@ -173,6 +185,9 @@ public class CommandGiveall : ICommand
             I18NManager.Translate("Word.Pet"), "1"));
     }
 
+    /// <summary>
+    /// 向目标发放 <c>AllRelic</c>。
+    /// </summary>
     [CommandMethod("0 relic")]
     public async ValueTask GiveAllRelic(CommandArg arg)
     {
@@ -218,6 +233,9 @@ public class CommandGiveall : ICommand
             I18NManager.Translate("Word.Relic"), amount.ToString()));
     }
 
+    /// <summary>
+    /// 向目标发放 <c>AllUnlock</c>。
+    /// </summary>
     [CommandMethod("0 unlock")]
     public async ValueTask GiveAllUnlock(CommandArg arg)
     {
@@ -243,6 +261,9 @@ public class CommandGiveall : ICommand
             I18NManager.Translate("Word.Unlock"), "1"));
     }
 
+    /// <summary>
+    /// 向目标发放 <c>AllTrainItem</c>。
+    /// </summary>
     [CommandMethod("0 train")]
     public async ValueTask GiveAllTrainItem(CommandArg arg)
     {
@@ -291,6 +312,9 @@ public class CommandGiveall : ICommand
             I18NManager.Translate("Word.TrainParty"), "1"));
     }
 
+    /// <summary>
+    /// 向目标发放 <c>AllPath</c>。
+    /// </summary>
     [CommandMethod("0 path")]
     public async ValueTask GiveAllPath(CommandArg arg)
     {

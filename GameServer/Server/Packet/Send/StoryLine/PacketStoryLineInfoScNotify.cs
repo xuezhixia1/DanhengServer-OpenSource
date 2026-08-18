@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.StoryLine;
 
 public class PacketStoryLineInfoScNotify : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>StoryLineInfoScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketStoryLineInfoScNotify(PlayerInstance player) : base(CmdIds.StoryLineInfoScNotify)
     {
         var storyLineIdList =

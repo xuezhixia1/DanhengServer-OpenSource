@@ -22,6 +22,9 @@ public class BannerConfig
     public int MaxCount { get; set; } = 90;
     public int EventChance { get; set; } = 50;
 
+    /// <summary>
+    /// 执行 <c>Gacha</c>。
+    /// </summary>
     public int DoGacha(List<int> goldAvatars, List<int> purpleAvatars, List<int> purpleWeapons, List<int> goldWeapons,
         List<int> blueWeapons, GachaData data)
     {
@@ -82,30 +85,45 @@ public class BannerConfig
         return item;
     }
 
+    /// <summary>
+    /// 判断是否为 <c>Event</c>。
+    /// </summary>
     public bool IsEvent()
     {
         var random = new Random();
         return random.Next(0, 100) < EventChance;
     }
 
+    /// <summary>
+    /// 判断是否为 <c>RateUp</c>。
+    /// </summary>
     public bool IsRateUp()
     {
         var random = new Random();
         return random.Next(0, 1000) < GetRateUpItem5Chance;
     }
 
+    /// <summary>
+    /// 判断是否为 <c>RateUp4</c>。
+    /// </summary>
     public bool IsRateUp4()
     {
         var random = new Random();
         return random.Next(0, 100) < 50;
     }
 
+    /// <summary>
+    /// 判断是否为 <c>Rate4</c>。
+    /// </summary>
     public bool IsRate4()
     {
         var random = new Random();
         return random.Next(0, 100) < 10;
     }
 
+    /// <summary>
+    /// 获取 <c>RateUpItem5</c>。
+    /// </summary>
     public int GetRateUpItem5(List<int> gold, bool forceUp)
     {
         var random = new Random();
@@ -114,6 +132,9 @@ public class BannerConfig
         return gold[random.Next(0, gold.Count)];
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Info</c>。
+    /// </summary>
     public GachaInfo ToInfo(List<int> decideOrder, List<int> goldAvatar)
     {
         var info = new GachaInfo

@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Offering;
 
 public class PacketTakeOfferingRewardScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>TakeOfferingRewardScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketTakeOfferingRewardScRsp(Retcode ret, OfferingTypeData? data, List<ItemData> reward) : base(
         CmdIds.TakeOfferingRewardScRsp)
     {

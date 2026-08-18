@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Scene;
 
 public class PacketGetUnlockTeleportScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>GetUnlockTeleportScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketGetUnlockTeleportScRsp(GetUnlockTeleportCsReq req) : base(CmdIds.GetUnlockTeleportScRsp)
     {
         var rsp = new GetUnlockTeleportScRsp();

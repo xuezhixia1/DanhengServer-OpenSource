@@ -5,6 +5,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Tutorial;
 
 public class PacketFinishTutorialGuideScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>FinishTutorialGuideScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketFinishTutorialGuideScRsp(uint tutorialId) : base(CmdIds.FinishTutorialGuideScRsp)
     {
         var rsp = new FinishTutorialGuideScRsp

@@ -10,6 +10,9 @@ namespace EggLink.DanhengServer.GameServer.Game.Mission.FinishType.Handler;
 [MissionFinishType(MissionFinishTypeEnum.PropState)]
 public class MissionHandlerPropState : MissionFinishTypeHandler
 {
+    /// <summary>
+    /// 处理 <c>MissionFinishType</c>。
+    /// </summary>
     public override async ValueTask HandleMissionFinishType(PlayerInstance player, SubMissionInfo info, object? arg)
     {
         if (player.SceneInstance?.FloorId != info.LevelFloorID) return; // not a same scene
@@ -23,6 +26,9 @@ public class MissionHandlerPropState : MissionFinishTypeHandler
                 await player.MissionManager!.FinishSubMission(info.ID);
     }
 
+    /// <summary>
+    /// 处理 <c>QuestFinishType</c>。
+    /// </summary>
     public override async ValueTask HandleQuestFinishType(PlayerInstance player, QuestDataExcel quest,
         FinishWayExcel excel, object? arg)
     {

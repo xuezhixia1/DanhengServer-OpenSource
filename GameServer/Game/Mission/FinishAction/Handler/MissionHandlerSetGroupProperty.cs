@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Game.Mission.FinishAction.Handler;
 [MissionFinishAction(FinishActionTypeEnum.SetGroupProperty)]
 public class MissionHandlerSetGroupProperty : MissionFinishActionHandler
 {
+    /// <summary>
+    /// 执行当前处理器的核心处理流程。
+    /// </summary>
     public override async ValueTask OnHandle(List<int> @params, List<string> paramString, PlayerInstance player)
     {
         var groupId = paramString[0];

@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Player;
 [Opcode(CmdIds.PlayerHeartBeatCsReq)]
 public class HandlerPlayerHeartBeatCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>PlayerHeartBeatCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = PlayerHeartBeatCsReq.Parser.ParseFrom(data);

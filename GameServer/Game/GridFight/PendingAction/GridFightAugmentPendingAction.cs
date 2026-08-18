@@ -9,6 +9,9 @@ namespace EggLink.DanhengServer.GameServer.Game.GridFight.PendingAction;
 public class GridFightAugmentPendingAction : BaseGridFightPendingAction
 {
     public List<GridFightAugmentSelectUnit> Augments { get; set; } = [];
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public override GridFightPendingAction ToProto()
     {
         return new GridFightPendingAction
@@ -21,6 +24,9 @@ public class GridFightAugmentPendingAction : BaseGridFightPendingAction
         };
     }
 
+    /// <summary>
+    /// 初始化 <c>GridFightAugmentPendingAction</c> 实例。
+    /// </summary>
     public GridFightAugmentPendingAction(GridFightInstance inst) : base(inst)
     {
         for (var i = 0; i < 3; i++)
@@ -35,6 +41,9 @@ public class GridFightAugmentPendingAction : BaseGridFightPendingAction
         }
     }
 
+    /// <summary>
+    /// 重新随机抽取 <c>Augment</c>。
+    /// </summary>
     public async ValueTask RerollAugment(uint augmentId)
     {
         var augment = Augments.FirstOrDefault(x => x.AugmentId == augmentId);
@@ -60,6 +69,9 @@ public class GridFightAugmentSelectUnit
     public uint MaxRerollNum { get; set; } = 2;
     public uint CurRerollNum { get; set; }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public GridFightPendingAugmentInfo ToProto()
     {
         return new GridFightPendingAugmentInfo

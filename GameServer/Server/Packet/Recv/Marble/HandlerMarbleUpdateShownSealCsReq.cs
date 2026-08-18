@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Marble;
 [Opcode(CmdIds.MarbleUpdateShownSealCsReq)]
 public class HandlerMarbleUpdateShownSealCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>MarbleUpdateShownSealCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = MarbleUpdateShownSealCsReq.Parser.ParseFrom(data);

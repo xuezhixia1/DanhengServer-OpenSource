@@ -6,6 +6,9 @@ public class ByAnd : PredicateConfigInfo
 {
     public List<PredicateConfigInfo> PredicateList { get; set; } = [];
 
+    /// <summary>
+    /// 加载 <c>FromJsonObject</c> 数据。
+    /// </summary>
     public new static PredicateConfigInfo LoadFromJsonObject(JObject obj)
     {
         var info = new ByAnd

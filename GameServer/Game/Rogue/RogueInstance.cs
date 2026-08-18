@@ -17,6 +17,9 @@ public class RogueInstance : BaseRogueInstance
 {
     #region Initialization
 
+    /// <summary>
+    /// 初始化 <c>RogueInstance</c> 实例。
+    /// </summary>
     public RogueInstance(RogueAreaConfigExcel areaExcel, RogueAeonExcel aeonExcel, PlayerInstance player) : base(player,
         RogueSubModeEnum.CosmosRogue, aeonExcel.RogueBuffType)
     {
@@ -60,6 +63,9 @@ public class RogueInstance : BaseRogueInstance
 
     #region Buffs
 
+    /// <summary>
+    /// 随机抽取 <c>Buff</c>。
+    /// </summary>
     public override async ValueTask RollBuff(int amount)
     {
         if (CurRoom!.Excel.RogueRoomType == 6)
@@ -73,6 +79,9 @@ public class RogueInstance : BaseRogueInstance
         }
     }
 
+    /// <summary>
+    /// 添加 <c>AeonBuff</c>。
+    /// </summary>
     public async ValueTask AddAeonBuff()
     {
         if (AeonBuffPending) return;
@@ -141,6 +150,9 @@ public class RogueInstance : BaseRogueInstance
 
     #region Methods
 
+    /// <summary>
+    /// 更新 <c>Menu</c>。
+    /// </summary>
     public override async ValueTask UpdateMenu(int position = 0)
     {
         await base.UpdateMenu(position);
@@ -149,6 +161,9 @@ public class RogueInstance : BaseRogueInstance
         await AddAeonBuff(); // check if aeon buff can be added
     }
 
+    /// <summary>
+    /// 进入 <c>Room</c>。
+    /// </summary>
     public async ValueTask<RogueRoomInstance?> EnterRoom(int siteId)
     {
         var prevRoom = CurRoom;
@@ -185,6 +200,9 @@ public class RogueInstance : BaseRogueInstance
         return CurRoom;
     }
 
+    /// <summary>
+    /// 离开 <c>Rogue</c>。
+    /// </summary>
     public async ValueTask LeaveRogue()
     {
         Player.RogueManager!.RogueInstance = null;
@@ -192,6 +210,9 @@ public class RogueInstance : BaseRogueInstance
         Player.LineupManager!.SetExtraLineup(ExtraLineupType.LineupNone, []);
     }
 
+    /// <summary>
+    /// 退出 <c>Rogue</c>。
+    /// </summary>
     public async ValueTask QuitRogue()
     {
         Status = RogueStatus.Finish;
@@ -203,6 +224,9 @@ public class RogueInstance : BaseRogueInstance
 
     #region Handlers
 
+    /// <summary>
+    /// 处理 <c>BattleStart</c> 事件。
+    /// </summary>
     public override void OnBattleStart(BattleInstance battle)
     {
         base.OnBattleStart(battle);
@@ -215,6 +239,9 @@ public class RogueInstance : BaseRogueInstance
         }
     }
 
+    /// <summary>
+    /// 处理 <c>BattleEnd</c> 事件。
+    /// </summary>
     public override async ValueTask OnBattleEnd(BattleInstance battle, PVEBattleResultCsReq req)
     {
         foreach (var miracle in RogueMiracles.Values) miracle.OnEndBattle(battle);
@@ -243,6 +270,9 @@ public class RogueInstance : BaseRogueInstance
 
     #region Serialization
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public RogueCurrentInfo ToProto()
     {
         var proto = new RogueCurrentInfo
@@ -269,6 +299,9 @@ public class RogueInstance : BaseRogueInstance
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>AeonInfo</c>。
+    /// </summary>
     public GameAeonInfo ToAeonInfo()
     {
         return new GameAeonInfo
@@ -279,6 +312,9 @@ public class RogueInstance : BaseRogueInstance
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>LineupInfo</c>。
+    /// </summary>
     public RogueLineupInfo ToLineupInfo()
     {
         var proto = new RogueLineupInfo();
@@ -306,6 +342,9 @@ public class RogueInstance : BaseRogueInstance
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>VirtualItemInfo</c>。
+    /// </summary>
     public RogueVirtualItem ToVirtualItemInfo()
     {
         return new RogueVirtualItem
@@ -314,6 +353,9 @@ public class RogueInstance : BaseRogueInstance
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>MapInfo</c>。
+    /// </summary>
     public RogueMapInfo ToMapInfo()
     {
         var proto = new RogueMapInfo
@@ -329,6 +371,9 @@ public class RogueInstance : BaseRogueInstance
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>MiracleInfo</c>。
+    /// </summary>
     public GameMiracleInfo ToMiracleInfo()
     {
         var proto = new GameMiracleInfo
@@ -341,6 +386,9 @@ public class RogueInstance : BaseRogueInstance
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>BuffInfo</c>。
+    /// </summary>
     public RogueBuffInfo ToBuffInfo()
     {
         var proto = new RogueBuffInfo();
@@ -350,6 +398,9 @@ public class RogueInstance : BaseRogueInstance
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>FinishInfo</c>。
+    /// </summary>
     public RogueFinishInfo ToFinishInfo()
     {
         AreaExcel.ScoreMap.TryGetValue(CurReachedRoom, out var score);

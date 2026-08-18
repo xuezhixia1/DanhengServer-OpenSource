@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Scene;
 
 public class PacketSyncEntityBuffChangeListScNotify : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>SyncEntityBuffChangeListScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketSyncEntityBuffChangeListScNotify(BaseGameEntity entity, SceneBuff buff) : base(
         CmdIds.SyncEntityBuffChangeListScNotify)
     {
@@ -21,6 +24,9 @@ public class PacketSyncEntityBuffChangeListScNotify : BasePacket
         SetData(proto);
     }
 
+    /// <summary>
+    /// 构造 <c>SyncEntityBuffChangeListScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketSyncEntityBuffChangeListScNotify(BaseGameEntity entity, List<SceneBuff> buffs) : base(
         CmdIds.SyncEntityBuffChangeListScNotify)
     {

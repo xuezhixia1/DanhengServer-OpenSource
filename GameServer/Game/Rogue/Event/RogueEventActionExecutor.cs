@@ -15,6 +15,9 @@ namespace EggLink.DanhengServer.GameServer.Game.Rogue.Event;
 
 public static class RogueEventActionExecutor
 {
+    /// <summary>
+    /// 执行 <c>Actions</c>。
+    /// </summary>
     public static async ValueTask ExecuteActions(BaseRogueInstance rogue, RogueEventInstance eventInst,
         List<RogueDialogueEventActionData> actionDatas)
     {
@@ -24,6 +27,9 @@ public static class RogueEventActionExecutor
         }
     }
 
+    /// <summary>
+    /// 执行 <c>Action</c>。
+    /// </summary>
     public static async ValueTask ExecuteAction(BaseRogueInstance rogue, RogueEventInstance eventInst,
         RogueDialogueEventActionData actionData)
     {
@@ -112,6 +118,9 @@ public static class RogueEventActionExecutor
         }
     }
 
+    /// <summary>
+    /// 执行 <c>EnhanceRandomBuff</c> 事件动作。
+    /// </summary>
     private static async ValueTask ActionEnhanceRandomBuff(BaseRogueInstance rogue, RogueEventInstance eventInst,
         RogueDialogueEventActionData actionData)
     {
@@ -133,6 +142,9 @@ public static class RogueEventActionExecutor
         await rogue.EnhanceBuffs(selectedBuffs.Select(x => x.BuffId).ToList());
     }
 
+    /// <summary>
+    /// 执行 <c>AddBuff</c> 事件动作。
+    /// </summary>
     private static async ValueTask ActionAddBuff(BaseRogueInstance rogue, RogueEventInstance eventInst,
         RogueDialogueEventActionData actionData)
     {
@@ -144,6 +156,9 @@ public static class RogueEventActionExecutor
         await rogue.RollBuff(count, groupId, hintId);
     }
 
+    /// <summary>
+    /// 执行 <c>ChangeMoney</c> 事件动作。
+    /// </summary>
     private static async ValueTask ActionChangeMoney(BaseRogueInstance rogue, RogueEventInstance eventInst,
         RogueDialogueEventActionData actionData)
     {
@@ -163,6 +178,9 @@ public static class RogueEventActionExecutor
         }
     }
 
+    /// <summary>
+    /// 执行 <c>RandomAction</c> 事件动作。
+    /// </summary>
     private static async ValueTask ActionRandomAction(BaseRogueInstance rogue, RogueEventInstance eventInst,
         RogueDialogueEventActionData actionData)
     {
@@ -178,6 +196,9 @@ public static class RogueEventActionExecutor
             await ExecuteActions(rogue, eventInst, failAction.ToObject<List<RogueDialogueEventActionData>>()!);
     }
 
+    /// <summary>
+    /// 执行 <c>ChangeLineupData</c> 事件动作。
+    /// </summary>
     private static async ValueTask ActionChangeLineupData(BaseRogueInstance rogue, RogueEventInstance eventInst,
         RogueDialogueEventActionData actionData)
     {
@@ -205,6 +226,9 @@ public static class RogueEventActionExecutor
         await rogue.Player.SendPacket(new PacketSyncLineupNotify(rogue.Player.LineupManager!.GetCurLineup()!));
     }
 
+    /// <summary>
+    /// 执行 <c>RemoveBuff</c> 事件动作。
+    /// </summary>
     private static async ValueTask ActionRemoveBuff(BaseRogueInstance rogue, RogueEventInstance eventInst,
         RogueDialogueEventActionData actionData)
     {
@@ -225,6 +249,9 @@ public static class RogueEventActionExecutor
         await rogue.RemoveBuffList(selectedBuffs.Select(x => x.BuffId).ToList());
     }
 
+    /// <summary>
+    /// 执行 <c>InvalidateOption</c> 事件动作。
+    /// </summary>
     private static async ValueTask ActionInvalidateOption(BaseRogueInstance rogue, RogueEventInstance eventInst,
         RogueDialogueEventActionData actionData)
     {
@@ -239,6 +266,9 @@ public static class RogueEventActionExecutor
         await ValueTask.CompletedTask;
     }
 
+    /// <summary>
+    /// 执行 <c>AddMiracle</c> 事件动作。
+    /// </summary>
     private static async ValueTask ActionAddMiracle(BaseRogueInstance rogue, RogueEventInstance eventInst,
         RogueDialogueEventActionData actionData)
     {
@@ -248,6 +278,9 @@ public static class RogueEventActionExecutor
         await rogue.AddMiracle(miracleId, RogueCommonActionResultSourceType.Dialogue);
     }
 
+    /// <summary>
+    /// 执行 <c>GetBuffInGroup</c> 事件动作。
+    /// </summary>
     private static async ValueTask ActionGetBuffInGroup(BaseRogueInstance rogue, RogueEventInstance eventInst,
         RogueDialogueEventActionData actionData)
     {
@@ -264,6 +297,9 @@ public static class RogueEventActionExecutor
         await rogue.AddBuffList(buffs);
     }
 
+    /// <summary>
+    /// 执行 <c>TriggerBattle</c> 事件动作。
+    /// </summary>
     private static async ValueTask ActionTriggerBattle(BaseRogueInstance rogue, RogueEventInstance eventInst,
         RogueDialogueEventActionData actionData)
     {
@@ -282,6 +318,9 @@ public static class RogueEventActionExecutor
         await ValueTask.CompletedTask;
     }
 
+    /// <summary>
+    /// 执行 <c>ChangeMoneyRatio</c> 事件动作。
+    /// </summary>
     private static async ValueTask ActionChangeMoneyRatio(BaseRogueInstance rogue, RogueEventInstance eventInst,
         RogueDialogueEventActionData actionData)
     {
@@ -298,6 +337,9 @@ public static class RogueEventActionExecutor
             await rogue.CostMoney(-updateAmount, showType);
     }
 
+    /// <summary>
+    /// 执行 <c>SetPrivateVariable</c> 事件动作。
+    /// </summary>
     private static async ValueTask ActionSetPrivateVariable(BaseRogueInstance rogue, RogueEventInstance eventInst,
         RogueDialogueEventActionData actionData)
     {
@@ -321,6 +363,9 @@ public static class RogueEventActionExecutor
         await ValueTask.CompletedTask;
     }
 
+    /// <summary>
+    /// 执行 <c>RandomActionByVariable</c> 事件动作。
+    /// </summary>
     private static async ValueTask ActionRandomActionByVariable(BaseRogueInstance rogue, RogueEventInstance eventInst,
         RogueDialogueEventActionData actionData)
     {
@@ -338,6 +383,9 @@ public static class RogueEventActionExecutor
             await ExecuteActions(rogue, eventInst, failAction.ToObject<List<RogueDialogueEventActionData>>()!);
     }
 
+    /// <summary>
+    /// 执行 <c>ChangePrivateVariable</c> 事件动作。
+    /// </summary>
     private static async ValueTask ActionChangePrivateVariable(BaseRogueInstance rogue, RogueEventInstance eventInst,
         RogueDialogueEventActionData actionData)
     {
@@ -374,6 +422,9 @@ public static class RogueEventActionExecutor
         await ValueTask.CompletedTask;
     }
 
+    /// <summary>
+    /// 执行 <c>GetBuffByRandomCount</c> 事件动作。
+    /// </summary>
     private static async ValueTask ActionGetBuffByRandomCount(BaseRogueInstance rogue, RogueEventInstance eventInst,
         RogueDialogueEventActionData actionData)
     {
@@ -393,6 +444,9 @@ public static class RogueEventActionExecutor
         await rogue.AddBuffList(notOwned.OrderBy(_ => Guid.NewGuid()).Take(Math.Min(count, notOwned.Count)).ToList());
     }
 
+    /// <summary>
+    /// 执行 <c>GetBuff</c> 事件动作。
+    /// </summary>
     private static async ValueTask ActionGetBuff(BaseRogueInstance rogue, RogueEventInstance eventInst,
         RogueDialogueEventActionData actionData)
     {
@@ -410,6 +464,9 @@ public static class RogueEventActionExecutor
         await rogue.AddBuffList(notOwned.OrderBy(_ => Guid.NewGuid()).Take(Math.Min(count, notOwned.Count)).ToList());
     }
 
+    /// <summary>
+    /// 执行 <c>GetMiracleByCategory</c> 事件动作。
+    /// </summary>
     private static async ValueTask ActionGetMiracleByCategory(BaseRogueInstance rogue, RogueEventInstance eventInst,
         RogueDialogueEventActionData actionData)
     {
@@ -435,6 +492,9 @@ public static class RogueEventActionExecutor
         await rogue.AddMiracleList(selectedMiracles.Select(x => x.MiracleID).ToList(), RogueCommonActionResultSourceType.Dialogue);
     }
 
+    /// <summary>
+    /// 执行 <c>DropFormula</c> 事件动作。
+    /// </summary>
     private static async ValueTask ActionDropFormula(BaseRogueInstance rogue, RogueEventInstance eventInst,
         RogueDialogueEventActionData actionData)
     {
@@ -442,6 +502,9 @@ public static class RogueEventActionExecutor
         await ValueTask.CompletedTask;
     }
 
+    /// <summary>
+    /// 执行 <c>AddFormula</c> 事件动作。
+    /// </summary>
     private static async ValueTask ActionAddFormula(BaseRogueInstance rogue, RogueEventInstance eventInst,
         RogueDialogueEventActionData actionData)
     {
@@ -460,6 +523,9 @@ public static class RogueEventActionExecutor
             await inst.RollFormula(count, categoryList);
     }
 
+    /// <summary>
+    /// 执行 <c>GetBuffInFormula</c> 事件动作。
+    /// </summary>
     private static async ValueTask ActionGetBuffInFormula(BaseRogueInstance rogue, RogueEventInstance eventInst,
         RogueDialogueEventActionData actionData)
     {
@@ -496,6 +562,9 @@ public static class RogueEventActionExecutor
         await rogue.AddBuffList(notOwned.OrderBy(_ => Guid.NewGuid()).Take(Math.Min(count, notOwned.Count)).ToList());  // avoid notOwned.Count < count
     }
 
+    /// <summary>
+    /// 执行 <c>EnhanceAllBuff</c> 事件动作。
+    /// </summary>
     private static async ValueTask ActionEnhanceAllBuff(BaseRogueInstance rogue, RogueEventInstance eventInst,
         RogueDialogueEventActionData actionData)
     {
@@ -504,6 +573,9 @@ public static class RogueEventActionExecutor
         await rogue.EnhanceBuffs(rogue.RogueBuffs.Where(x => x.BuffLevel == 1).Select(x => x.BuffId).ToList());
     }
 
+    /// <summary>
+    /// 执行 <c>GetBuffInFormulaUntilExpandAll</c> 事件动作。
+    /// </summary>
     private static async ValueTask ActionGetBuffInFormulaUntilExpandAll(BaseRogueInstance rogue,
         RogueEventInstance eventInst, RogueDialogueEventActionData actionData)
     {
@@ -544,6 +616,9 @@ public static class RogueEventActionExecutor
         }
     }
 
+    /// <summary>
+    /// 执行 <c>AddFormulaAndExpand</c> 事件动作。
+    /// </summary>
     private static async ValueTask ActionAddFormulaAndExpand(BaseRogueInstance rogue, RogueEventInstance eventInst,
         RogueDialogueEventActionData actionData)
     {
@@ -564,12 +639,18 @@ public static class RogueEventActionExecutor
         // TODO expand it
     }
 
+    /// <summary>
+    /// 执行 <c>DropMiracle</c> 事件动作。
+    /// </summary>
     private static async ValueTask ActionDropMiracle(BaseRogueInstance rogue, RogueEventInstance eventInst,
         RogueDialogueEventActionData actionData)
     {
         await ValueTask.CompletedTask;
     }
 
+    /// <summary>
+    /// 执行 <c>DropBuff</c> 事件动作。
+    /// </summary>
     private static async ValueTask ActionDropBuff(BaseRogueInstance rogue, RogueEventInstance eventInst,
         RogueDialogueEventActionData actionData)
     {
@@ -577,6 +658,9 @@ public static class RogueEventActionExecutor
         await ValueTask.CompletedTask;
     }
 
+    /// <summary>
+    /// 执行 <c>AddDialogueEvent</c> 事件动作。
+    /// </summary>
     private static async ValueTask ActionAddDialogueEvent(BaseRogueInstance rogue, RogueEventInstance eventInst,
         RogueDialogueEventActionData actionData)
     {

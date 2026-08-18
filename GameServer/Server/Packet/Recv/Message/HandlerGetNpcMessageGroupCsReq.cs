@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Message;
 [Opcode(CmdIds.GetNpcMessageGroupCsReq)]
 public class HandlerGetNpcMessageGroupCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>GetNpcMessageGroupCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = GetNpcMessageGroupCsReq.Parser.ParseFrom(data);

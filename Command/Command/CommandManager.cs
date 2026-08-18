@@ -21,6 +21,9 @@ public class CommandManager
     public Logger Logger { get; } = new("CommandManager");
     public Connection? Target { get; set; }
 
+    /// <summary>
+    /// 注册 <c>Commands</c>。
+    /// </summary>
     public void RegisterCommands()
     {
         Instance = this;
@@ -32,6 +35,9 @@ public class CommandManager
             I18NManager.Translate("Word.Command")));
     }
 
+    /// <summary>
+    /// 注册 <c>Command</c>。
+    /// </summary>
     public void RegisterCommand(Type type)
     {
         var attr = type.GetCustomAttribute<CommandInfoAttribute>();
@@ -46,6 +52,9 @@ public class CommandManager
             CommandAlias.Add(alias, attr.Name);
     }
 
+    /// <summary>
+    /// 启动当前组件或流程。
+    /// </summary>
     public void Start()
     {
         while (true)
@@ -70,6 +79,9 @@ public class CommandManager
         // ReSharper disable once FunctionNeverReturns
     }
 
+    /// <summary>
+    /// 读取 <c>Command</c>。
+    /// </summary>
     private string ReadCommand()
     {
         var input = new List<char>();
@@ -132,6 +144,9 @@ public class CommandManager
         return new string(input.ToArray());
     }
 
+    /// <summary>
+    /// 替换 <c>Input</c>。
+    /// </summary>
     private static void ReplaceInput(List<char> input, string newText)
     {
         while (input.Count > 0)
@@ -144,6 +159,9 @@ public class CommandManager
         Console.Write(newText);
     }
 
+    /// <summary>
+    /// 处理 <c>Command</c>。
+    /// </summary>
     public void HandleCommand(string input, ICommandSender sender)
     {
         try

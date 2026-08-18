@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.HeartDial;
 
 public class PacketHeartDialScriptChangeScNotify : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>HeartDialScriptChangeScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketHeartDialScriptChangeScNotify(HeartDialUnlockStatus status, HeartDialInfo? changedInfo = null) : base(
         CmdIds.HeartDialScriptChangeScNotify)
     {

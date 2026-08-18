@@ -8,6 +8,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.MarkChest;
 [Opcode(CmdIds.UpdateMarkChestCsReq)]
 public class HandlerUpdateMarkChestCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>UpdateMarkChestCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = UpdateMarkChestCsReq.Parser.ParseFrom(data);

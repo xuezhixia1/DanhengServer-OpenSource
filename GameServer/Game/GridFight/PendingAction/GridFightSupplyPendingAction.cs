@@ -13,6 +13,9 @@ public class GridFightSupplyPendingAction : BaseGridFightPendingAction
     public uint CurRerollNum { get; set; }
     public List<GridFightGameSupplyRoleInfo> RoleList { get; set; } = [];
 
+    /// <summary>
+    /// 初始化 <c>GridFightSupplyPendingAction</c> 实例。
+    /// </summary>
     public GridFightSupplyPendingAction(GridFightInstance inst) : base(inst)
     {
         for (var i = 0; i < 5; i++)
@@ -21,6 +24,9 @@ public class GridFightSupplyPendingAction : BaseGridFightPendingAction
         }
     }
 
+    /// <summary>
+    /// 重新执行随机抽取。
+    /// </summary>
     public async ValueTask Reroll()
     {
         if (MaxRerollNum <= CurRerollNum)
@@ -39,6 +45,9 @@ public class GridFightSupplyPendingAction : BaseGridFightPendingAction
             new GridFightPendingActionSyncData(GridFightSrc.KGridFightSrcNone, this)));
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public override GridFightPendingAction ToProto()
     {
         return new GridFightPendingAction
@@ -63,6 +72,9 @@ public class GridFightGameSupplyRoleInfo(uint roleId)
     public uint EquipmentId { get; set; } = GameData.GridFightEquipmentData.Values
         .Where(x => x.EquipCategory == GridFightEquipCategoryEnum.Craftable).ToList().RandomElement().ID;
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public GridFightSupplyRoleInfo ToProto()
     {
         return new GridFightSupplyRoleInfo

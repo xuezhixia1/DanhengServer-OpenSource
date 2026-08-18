@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.JukeBox;
 [Opcode(CmdIds.PlayBackGroundMusicCsReq)]
 public class HandlerPlayBackGroundMusicCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>PlayBackGroundMusicCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = PlayBackGroundMusicCsReq.Parser.ParseFrom(data);

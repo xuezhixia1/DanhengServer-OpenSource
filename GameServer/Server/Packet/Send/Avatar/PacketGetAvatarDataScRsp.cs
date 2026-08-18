@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Avatar;
 
 public class PacketGetAvatarDataScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>GetAvatarDataScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketGetAvatarDataScRsp(PlayerInstance player) : base(CmdIds.GetAvatarDataScRsp)
     {
         var proto = new GetAvatarDataScRsp

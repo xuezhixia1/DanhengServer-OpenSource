@@ -16,6 +16,9 @@ public class FriendRecordData : BaseDatabaseDataHelper
 
     public uint NextRecordId { get; set; }
 
+    /// <summary>
+    /// 添加 <c>AndRemoveOld</c>。
+    /// </summary>
     public void AddAndRemoveOld(FriendDevelopmentInfoPb info)
     {
         // get same type
@@ -38,6 +41,9 @@ public class FriendDevelopmentInfoPb
     public long Time { get; set; } = Extensions.GetUnixSec();
     public Dictionary<string, uint> Params { get; set; } = [];
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public FriendDevelopmentInfo ToProto()
     {
         var proto = new FriendDevelopmentInfo
@@ -103,6 +109,9 @@ public class ChallengeGroupStatisticsPb
     public Dictionary<uint, StoryGroupStatisticsPb>? StoryGroupStatistics { get; set; }
     public Dictionary<uint, BossGroupStatisticsPb>? BossGroupStatistics { get; set; }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public ChallengeGroupStatistics ToProto()
     {
         var proto = new ChallengeGroupStatistics
@@ -149,6 +158,9 @@ public class MemoryGroupStatisticsPb
     public uint Stars { get; set; }
     public List<List<ChallengeAvatarInfoPb>> Lineups { get; set; } = [];
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public MemoryGroupStatistics ToProto()
     {
         return new MemoryGroupStatistics
@@ -181,6 +193,9 @@ public class StoryGroupStatisticsPb
     public uint Stars { get; set; }
     public List<List<ChallengeAvatarInfoPb>> Lineups { get; set; } = [];
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public StoryGroupStatistics ToProto()
     {
         return new StoryGroupStatistics
@@ -215,6 +230,9 @@ public class BossGroupStatisticsPb
     public uint Stars { get; set; }
     public List<List<ChallengeAvatarInfoPb>> Lineups { get; set; } = [];
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public BossGroupStatistics ToProto()
     {
         return new BossGroupStatistics
@@ -246,6 +264,9 @@ public class ChallengeAvatarInfoPb
     public uint Id { get; set; }
     public AvatarType AvatarType { get; set; } = AvatarType.AvatarFormalType;
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public ChallengeAvatarInfo ToProto()
     {
         return new ChallengeAvatarInfo

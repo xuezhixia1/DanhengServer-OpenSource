@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.PlayerBoard;
 
 public class PacketGetPlayerBoardDataScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>GetPlayerBoardDataScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketGetPlayerBoardDataScRsp(PlayerInstance player) : base(CmdIds.GetPlayerBoardDataScRsp)
     {
         var proto = new GetPlayerBoardDataScRsp

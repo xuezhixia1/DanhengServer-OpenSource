@@ -14,6 +14,9 @@ public class GridFightTraitComponent(GridFightInstance inst) : BaseGridFightComp
 {
     public GridFightTraitInfoPb Data { get; set; } = new();
 
+    /// <summary>
+    /// 获取 <c>TraitRoles</c>。
+    /// </summary>
     public List<GridFightRoleInfoPb> GetTraitRoles(uint traitId)
     {
         var roleComp = Inst.GetComponent<GridFightRoleComponent>();
@@ -55,6 +58,9 @@ public class GridFightTraitComponent(GridFightInstance inst) : BaseGridFightComp
         return traitRoles;
     }
 
+    /// <summary>
+    /// 检查 <c>Trait</c> 是否满足要求。
+    /// </summary>
     public async ValueTask CheckTrait()
     {
         var itemsComp = Inst.GetComponent<GridFightItemsComponent>();
@@ -169,6 +175,9 @@ public class GridFightTraitComponent(GridFightInstance inst) : BaseGridFightComp
         }
     }
 
+    /// <summary>
+    /// 处理 <c>TraitEffect</c>。
+    /// </summary>
     public async ValueTask<List<BaseGridFightSyncData>> HandleTraitEffect(GridFightGameTraitEffectPb effect, uint prevLayer, uint nextLayer)
     {
         var itemsComp = Inst.GetComponent<GridFightItemsComponent>();
@@ -251,6 +260,9 @@ public class GridFightTraitComponent(GridFightInstance inst) : BaseGridFightComp
         return syncList;
     }
 
+    /// <summary>
+    /// 处理 <c>BattleEnd</c>。
+    /// </summary>
     public async ValueTask HandleBattleEnd(PVEBattleResultCsReq req, bool success)
     {
         var itemsComp = Inst.GetComponent<GridFightItemsComponent>();
@@ -338,6 +350,9 @@ public class GridFightTraitComponent(GridFightInstance inst) : BaseGridFightComp
         }
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public override GridFightGameInfo ToProto()
     {
         var roleComp = Inst.GetComponent<GridFightRoleComponent>();
@@ -354,6 +369,9 @@ public class GridFightTraitComponent(GridFightInstance inst) : BaseGridFightComp
 
 public static class GridFightTraitInfoPbExtensions
 {
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public static GridGameTraitInfo ToProto(this GridFightGameTraitPb info, GridFightRoleComponent roleComp)
     {
         var traitRoles = roleComp.Data.Roles.Where(x =>
@@ -368,6 +386,9 @@ public static class GridFightTraitInfoPbExtensions
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>SyncInfo</c>。
+    /// </summary>
     public static GridFightTraitSyncInfo ToSyncInfo(this GridFightGameTraitEffectPb info)
     {
         return new GridFightTraitSyncInfo
@@ -377,6 +398,9 @@ public static class GridFightTraitInfoPbExtensions
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>BattleInfo</c>。
+    /// </summary>
     public static BattleGridFightTraitInfo ToBattleInfo(this GridFightGameTraitPb info, GridFightRoleComponent roleComp)
     {
         var onGroundRoles = roleComp.Data.Roles.Where(x => x.Pos <= GridFightRoleComponent.PrepareAreaPos).ToList();
@@ -454,6 +478,9 @@ public static class GridFightTraitInfoPbExtensions
         return res;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public static GridFightTraitEffectInfo ToProto(this GridFightGameTraitEffectPb info)
     {
         var proto = new GridFightTraitEffectInfo
@@ -472,6 +499,9 @@ public static class GridFightTraitInfoPbExtensions
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>BattleInfo</c>。
+    /// </summary>
     public static BattleGridFightTraitEffectInfo ToBattleInfo(this GridFightGameTraitEffectPb info, GridFightRoleComponent roleComp)
     {
         var proto = new BattleGridFightTraitEffectInfo

@@ -5,6 +5,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Avatar;
 
 public class PacketUnlockSkilltreeScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>UnlockSkilltreeScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketUnlockSkilltreeScRsp(Retcode retCode) : base(CmdIds.UnlockSkilltreeScRsp)
     {
         var proto = new UnlockSkilltreeScRsp
@@ -15,6 +18,9 @@ public class PacketUnlockSkilltreeScRsp : BasePacket
         SetData(proto);
     }
 
+    /// <summary>
+    /// 构造 <c>UnlockSkilltreeScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketUnlockSkilltreeScRsp(uint pointId, uint level) : base(CmdIds.UnlockSkilltreeScRsp)
     {
         var proto = new UnlockSkilltreeScRsp

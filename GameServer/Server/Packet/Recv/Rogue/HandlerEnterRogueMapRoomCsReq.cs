@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Rogue;
 [Opcode(CmdIds.EnterRogueMapRoomCsReq)]
 public class HandlerEnterRogueMapRoomCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>EnterRogueMapRoomCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = EnterRogueMapRoomCsReq.Parser.ParseFrom(data);

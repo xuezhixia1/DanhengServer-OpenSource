@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.RogueCommon;
 
 public class PacketHandleRogueCommonPendingActionScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>HandleRogueCommonPendingActionScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketHandleRogueCommonPendingActionScRsp(int queuePosition, int queueLocation, bool selectBuff = false,
         bool selectMiracle = false, bool selectBonus = false, bool selectFormula = false,
         bool reforgeBuff = false, bool selectMagicUnit = false, bool selectScepter = false,

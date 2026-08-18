@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.RogueCommon;
 
 public class PacketRogueWorkbenchHandleFuncScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>RogueWorkbenchHandleFuncScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketRogueWorkbenchHandleFuncScRsp(Retcode retcode, uint funcId, RogueWorkbenchFunc? func) : base(
         CmdIds.RogueWorkbenchHandleFuncScRsp)
     {

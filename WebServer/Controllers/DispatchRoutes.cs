@@ -17,6 +17,9 @@ public class DispatchRoutes
     public static ConfigContainer Config = ConfigManager.Config;
     public static Logger Logger = new("DispatchServer");
 
+    /// <summary>
+    /// 查询 <c>Dispatch</c>。
+    /// </summary>
     [HttpGet("query_dispatch")]
     public string QueryDispatch()
     {
@@ -47,6 +50,9 @@ public class DispatchRoutes
         return Convert.ToBase64String(data.ToByteArray());
     }
 
+    /// <summary>
+    /// 返回账号风险检查的默认通过结果。
+    /// </summary>
     [HttpPost("/account/risky/api/check")]
     public ContentResult RiskyCheck()
     {
@@ -59,30 +65,45 @@ public class DispatchRoutes
     }
 
     // === AUTHENTICATION ===
+    /// <summary>
+    /// 校验账号凭据并返回登录结果。
+    /// </summary>
     [HttpPost("/hkrpg_global/mdk/shield/api/login")]
     public JsonResult Login([FromBody] LoginReqJson req)
     {
         return new UsernameLoginHandler().Handle(req.account!, req.password!, req.is_crypto);
     }
 
+    /// <summary>
+    /// 校验账号凭据并返回登录结果。
+    /// </summary>
     [HttpPost("/hkrpg_global/account/ma-passport/api/appLoginByPassword")]
     public JsonResult Login([FromBody] NewLoginReqJson req)
     {
         return new NewUsernameLoginHandler().Handle(req.account!, req.password!);
     }
 
+    /// <summary>
+    /// 校验登录令牌并返回认证结果。
+    /// </summary>
     [HttpPost("/hkrpg_global/mdk/shield/api/verify")]
     public JsonResult Verify([FromBody] VerifyReqJson req)
     {
         return new TokenLoginHandler().Handle(req.uid!, req.token!);
     }
 
+    /// <summary>
+    /// 处理 <c>V2</c> 登录请求。
+    /// </summary>
     [HttpPost("/hkrpg_global/combo/granter/login/v2/login")]
     public JsonResult LoginV2([FromBody] LoginV2ReqJson req)
     {
         return new ComboTokenGranterHandler().Handle(req.app_id, req.channel_id, req.data!, req.device!, req.sign!);
     }
 
+    /// <summary>
+    /// 获取 <c>Config</c>。
+    /// </summary>
     [HttpGet("/hkrpg_global/combo/granter/api/getConfig")]
     public ContentResult GetConfig()
     {
@@ -94,6 +115,9 @@ public class DispatchRoutes
         };
     }
 
+    /// <summary>
+    /// 返回客户端红点提示的空数据。
+    /// </summary>
     [HttpGet("/hkrpg_global/combo/red_dot/list")]
     [HttpPost("/hkrpg_global/combo/red_dot/list")]
     public ContentResult RedDot()
@@ -104,6 +128,9 @@ public class DispatchRoutes
         };
     }
 
+    /// <summary>
+    /// 返回公告弹窗的默认关闭状态。
+    /// </summary>
     [HttpGet("/common/hkrpg_global/announcement/api/getAlertAnn")]
     public ContentResult AlertAnn()
     {
@@ -116,6 +143,9 @@ public class DispatchRoutes
     }
 
 
+    /// <summary>
+    /// 返回公告图片的空列表。
+    /// </summary>
     [HttpGet("/common/hkrpg_global/announcement/api/getAlertPic")]
     public ContentResult AlertPic()
     {
@@ -127,6 +157,9 @@ public class DispatchRoutes
     }
 
 
+    /// <summary>
+    /// 加载 <c>Config</c> 数据。
+    /// </summary>
     [HttpGet("/hkrpg_global/mdk/shield/api/loadConfig")]
     public ContentResult LoadConfig()
     {
@@ -141,6 +174,9 @@ public class DispatchRoutes
 
     // === EXTRA ===
 
+    /// <summary>
+    /// 比较 <c>ProtocolVer</c>。
+    /// </summary>
     [HttpPost("/hkrpg_global/combo/granter/api/compareProtocolVersion")]
     public ContentResult CompareProtocolVer()
     {
@@ -151,6 +187,9 @@ public class DispatchRoutes
         };
     }
 
+    /// <summary>
+    /// 获取 <c>AgreementInfo</c>。
+    /// </summary>
     [HttpGet("/hkrpg_global/mdk/agreement/api/getAgreementInfos")]
     public ContentResult GetAgreementInfo()
     {
@@ -161,6 +200,9 @@ public class DispatchRoutes
         };
     }
 
+    /// <summary>
+    /// 返回客户端组合服务的静态配置。
+    /// </summary>
     [HttpGet("/combo/box/api/config/sdk/combo")]
     public ContentResult Combo()
     {
@@ -172,6 +214,9 @@ public class DispatchRoutes
         };
     }
 
+    /// <summary>
+    /// 返回客户端预缓存的默认关闭配置。
+    /// </summary>
     [HttpGet("/combo/box/api/config/sw/precache")]
     public ContentResult Precache()
     {
@@ -182,12 +227,18 @@ public class DispatchRoutes
         };
     }
 
+    /// <summary>
+    /// 获取 <c>Fp</c>。
+    /// </summary>
     [HttpGet("/device-fp/api/getFp")]
     public JsonResult GetFp([FromQuery] string device_fp)
     {
         return new FingerprintHandler().GetFp(device_fp);
     }
 
+    /// <summary>
+    /// 获取 <c>ExtList</c>。
+    /// </summary>
     [HttpGet("/device-fp/api/getExtList")]
     public ContentResult GetExtList()
     {
@@ -199,6 +250,9 @@ public class DispatchRoutes
         };
     }
 
+    /// <summary>
+    /// 获取 <c>ExperimentList</c>。
+    /// </summary>
     [HttpPost("/data_abtest_api/config/experiment/list")]
     public ContentResult GetExperimentList()
     {

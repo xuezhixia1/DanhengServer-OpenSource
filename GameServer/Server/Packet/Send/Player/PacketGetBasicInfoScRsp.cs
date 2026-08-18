@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Player;
 
 public class PacketGetBasicInfoScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>GetBasicInfoScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketGetBasicInfoScRsp(PlayerInstance player) : base(CmdIds.GetBasicInfoScRsp)
     {
         var proto = new GetBasicInfoScRsp

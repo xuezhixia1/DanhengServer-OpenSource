@@ -22,6 +22,9 @@ public class ResourceManager
     public static Logger Logger { get; } = new("ResourceManager");
     public static bool IsLoaded { get; set; }
 
+    /// <summary>
+    /// 加载 <c>GameData</c> 数据。
+    /// </summary>
     public static void LoadGameData()
     {
         LoadExcel();
@@ -68,6 +71,9 @@ public class ResourceManager
             GameData.AdventureModifierData.Add(adventureModifierConfig.Key, adventureModifierConfig.Value);
     }
 
+    /// <summary>
+    /// 加载 <c>Excel</c> 数据。
+    /// </summary>
     public static void LoadExcel()
     {
         var classes = Assembly.GetExecutingAssembly().GetTypes(); // Get all classes in the assembly
@@ -82,11 +88,17 @@ public class ResourceManager
         foreach (var cls in resList) cls.AfterAllDone();
     }
 
+    /// <summary>
+    /// 加载 <c>SingleExcel</c> 数据。
+    /// </summary>
     public static List<T>? LoadSingleExcel<T>(Type cls) where T : ExcelResource, new()
     {
         return LoadSingleExcelResource(cls) as List<T>;
     }
 
+    /// <summary>
+    /// 加载 <c>SingleExcelResource</c> 数据。
+    /// </summary>
     public static List<ExcelResource>? LoadSingleExcelResource(Type cls)
     {
         var attribute = (ResourceEntity?)Attribute.GetCustomAttribute(cls, typeof(ResourceEntity));
@@ -179,6 +191,9 @@ public class ResourceManager
         return resList;
     }
 
+    /// <summary>
+    /// 加载 <c>FloorInfo</c> 数据。
+    /// </summary>
     public static void LoadFloorInfo()
     {
         Logger.Info(I18NManager.Translate("Server.ServerInfo.LoadingItem", I18NManager.Translate("Word.FloorInfo")));
@@ -302,6 +317,9 @@ public class ResourceManager
             I18NManager.Translate("Word.FloorInfo")));
     }
 
+    /// <summary>
+    /// 加载 <c>MissionInfo</c> 数据。
+    /// </summary>
     public static void LoadMissionInfo()
     {
         Logger.Info(I18NManager.Translate("Server.ServerInfo.LoadingItem", I18NManager.Translate("Word.MissionInfo")));
@@ -352,6 +370,9 @@ public class ResourceManager
             I18NManager.Translate("Word.MissionInfo")));
     }
 
+    /// <summary>
+    /// 加载 <c>CustomFile</c> 数据。
+    /// </summary>
     public static T? LoadCustomFile<T>(string filetype, string filename)
     {
         Logger.Info(I18NManager.Translate("Server.ServerInfo.LoadingItem", filetype));
@@ -414,6 +435,9 @@ public class ResourceManager
         return customFile;
     }
 
+    /// <summary>
+    /// 加载 <c>MazeSkill</c> 数据。
+    /// </summary>
     public static void LoadMazeSkill()
     {
         Logger.Info(I18NManager.Translate("Server.ServerInfo.LoadingItem",
@@ -490,6 +514,9 @@ public class ResourceManager
             I18NManager.Translate("Word.MazeSkillInfo")));
     }
 
+    /// <summary>
+    /// 加载 <c>SummonUnit</c> 数据。
+    /// </summary>
     public static void LoadSummonUnit()
     {
         Logger.Info(I18NManager.Translate("Server.ServerInfo.LoadingItem",
@@ -534,6 +561,9 @@ public class ResourceManager
             I18NManager.Translate("Word.SummonUnitInfo")));
     }
 
+    /// <summary>
+    /// 加载 <c>DialogueInfo</c> 数据。
+    /// </summary>
     public static void LoadDialogueInfo()
     {
         Logger.Info(I18NManager.Translate("Server.ServerInfo.LoadingItem", I18NManager.Translate("Word.DialogueInfo")));
@@ -576,6 +606,9 @@ public class ResourceManager
             I18NManager.Translate("Word.DialogueInfo")));
     }
 
+    /// <summary>
+    /// 加载 <c>PerformanceInfo</c> 数据。
+    /// </summary>
     public static void LoadPerformanceInfo()
     {
         Logger.Info(I18NManager.Translate("Server.ServerInfo.LoadingItem",
@@ -655,6 +688,9 @@ public class ResourceManager
             I18NManager.Translate("Word.PerformanceInfo")));
     }
 
+    /// <summary>
+    /// 加载 <c>SubMissionInfo</c> 数据。
+    /// </summary>
     public static void LoadSubMissionInfo()
     {
         Logger.Info(
@@ -698,6 +734,9 @@ public class ResourceManager
             I18NManager.Translate("Word.SubMissionInfo")));
     }
 
+    /// <summary>
+    /// 加载 <c>RogueChestMapInfo</c> 数据。
+    /// </summary>
     public static void LoadRogueChestMapInfo()
     {
         Logger.Info(I18NManager.Translate("Server.ServerInfo.LoadingItem",
@@ -751,6 +790,9 @@ public class ResourceManager
             I18NManager.Translate("Word.RogueChestMapInfo")));
     }
 
+    /// <summary>
+    /// 加载 <c>AdventureModifier</c> 数据。
+    /// </summary>
     public static void LoadAdventureModifier()
     {
         Logger.Info(I18NManager.Translate("Server.ServerInfo.LoadingItem",
@@ -804,6 +846,9 @@ public class ResourceManager
             I18NManager.Translate("Word.AdventureModifierInfo")));
     }
 
+    /// <summary>
+    /// 加载 <c>LocalPlayer</c> 数据。
+    /// </summary>
     public static void LoadLocalPlayer()
     {
         Logger.Info(I18NManager.Translate("Server.ServerInfo.LoadingItem",
@@ -848,6 +893,9 @@ public class ResourceManager
             I18NManager.Translate("Word.LocalPlayerCharacterInfo")));
     }
 
+    /// <summary>
+    /// 加载 <c>ChessRogueRoomData</c> 数据。
+    /// </summary>
     public static void LoadChessRogueRoomData()
     {
         Logger.Info(I18NManager.Translate("Server.ServerInfo.LoadingItem",
@@ -918,6 +966,9 @@ public class ResourceManager
             I18NManager.Translate("Word.ChessRogueRoomInfo")));
     }
 
+    /// <summary>
+    /// 加载 <c>RogueTournRoomData</c> 数据。
+    /// </summary>
     public static void LoadRogueTournRoomData()
     {
         Logger.Info(I18NManager.Translate("Server.ServerInfo.LoadingItem",
@@ -963,6 +1014,9 @@ public class ResourceManager
             I18NManager.Translate("Word.RogueTournRoomInfo")));
     }
 
+    /// <summary>
+    /// 加载 <c>RogueMagicRoomData</c> 数据。
+    /// </summary>
     public static void LoadRogueMagicRoomData()
     {
         Logger.Info(I18NManager.Translate("Server.ServerInfo.LoadingItem",
@@ -1009,6 +1063,9 @@ public class ResourceManager
             I18NManager.Translate("Word.RogueMagicRoomInfo")));
     }
 
+    /// <summary>
+    /// 加载 <c>ChessRogueDiceSurfaceEffectData</c> 数据。
+    /// </summary>
     public static void LoadChessRogueDiceSurfaceEffectData()
     {
         Logger.Info(I18NManager.Translate("Server.ServerInfo.LoadingItem",
@@ -1048,6 +1105,9 @@ public class ResourceManager
             I18NManager.Translate("Word.RogueDiceSurfaceInfo")));
     }
 
+    /// <summary>
+    /// 加载 <c>RogueDialogueEventData</c> 数据。
+    /// </summary>
     public static void LoadRogueDialogueEventData()
     {
         Logger.Info(I18NManager.Translate("Server.ServerInfo.LoadingItem",
@@ -1107,6 +1167,9 @@ public class ResourceManager
             I18NManager.Translate("Word.DialogueInfo")));
     }
 
+    /// <summary>
+    /// 加载 <c>GridFightBasicRewardsData</c> 数据。
+    /// </summary>
     public static void LoadGridFightBasicRewardsData()
     {
         Logger.Info(I18NManager.Translate("Server.ServerInfo.LoadingItem",
@@ -1150,6 +1213,9 @@ public class ResourceManager
             I18NManager.Translate("Word.GridFightRewardsInfo")));
     }
 
+    /// <summary>
+    /// 添加 <c>RoomToGameData</c>。
+    /// </summary>
     public static void AddRoomToGameData(RogueDLCBlockTypeEnum type, ChessRogueRoomConfig room)
     {
         if (GameData.ChessRogueRoomData.TryGetValue(type, out var list))

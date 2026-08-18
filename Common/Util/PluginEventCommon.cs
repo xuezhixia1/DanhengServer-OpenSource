@@ -14,6 +14,9 @@ public static class PluginEventCommon
 
     #endregion
 
+    /// <summary>
+    /// 调用 <c>OnConsoleLog</c>。
+    /// </summary>
     public static void InvokeOnConsoleLog(string message)
     {
         OnConsoleLog?.Invoke(message);

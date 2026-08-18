@@ -8,6 +8,9 @@ public class PredicateTaskList : TaskConfigInfo
     public List<TaskConfigInfo> SuccessTaskList { get; set; } = [];
     public List<TaskConfigInfo> FailedTaskList { get; set; } = [];
 
+    /// <summary>
+    /// 加载 <c>FromJsonObject</c> 数据。
+    /// </summary>
     public new static TaskConfigInfo LoadFromJsonObject(JObject obj)
     {
         PredicateTaskList info = new();

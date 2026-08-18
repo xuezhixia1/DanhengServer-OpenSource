@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.MapRotation;
 [Opcode(CmdIds.EnterMapRotationRegionCsReq)]
 public class HandlerEnterMapRotationRegionCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>EnterMapRotationRegionCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = EnterMapRotationRegionCsReq.Parser.ParseFrom(data);

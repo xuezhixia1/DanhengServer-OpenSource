@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.PlayerBoard;
 [Opcode(CmdIds.SetSignatureCsReq)]
 public class HandlerSetSignatureCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>SetSignatureCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = SetSignatureCsReq.Parser.ParseFrom(data);

@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.ChessRogue;
 
 public class PacketChessRogueUpdateDiceInfoScNotify : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>ChessRogueUpdateDiceInfoScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketChessRogueUpdateDiceInfoScNotify(ChessRogueDiceInstance dice) : base(
         CmdIds.ChessRogueUpdateDiceInfoScNotify)
     {

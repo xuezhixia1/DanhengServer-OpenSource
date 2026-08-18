@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.RogueCommon;
 
 public class PacketSyncRogueCommonPendingActionScNotify : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>SyncRogueCommonPendingActionScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketSyncRogueCommonPendingActionScNotify(RogueActionInstance actionInstance, RogueSubModeEnum rogueSubmode)
         : base(
             CmdIds.SyncRogueCommonPendingActionScNotify)

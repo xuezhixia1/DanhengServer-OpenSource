@@ -13,6 +13,9 @@ public class RogueDialogueBaseConfigInfo
     [JsonIgnore] public LevelGraphConfigInfo? DialogueInfo { get; set; }
     [JsonIgnore] public RogueDialogueEventConfigInfo? OptionInfo { get; set; }
 
+    /// <summary>
+    /// 在当前资源加载后登记或补充派生数据。
+    /// </summary>
     public void Loaded()
     {
         var logger = Logger.GetByClassName();

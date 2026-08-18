@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Raid;
 [Opcode(CmdIds.GetSaveRaidCsReq)]
 public class HandlerGetSaveRaidCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>GetSaveRaidCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = GetSaveRaidCsReq.Parser.ParseFrom(data);

@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Player;
 [Opcode(CmdIds.UpdatePlayerSettingCsReq)]
 public class HandlerUpdatePlayerSettingCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>UpdatePlayerSettingCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = UpdatePlayerSettingCsReq.Parser.ParseFrom(data);

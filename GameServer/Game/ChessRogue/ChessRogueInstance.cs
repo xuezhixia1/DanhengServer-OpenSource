@@ -20,6 +20,9 @@ namespace EggLink.DanhengServer.GameServer.Game.ChessRogue;
 
 public class ChessRogueInstance : BaseRogueInstance
 {
+    /// <summary>
+    /// 初始化 <c>ChessRogueInstance</c> 实例。
+    /// </summary>
     public ChessRogueInstance(PlayerInstance player, RogueDLCAreaExcel areaExcel, RogueNousAeonExcel aeonExcel,
         RogueSubModeEnum rogueSubMode, int branchId) : base(player, rogueSubMode, aeonExcel.RogueBuffType)
     {
@@ -78,6 +81,9 @@ public class ChessRogueInstance : BaseRogueInstance
 
     public List<int> DisableAeonIds { get; set; } = [];
 
+    /// <summary>
+    /// 处理 <c>BattleStart</c> 事件。
+    /// </summary>
     public override void OnBattleStart(BattleInstance battle)
     {
         base.OnBattleStart(battle);
@@ -120,6 +126,9 @@ public class ChessRogueInstance : BaseRogueInstance
         modifier.BeforeBattle(this, battle);
     }
 
+    /// <summary>
+    /// 计算 <c>Difficulty</c>。
+    /// </summary>
     public void CalculateDifficulty(BattleInstance battle)
     {
         if (DifficultyExcel.Count > 0)
@@ -161,6 +170,9 @@ public class ChessRogueInstance : BaseRogueInstance
         }
     }
 
+    /// <summary>
+    /// 处理 <c>BattleEnd</c> 事件。
+    /// </summary>
     public override async ValueTask OnBattleEnd(BattleInstance battle, PVEBattleResultCsReq req)
     {
         foreach (var miracle in RogueMiracles.Values) miracle.OnEndBattle(battle);
@@ -197,6 +209,9 @@ public class ChessRogueInstance : BaseRogueInstance
 
     #region Modifier
 
+    /// <summary>
+    /// 应用 <c>Modifier</c>。
+    /// </summary>
     public async ValueTask ApplyModifier(int selectCellId)
     {
         if (DiceInstance.Modifier == null) return;
@@ -222,6 +237,9 @@ public class ChessRogueInstance : BaseRogueInstance
 
     #region Buff Management
 
+    /// <summary>
+    /// 处理 <c>MazeBuffModifier</c>。
+    /// </summary>
     public override void HandleMazeBuffModifier(AdventureModifierConfig config, MazeBuff buff)
     {
         var task = config.OnBeforeBattle;
@@ -254,6 +272,9 @@ public class ChessRogueInstance : BaseRogueInstance
         }
     }
 
+    /// <summary>
+    /// 随机抽取 <c>Buff</c>。
+    /// </summary>
     public override async ValueTask RollBuff(int amount)
     {
         if (CurCell!.BlockType == RogueDLCBlockTypeEnum.MonsterBoss)
@@ -267,6 +288,9 @@ public class ChessRogueInstance : BaseRogueInstance
         }
     }
 
+    /// <summary>
+    /// 添加 <c>AeonBuff</c>。
+    /// </summary>
     public async ValueTask AddAeonBuff() // TODO: support for aeon cross
     {
         if (AeonBuffPending) return;
@@ -331,6 +355,9 @@ public class ChessRogueInstance : BaseRogueInstance
         }
     }
 
+    /// <summary>
+    /// 更新 <c>Menu</c>。
+    /// </summary>
     public override async ValueTask UpdateMenu(int position = 0)
     {
         await base.UpdateMenu(position);
@@ -343,6 +370,9 @@ public class ChessRogueInstance : BaseRogueInstance
 
     #region Map Management
 
+    /// <summary>
+    /// 进入 <c>NextLayer</c>。
+    /// </summary>
     public async ValueTask EnterNextLayer()
     {
         HistoryCell.Clear();
@@ -355,6 +385,9 @@ public class ChessRogueInstance : BaseRogueInstance
         await Player.SendPacket(new PacketChessRogueEnterNextLayerScRsp(this));
     }
 
+    /// <summary>
+    /// 生成 <c>Layer</c>。
+    /// </summary>
     public void GenerateLayer()
     {
         var level = Layers.IndexOf(CurLayer) + 1;
@@ -388,6 +421,9 @@ public class ChessRogueInstance : BaseRogueInstance
         }
     }
 
+    /// <summary>
+    /// 进入 <c>Cell</c>。
+    /// </summary>
     public async ValueTask EnterCell(int id, int monsterId = 0)
     {
         if (RogueCells.TryGetValue(id, out var cell))
@@ -416,6 +452,9 @@ public class ChessRogueInstance : BaseRogueInstance
         }
     }
 
+    /// <summary>
+    /// 选择 <c>Cell</c>。
+    /// </summary>
     public async ValueTask SelectCell(int cellId)
     {
         var cell = RogueCells[cellId];
@@ -439,6 +478,9 @@ public class ChessRogueInstance : BaseRogueInstance
 
     #region Dice Management
 
+    /// <summary>
+    /// 随机抽取 <c>Dice</c>。
+    /// </summary>
     public async ValueTask RollDice()
     {
         DiceInstance.RollDice();
@@ -447,6 +489,9 @@ public class ChessRogueInstance : BaseRogueInstance
         await Player.SendPacket(new PacketChessRogueRollDiceScRsp(DiceInstance));
     }
 
+    /// <summary>
+    /// 重新随机抽取 <c>Dice</c>。
+    /// </summary>
     public async ValueTask ReRollDice()
     {
         DiceInstance.RerollTimes--;
@@ -456,6 +501,9 @@ public class ChessRogueInstance : BaseRogueInstance
         await Player.SendPacket(new PacketChessRogueReRollDiceScRsp(DiceInstance));
     }
 
+    /// <summary>
+    /// 按指定结果覆盖本次骰子点数。
+    /// </summary>
     public async ValueTask CheatDice(int surfaceId)
     {
         DiceInstance.CheatTimes--;
@@ -465,6 +513,9 @@ public class ChessRogueInstance : BaseRogueInstance
         await Player.SendPacket(new PacketChessRogueCheatRollScRsp(DiceInstance, surfaceId));
     }
 
+    /// <summary>
+    /// 确认 <c>Roll</c>。
+    /// </summary>
     public async ValueTask ConfirmRoll()
     {
         await DiceInstance.ConfirmDice();
@@ -490,6 +541,9 @@ public class ChessRogueInstance : BaseRogueInstance
 
     #region Action Management
 
+    /// <summary>
+    /// 消耗 <c>ActionPoint</c>。
+    /// </summary>
     public async ValueTask CostActionPoint(int cost)
     {
         ActionPoint -= cost;
@@ -497,6 +551,9 @@ public class ChessRogueInstance : BaseRogueInstance
         await Player.SendPacket(new PacketChessRogueUpdateActionPointScNotify(ActionPoint));
     }
 
+    /// <summary>
+    /// 退出 <c>Rogue</c>。
+    /// </summary>
     public async ValueTask QuitRogue()
     {
         CurLevelStatus = ChessRogueLevelStatus.ChessRogueLevelFinish;
@@ -509,6 +566,9 @@ public class ChessRogueInstance : BaseRogueInstance
         await Player.SendPacket(new PacketChessRogueQuitScRsp(this));
     }
 
+    /// <summary>
+    /// 离开 <c>Rogue</c>。
+    /// </summary>
     public async ValueTask LeaveRogue()
     {
         CurLevelStatus = ChessRogueLevelStatus.ChessRogueLevelFinish;
@@ -525,6 +585,9 @@ public class ChessRogueInstance : BaseRogueInstance
 
     #region Serialization
 
+    /// <summary>
+    /// 将当前对象转换为 <c>StageProto</c>。
+    /// </summary>
     public ChessRogueInfo ToStageProto()
     {
         var playerInfo = new ChessRogueInfo
@@ -536,6 +599,9 @@ public class ChessRogueInstance : BaseRogueInstance
         return playerInfo;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>RogueGameInfo</c>。
+    /// </summary>
     public ChessRogueGameInfo ToRogueGameInfo()
     {
         var proto = new ChessRogueGameInfo
@@ -559,6 +625,9 @@ public class ChessRogueInstance : BaseRogueInstance
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>MiracleInfo</c>。
+    /// </summary>
     public ChessRogueMiracleInfo ToMiracleInfo()
     {
         var proto = new ChessRogueMiracleInfo
@@ -572,6 +641,9 @@ public class ChessRogueInstance : BaseRogueInstance
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>BuffInfo</c>。
+    /// </summary>
     public ChessRogueBuffInfo ToBuffInfo()
     {
         var proto = new ChessRogueBuffInfo
@@ -584,6 +656,9 @@ public class ChessRogueInstance : BaseRogueInstance
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>AeonInfo</c>。
+    /// </summary>
     public ChessRogueAeonInfo ToAeonInfo()
     {
         var proto = new ChessRogueAeonInfo
@@ -594,6 +669,9 @@ public class ChessRogueInstance : BaseRogueInstance
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>GameAeonInfo</c>。
+    /// </summary>
     public ChessRogueGameAeonInfo ToGameAeonInfo()
     {
         var proto = new ChessRogueGameAeonInfo
@@ -604,6 +682,9 @@ public class ChessRogueInstance : BaseRogueInstance
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>LineupInfo</c>。
+    /// </summary>
     public ChessRogueLineupInfo ToLineupInfo()
     {
         var proto = new ChessRogueLineupInfo
@@ -636,6 +717,9 @@ public class ChessRogueInstance : BaseRogueInstance
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>GameInfo</c>。
+    /// </summary>
     public List<RogueGameInfo> ToGameInfo()
     {
         var proto = new List<RogueGameInfo>
@@ -662,6 +746,9 @@ public class ChessRogueInstance : BaseRogueInstance
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>DifficultyInfo</c>。
+    /// </summary>
     public ChessRogueCurrentDifficultyInfo ToDifficultyInfo()
     {
         var proto = new ChessRogueCurrentDifficultyInfo();
@@ -671,6 +758,9 @@ public class ChessRogueInstance : BaseRogueInstance
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>DifficultyLevelInfo</c>。
+    /// </summary>
     public RogueDifficultyLevelInfo ToDifficultyLevelInfo()
     {
         var proto = new RogueDifficultyLevelInfo();
@@ -680,6 +770,9 @@ public class ChessRogueInstance : BaseRogueInstance
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>VirtualItemInfo</c>。
+    /// </summary>
     public RogueVirtualItem ToVirtualItemInfo()
     {
         return new RogueVirtualItem
@@ -688,6 +781,9 @@ public class ChessRogueInstance : BaseRogueInstance
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>LevelInfo</c>。
+    /// </summary>
     public ChessRogueLevelInfo ToLevelInfo()
     {
         List<uint> canSelected = [];
@@ -728,6 +824,9 @@ public class ChessRogueInstance : BaseRogueInstance
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>FinishInfo</c>。
+    /// </summary>
     public ChessRogueFinishInfo ToFinishInfo()
     {
         var info = new ChessRogueFinishInfo

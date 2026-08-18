@@ -8,6 +8,9 @@ public class GridFightRoleUpdateSyncData(GridFightSrc src, GridFightRoleInfoPb r
 {
     public GridFightRoleInfoPb Role { get; set; } = role;
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public override GridFightSyncData ToProto()
     {
         return new GridFightSyncData

@@ -12,6 +12,9 @@ public class Crypto
 
     public static Ec2b? ClientSecretKey { get; set; }
 
+    /// <summary>
+    /// 对数据执行异或运算。
+    /// </summary>
     public static void Xor(byte[] packet, byte[] key)
     {
         try
@@ -24,6 +27,9 @@ public class Crypto
         }
     }
 
+    /// <summary>
+    /// 生成 <c>XorKey</c>。
+    /// </summary>
     public static byte[] GenerateXorKey(ulong seed)
     {
         var key = new byte[4096];
@@ -46,6 +52,9 @@ public class Crypto
         return key;
     }
 
+    /// <summary>
+    /// 初始化 <c>Ec2b</c>。
+    /// </summary>
     public static Ec2b? InitEc2b()
     {
         var filePath = ConfigManager.Config.Path.ConfigPath + "/ClientSecretKey.ec2b";
@@ -73,6 +82,9 @@ public class Crypto
     }
 
     // Simple way to create a unique session key
+    /// <summary>
+    /// 创建 <c>SessionKey</c>。
+    /// </summary>
     public static string CreateSessionKey(string accountUid)
     {
         var random = new byte[64];

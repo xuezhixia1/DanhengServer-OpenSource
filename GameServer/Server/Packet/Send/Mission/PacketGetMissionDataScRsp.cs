@@ -8,6 +8,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Mission;
 
 public class PacketGetMissionDataScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>GetMissionDataScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketGetMissionDataScRsp(PlayerInstance player) : base(CmdIds.GetMissionDataScRsp)
     {
         var proto = new GetMissionDataScRsp

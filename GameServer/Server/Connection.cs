@@ -25,6 +25,9 @@ public class Connection(KcpConversation conversation, IPEndPoint remote) : Danhe
 
     public List<PacketActionData> CustomPacketQueue { get; set; } = [];
 
+    /// <summary>
+    /// 获取 <c>CurActionData</c>。
+    /// </summary>
     private PacketActionData? GetCurActionData()
     {
         if (CustomPacketQueue.Count == 0) return null;
@@ -33,6 +36,9 @@ public class Connection(KcpConversation conversation, IPEndPoint remote) : Danhe
         return actionData;
     }
 
+    /// <summary>
+    /// 启动当前组件或流程。
+    /// </summary>
     public override async void Start()
     {
         Logger.Info($"New connection from {RemoteEndPoint}.");
@@ -40,6 +46,9 @@ public class Connection(KcpConversation conversation, IPEndPoint remote) : Danhe
         await ReceiveLoop();
     }
 
+    /// <summary>
+    /// 停止当前组件或流程。
+    /// </summary>
     public override void Stop()
     {
         Player?.OnLogoutAsync();
@@ -47,6 +56,9 @@ public class Connection(KcpConversation conversation, IPEndPoint remote) : Danhe
         base.Stop();
     }
 
+    /// <summary>
+    /// 接收 <c>Loop</c>。
+    /// </summary>
     protected async Task ReceiveLoop()
     {
         while (!CancelToken.IsCancellationRequested)
@@ -86,6 +98,9 @@ public class Connection(KcpConversation conversation, IPEndPoint remote) : Danhe
     }
 
     // DO THE PROCESSING OF THE GAME PACKET
+    /// <summary>
+    /// 处理 <c>MessageAsync</c>。
+    /// </summary>
     private async Task ProcessMessageAsync(Memory<byte> data)
     {
         var gamePacket = data.ToArray();
@@ -126,6 +141,9 @@ public class Connection(KcpConversation conversation, IPEndPoint remote) : Danhe
         }
     }
 
+    /// <summary>
+    /// 处理 <c>Packet</c>。
+    /// </summary>
     private async Task HandlePacket(ushort opcode, byte[] header, byte[] payload)
     {
         // check if it's a custom packet

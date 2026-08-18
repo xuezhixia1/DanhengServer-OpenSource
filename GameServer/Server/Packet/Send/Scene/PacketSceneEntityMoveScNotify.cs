@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Scene;
 
 public class PacketSceneEntityMoveScNotify : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>SceneEntityMoveScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketSceneEntityMoveScNotify(PlayerInstance player) : base(CmdIds.SceneEntityMoveScNotify)
     {
         var proto = new SceneEntityMoveScNotify

@@ -12,11 +12,17 @@ public class RogueMapExcel : ExcelResource
     public List<int> NextSiteIDList { get; set; } = [];
     public List<int> LevelList { get; set; } = [];
 
+    /// <summary>
+    /// 获取当前资源的唯一标识。
+    /// </summary>
     public override int GetId()
     {
         return RogueMapID * 1000 + SiteID;
     }
 
+    /// <summary>
+    /// 在当前资源加载后登记或补充派生数据。
+    /// </summary>
     public override void Loaded()
     {
         if (GameData.RogueMapData.TryGetValue(RogueMapID, out var map))

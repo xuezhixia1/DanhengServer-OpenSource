@@ -26,6 +26,9 @@ public class Ec2b
         GenerateDecryptionVector(scrambledKey, Data);
     }
 
+    /// <summary>
+    /// 读取并返回当前数据。
+    /// </summary>
     public static Ec2b Read(byte[] input)
     {
         if (input == null || input.Length < 2076) throw new Exception("Input data is too short.");
@@ -57,6 +60,9 @@ public class Ec2b
         return new Ec2b(key, data);
     }
 
+    /// <summary>
+    /// 生成 <c>Ec2b</c>。
+    /// </summary>
     public static Ec2b GenerateEc2b()
     {
         var key = new byte[KEY_SIZE];
@@ -73,6 +79,9 @@ public class Ec2b
         return new Ec2b(key, data);
     }
 
+    /// <summary>
+    /// 获取 <c>Bytes</c>。
+    /// </summary>
     public byte[] GetBytes()
     {
         var output = new byte[4 + 4 + KEY_SIZE + 4 + DATA_SIZE];
@@ -95,16 +104,25 @@ public class Ec2b
         return output;
     }
 
+    /// <summary>
+    /// 获取 <c>Seed</c>。
+    /// </summary>
     public ulong GetSeed()
     {
         return Seed;
     }
 
+    /// <summary>
+    /// 获取 <c>XorKey</c>。
+    /// </summary>
     public byte[] GetXorKey()
     {
         return XorKey;
     }
 
+    /// <summary>
+    /// 生成 <c>DecryptionVector</c>。
+    /// </summary>
     private void GenerateDecryptionVector(byte[] key, byte[] crypt)
     {
         var output = new List<byte>(4096);
@@ -132,6 +150,9 @@ public class Ec2b
         XorKey = output.ToArray();
     }
 
+    /// <summary>
+    /// 扰乱并派生会话密钥数据。
+    /// </summary>
     private static void KeyScramble(byte[] key)
     {
         var roundKeys = new byte[176];

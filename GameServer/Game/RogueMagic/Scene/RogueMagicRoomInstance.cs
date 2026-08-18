@@ -19,6 +19,9 @@ public class RogueMagicRoomInstance(int roomIndex, RogueMagicLevelInstance level
 
     public RogueMagicAdventureInstance? AdventureInstance { get; set; }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public RogueMagicRoomInfo ToProto()
     {
         return new RogueMagicRoomInfo
@@ -29,6 +32,9 @@ public class RogueMagicRoomInstance(int roomIndex, RogueMagicLevelInstance level
         };
     }
 
+    /// <summary>
+    /// 初始化当前组件。
+    /// </summary>
     public void Init(RogueMagicRoomTypeEnum type)
     {
         if (Status == RogueMagicRoomStatus.Processing || Status == RogueMagicRoomStatus.Finish)
@@ -61,6 +67,9 @@ public class RogueMagicRoomInstance(int roomIndex, RogueMagicLevelInstance level
         }
     }
 
+    /// <summary>
+    /// 获取 <c>LoadGroupList</c>。
+    /// </summary>
     public List<int> GetLoadGroupList()
     {
         var groupList = new List<int>();

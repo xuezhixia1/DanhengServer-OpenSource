@@ -31,6 +31,9 @@ public class PropInfo : PositionInfo
 
     [JsonIgnore] public bool IsLevelBtn { get; set; }
 
+    /// <summary>
+    /// 加载当前组件所需的数据。
+    /// </summary>
     public void Load(GroupInfo info)
     {
         if (ValueSource == null) return;

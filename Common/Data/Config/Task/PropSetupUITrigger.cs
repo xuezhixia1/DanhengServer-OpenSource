@@ -26,6 +26,9 @@ public class PropSetupUITrigger : TaskConfigInfo
     public PredicateConfigInfo OnEnterFilter { get; set; } = new();
     public TargetEvaluator TargetType { get; set; } = new();
 
+    /// <summary>
+    /// 加载 <c>FromJsonObject</c> 数据。
+    /// </summary>
     public new static TaskConfigInfo LoadFromJsonObject(JObject obj)
     {
         PropSetupUITrigger info = new();

@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Avatar;
 [Opcode(CmdIds.SetMultipleAvatarPathsCsReq)]
 public class HandlerSetMultipleAvatarPathsCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>SetMultipleAvatarPathsCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = SetMultipleAvatarPathsCsReq.Parser.ParseFrom(data);

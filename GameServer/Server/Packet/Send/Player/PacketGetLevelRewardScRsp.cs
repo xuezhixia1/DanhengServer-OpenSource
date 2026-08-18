@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Player;
 
 public class PacketGetLevelRewardScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>GetLevelRewardScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketGetLevelRewardScRsp(uint level, List<ItemData> reward) : base(CmdIds.GetLevelRewardScRsp)
     {
         var proto = new GetLevelRewardScRsp
@@ -19,6 +22,9 @@ public class PacketGetLevelRewardScRsp : BasePacket
         SetData(proto);
     }
 
+    /// <summary>
+    /// 构造 <c>GetLevelRewardScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketGetLevelRewardScRsp(Retcode retCode) : base(CmdIds.GetLevelRewardScRsp)
     {
         var proto = new GetLevelRewardScRsp

@@ -11,66 +11,105 @@ namespace EggLink.DanhengServer.GameServer.Plugin.Event;
 
 public static class PluginEvent
 {
+    /// <summary>
+    /// 调用 <c>OnPlayerHeartBeat</c>。
+    /// </summary>
     public static void InvokeOnPlayerHeartBeat(PlayerInstance player)
     {
         OnPlayerHeartBeat?.Invoke(player);
     }
 
+    /// <summary>
+    /// 调用 <c>OnPlayerLogin</c>。
+    /// </summary>
     public static void InvokeOnPlayerLogin(PlayerInstance player)
     {
         OnPlayerLogin?.Invoke(player);
     }
 
+    /// <summary>
+    /// 调用 <c>OnPlayerLogout</c>。
+    /// </summary>
     public static void InvokeOnPlayerLogout(PlayerInstance player)
     {
         OnPlayerLogout?.Invoke(player);
     }
 
+    /// <summary>
+    /// 调用 <c>OnPlayerFinishSubMission</c>。
+    /// </summary>
     public static void InvokeOnPlayerFinishSubMission(PlayerInstance player, int missionId)
     {
         OnPlayerFinishSubMission?.Invoke(player, missionId);
     }
 
+    /// <summary>
+    /// 调用 <c>OnPlayerFinishMainMission</c>。
+    /// </summary>
     public static void InvokeOnPlayerFinishMainMission(PlayerInstance player, int missionId)
     {
         OnPlayerFinishMainMission?.Invoke(player, missionId);
     }
 
+    /// <summary>
+    /// 调用 <c>OnPlayerInteract</c>。
+    /// </summary>
     public static void InvokeOnPlayerInteract(PlayerInstance player, EntityProp prop)
     {
         OnPlayerInteract?.Invoke(player, prop);
     }
 
+    /// <summary>
+    /// 调用 <c>OnPlayerLoadScene</c>。
+    /// </summary>
     public static void InvokeOnPlayerLoadScene(PlayerInstance player, SceneInstance scene)
     {
         OnPlayerLoadScene?.Invoke(player, scene);
     }
 
+    /// <summary>
+    /// 调用 <c>OnPlayerEnterBattle</c>。
+    /// </summary>
     public static void InvokeOnPlayerEnterBattle(PlayerInstance player, BattleInstance battle)
     {
         OnPlayerEnterBattle?.Invoke(player, battle);
     }
 
+    /// <summary>
+    /// 调用 <c>OnPlayerQuitBattle</c>。
+    /// </summary>
     public static void InvokeOnPlayerQuitBattle(PlayerInstance player, PVEBattleResultCsReq result)
     {
         OnPlayerQuitBattle?.Invoke(player, result);
     }
 
+    /// <summary>
+    /// 调用 <c>OnPlayerEnterChallenge</c>。
+    /// </summary>
     public static void InvokeOnPlayerEnterChallenge(PlayerInstance player, BaseChallengeInstance challenge)
     {
         OnPlayerEnterChallenge?.Invoke(player, challenge);
     }
 
+    /// <summary>
+    /// 调用 <c>OnPlayerQuitChallenge</c>。
+    /// </summary>
     public static void InvokeOnPlayerQuitChallenge(PlayerInstance player, BaseChallengeInstance? challenge)
     {
         OnPlayerQuitChallenge?.Invoke(player, challenge);
     }
 
+    /// <summary>
+    /// 调用 <c>OnPlayerSyncLineup</c>。
+    /// </summary>
     public static void InvokeOnPlayerSyncLineup(PlayerInstance player, LineupInfo? lineup)
     {
         OnPlayerSyncLineup?.Invoke(player, lineup);
     }
 
+    /// <summary>
+    /// 调用 <c>OnPlayerUseCommand</c>。
+    /// </summary>
     public static void InvokeOnPlayerUseCommand(ICommandSender sender, string command)
     {
         OnPlayerUseCommand?.Invoke(sender, command);

@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Scene;
 [Opcode(CmdIds.RefreshTriggerByClientCsReq)]
 public class HandlerRefreshTriggerByClientCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>RefreshTriggerByClientCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = RefreshTriggerByClientCsReq.Parser.ParseFrom(data);

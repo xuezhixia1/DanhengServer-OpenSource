@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Phone;
 
 public class PacketGetPhoneDataScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>GetPhoneDataScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketGetPhoneDataScRsp(PlayerInstance player) : base(CmdIds.GetPhoneDataScRsp)
     {
         var proto = new GetPhoneDataScRsp

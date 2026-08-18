@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Tutorial;
 [Opcode(CmdIds.GetTutorialGuideCsReq)]
 public class HandlerGetTutorialGuideCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>GetTutorialGuideCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         if (ConfigManager.Config.ServerOption.EnableMission) // If missions are enabled

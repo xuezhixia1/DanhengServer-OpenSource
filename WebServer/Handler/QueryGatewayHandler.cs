@@ -15,6 +15,9 @@ internal partial class QueryGatewayHandler
     public static Logger Logger = new("GatewayServer");
     public string Data;
 
+    /// <summary>
+    /// 初始化 <c>QueryGatewayHandler</c> 实例。
+    /// </summary>
     public QueryGatewayHandler(GateWayRequest req)
     {
         var config = ConfigManager.Config;
@@ -65,6 +68,9 @@ internal partial class QueryGatewayHandler
         Data = Convert.ToBase64String(gateServer.ToByteArray());
     }
 
+    /// <summary>
+    /// 获取 <c>RemoteHotfix</c>。
+    /// </summary>
     private async Task<bool> FetchRemoteHotfix(GateWayRequest req, BaseRegionEnum region, GateServer gateServer)
     {
         try
@@ -134,6 +140,9 @@ internal partial class QueryGatewayHandler
         return false;
     }
 
+    /// <summary>
+    /// 使用 <c>LocalHotfix</c>。
+    /// </summary>
     private void UseLocalHotfix(GateWayRequest req, BaseRegionEnum region, string baseUrl, GateServer gateServer)
     {
         var ver = VersionRegex().Replace(req.version, "");
@@ -158,6 +167,9 @@ internal partial class QueryGatewayHandler
         }
     }
 
+    /// <summary>
+    /// 获取 <c>GatewayUrlByVersion</c>。
+    /// </summary>
     private string GetGatewayUrlByVersion(string version)
     {
         if (version.Contains("CNPROD", StringComparison.OrdinalIgnoreCase))
@@ -191,6 +203,9 @@ internal partial class QueryGatewayHandler
         }
     }
 
+    /// <summary>
+    /// 提供用于识别客户端版本标记的正则表达式。
+    /// </summary>
     [GeneratedRegex(@"BETA|PROD|CECREATION|Android|Win|iOS")]
     private static partial Regex VersionRegex();
 }

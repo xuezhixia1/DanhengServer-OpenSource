@@ -8,6 +8,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Offering;
 [Opcode(CmdIds.GetOfferingInfoCsReq)]
 public class HandlerGetOfferingInfoCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>GetOfferingInfoCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = GetOfferingInfoCsReq.Parser.ParseFrom(data);

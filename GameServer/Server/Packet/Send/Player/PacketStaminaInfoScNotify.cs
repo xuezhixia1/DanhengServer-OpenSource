@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Player;
 
 public class PacketStaminaInfoScNotify : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>StaminaInfoScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketStaminaInfoScNotify(PlayerInstance player) : base(CmdIds.StaminaInfoScNotify)
     {
         var proto = new StaminaInfoScNotify

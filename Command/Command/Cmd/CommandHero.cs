@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.Command.Command.Cmd;
 [CommandInfo("hero", "Game.Command.Hero.Desc", "Game.Command.Hero.Usage")]
 public class CommandHero : ICommand
 {
+    /// <summary>
+    /// 修改 <c>Gender</c>。
+    /// </summary>
     [CommandMethod("0 gender")]
     public async ValueTask ChangeGender(CommandArg arg)
     {
@@ -36,6 +39,9 @@ public class CommandHero : ICommand
         await arg.SendMsg(I18NManager.Translate("Game.Command.Hero.GenderChanged"));
     }
 
+    /// <summary>
+    /// 修改 <c>Type</c>。
+    /// </summary>
     [CommandMethod("0 type")]
     public async ValueTask ChangeType(CommandArg arg)
     {

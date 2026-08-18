@@ -8,6 +8,9 @@ public class SummonUnitTriggerConfigInfo
     //public PropSoundConfig SoundTrigger;
     public List<UnitCustomTriggerConfigInfo> CustomTriggers { get; set; } = [];
 
+    /// <summary>
+    /// 加载 <c>FromJsonObject</c> 数据。
+    /// </summary>
     public static SummonUnitTriggerConfigInfo LoadFromJsonObject(JObject obj)
     {
         SummonUnitTriggerConfigInfo info = new();

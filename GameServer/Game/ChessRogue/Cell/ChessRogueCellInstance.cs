@@ -11,6 +11,9 @@ namespace EggLink.DanhengServer.GameServer.Game.ChessRogue.Cell;
 
 public class ChessRogueCellInstance
 {
+    /// <summary>
+    /// 初始化 <c>ChessRogueCellInstance</c> 实例。
+    /// </summary>
     public ChessRogueCellInstance(ChessRogueInstance instance, RogueChestGridItem item)
     {
         Instance = instance;
@@ -41,6 +44,9 @@ public class ChessRogueCellInstance
 
     public List<ChessRogueCellAdvanceInfo> CellAdvanceInfo { get; set; } = [];
 
+    /// <summary>
+    /// 初始化当前组件。
+    /// </summary>
     public void Init()
     {
         switch (BlockType)
@@ -106,6 +112,9 @@ public class ChessRogueCellInstance
         }
     }
 
+    /// <summary>
+    /// 获取 <c>BossAeonId</c>。
+    /// </summary>
     public int GetBossAeonId(int monsterId)
     {
         var info = CellAdvanceInfo.Find(x => x.MonsterId == monsterId);
@@ -113,6 +122,9 @@ public class ChessRogueCellInstance
         return info != null ? Math.Max((info.BossDecayId - 101) / 10, 0) : 0;
     }
 
+    /// <summary>
+    /// 获取 <c>BossDecayExcel</c>。
+    /// </summary>
     public RogueDLCBossDecayExcel? GetBossDecayExcel(int monsterId)
     {
         var info = CellAdvanceInfo.Find(x => x.MonsterId == monsterId);
@@ -122,11 +134,17 @@ public class ChessRogueCellInstance
         return excel;
     }
 
+    /// <summary>
+    /// 获取 <c>CellId</c>。
+    /// </summary>
     public int GetCellId()
     {
         return CellId;
     }
 
+    /// <summary>
+    /// 判断是否为 <c>Collapsed</c>。
+    /// </summary>
     public bool IsCollapsed()
     {
         var curCell = Instance.CurCell;
@@ -135,6 +153,9 @@ public class ChessRogueCellInstance
         return curCell.PosX >= PosX; // only check the left side of the board
     }
 
+    /// <summary>
+    /// 获取 <c>EntryId</c>。
+    /// </summary>
     public int GetEntryId()
     {
         if (RoomConfig != null) return RoomConfig.EntranceId;
@@ -156,11 +177,17 @@ public class ChessRogueCellInstance
         return RoomConfig.EntranceId;
     }
 
+    /// <summary>
+    /// 获取 <c>Row</c>。
+    /// </summary>
     public int GetRow()
     {
         return PosX;
     }
 
+    /// <summary>
+    /// 获取 <c>LoadGroupList</c>。
+    /// </summary>
     public List<int> GetLoadGroupList()
     {
         var groupList = new List<int>();
@@ -184,6 +211,9 @@ public class ChessRogueCellInstance
         return groupList;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public ChessRogueCell ToProto()
     {
         var info = new ChessRogueCell
@@ -229,6 +259,9 @@ public class ChessRogueCellInstance
         return info;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>HistoryProto</c>。
+    /// </summary>
     public ChessRogueHistoryCellInfo ToHistoryProto()
     {
         var info = new ChessRogueHistoryCellInfo
@@ -246,6 +279,9 @@ public class ChessRogueCellAdvanceInfo
     public int BossDecayId { get; set; }
     public int MonsterId { get; set; }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public CellMonster ToProto()
     {
         return new CellMonster

@@ -15,6 +15,9 @@ public class RogueFormulaSelectMenu(BaseRogueInstance rogue)
     public int QueueAppend { get; set; } = 3;
     public List<RogueTournFormulaExcel> FormulaPool { get; set; } = [];
 
+    /// <summary>
+    /// 随机抽取 <c>Formula</c>。
+    /// </summary>
     public void RollFormula(List<RogueTournFormulaExcel> formulas, int count = 3)
     {
         FormulaPool.Clear();
@@ -41,6 +44,9 @@ public class RogueFormulaSelectMenu(BaseRogueInstance rogue)
         Formulas = result;
     }
 
+    /// <summary>
+    /// 重新随机抽取 <c>Formula</c>。
+    /// </summary>
     public async ValueTask RerollFormula()
     {
         if (RollFreeCount > 0)
@@ -57,6 +63,9 @@ public class RogueFormulaSelectMenu(BaseRogueInstance rogue)
         RollFormula(FormulaPool.ToList());
     }
 
+    /// <summary>
+    /// 获取 <c>ActionInstance</c>。
+    /// </summary>
     public RogueActionInstance GetActionInstance()
     {
         rogue.CurActionQueuePosition += QueueAppend;
@@ -68,6 +77,9 @@ public class RogueFormulaSelectMenu(BaseRogueInstance rogue)
     }
 
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public RogueFormulaSelectInfo ToProto()
     {
         return new RogueFormulaSelectInfo

@@ -19,6 +19,9 @@ namespace EggLink.DanhengServer.GameServer.Game.Battle;
 public class BattleInstance(PlayerInstance player, LineupInfo lineup, List<StageConfigExcel> stages)
     : BasePlayerManager(player)
 {
+    /// <summary>
+    /// 初始化 <c>BattleInstance</c> 实例。
+    /// </summary>
     public BattleInstance(PlayerInstance player, LineupInfo lineup, List<EntityMonster> monsters) : this(player, lineup,
         new List<StageConfigExcel>())
     {
@@ -75,12 +78,18 @@ public class BattleInstance(PlayerInstance player, LineupInfo lineup, List<Stage
 
     public event OnBattleEndDelegate? OnBattleEnd;
 
+    /// <summary>
+    /// 触发 <c>OnBattleEnd</c>。
+    /// </summary>
     public async ValueTask TriggerOnBattleEnd()
     {
         if (OnBattleEnd != null)
             await OnBattleEnd(this, BattleResult!);
     }
 
+    /// <summary>
+    /// 获取 <c>DropItemList</c>。
+    /// </summary>
     public ItemList GetDropItemList()
     {
         if (BattleEndStatus != BattleEndStatus.BattleEndWin) return new ItemList();
@@ -114,6 +123,9 @@ public class BattleInstance(PlayerInstance player, LineupInfo lineup, List<Stage
         return list;
     }
 
+    /// <summary>
+    /// 添加 <c>BattleTarget</c>。
+    /// </summary>
     public void AddBattleTarget(int key, int targetId, int progress, int totalProgress = 0)
     {
         if (!BattleTargets.TryGetValue(key, out var value))
@@ -131,6 +143,9 @@ public class BattleInstance(PlayerInstance player, LineupInfo lineup, List<Stage
         value.BattleTargetList_.Add(battleTarget);
     }
 
+    /// <summary>
+    /// 获取 <c>BattleAvatars</c>。
+    /// </summary>
     public List<AvatarLineupData> GetBattleAvatars()
     {
         var excel = GameData.StageConfigData[StageId];
@@ -215,6 +230,9 @@ public class BattleInstance(PlayerInstance player, LineupInfo lineup, List<Stage
         }
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public SceneBattleInfo ToProto()
     {
         var proto = new SceneBattleInfo

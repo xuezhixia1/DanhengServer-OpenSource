@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Lineup;
 
 public class PacketGetAllLineupDataScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>GetAllLineupDataScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketGetAllLineupDataScRsp(PlayerInstance player) : base(CmdIds.GetAllLineupDataScRsp)
     {
         var proto = new GetAllLineupDataScRsp

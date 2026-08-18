@@ -4,6 +4,9 @@ namespace EggLink.DanhengServer.Database.Account;
 
 public static class AccountHelper
 {
+    /// <summary>
+    /// 创建 <c>Account</c>。
+    /// </summary>
     public static void CreateAccount(string username, int uid)
     {
         if (AccountData.GetAccountByUserName(username) != null) throw new Exception("Account already exists");

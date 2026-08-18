@@ -8,6 +8,9 @@ namespace EggLink.DanhengServer.GameServer.Game.Shop;
 
 public class ShopService(PlayerInstance player) : BasePlayerManager(player)
 {
+    /// <summary>
+    /// 购买 <c>Item</c>。
+    /// </summary>
     public async ValueTask<List<ItemData>> BuyItem(int shopId, int goodsId, int count)
     {
         GameData.ShopConfigData.TryGetValue(shopId, out var shopConfig);

@@ -9,6 +9,9 @@ public class HeartDialData : BaseDatabaseDataHelper
 {
     [SugarColumn(IsJson = true)] public Dictionary<int, HeartDialInfo> DialList { get; set; } = [];
 
+    /// <summary>
+    /// 修改 <c>ScriptEmotion</c>。
+    /// </summary>
     public HeartDialInfo ChangeScriptEmotion(int scriptId, HeartDialEmoTypeEnum emoType, HeartDialStepTypeEnum stepType)
     {
         if (DialList.TryGetValue(scriptId, out var dialInfo))
@@ -31,6 +34,9 @@ public class HeartDialData : BaseDatabaseDataHelper
         return dialInfo;
     }
 
+    /// <summary>
+    /// 修改 <c>ScriptEmotion</c>。
+    /// </summary>
     public HeartDialInfo ChangeScriptEmotion(int scriptId, HeartDialEmoTypeEnum emoType)
     {
         if (DialList.TryGetValue(scriptId, out var dialInfo))

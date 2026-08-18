@@ -14,6 +14,9 @@ public class EntityNpc(SceneInstance scene, GroupInfo group, NpcInfo npcInfo) : 
     public override int EntityId { get; set; }
     public override int GroupId { get; set; } = group.Id;
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public override SceneEntityInfo ToProto()
     {
         SceneNpcInfo npc = new()

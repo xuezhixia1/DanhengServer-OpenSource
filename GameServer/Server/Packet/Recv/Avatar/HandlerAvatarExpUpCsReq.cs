@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Avatar;
 [Opcode(CmdIds.AvatarExpUpCsReq)]
 public class HandlerAvatarExpUpCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>AvatarExpUpCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = AvatarExpUpCsReq.Parser.ParseFrom(data);

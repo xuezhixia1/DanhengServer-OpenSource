@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Quest;
 
 public class PacketGetQuestDataScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>GetQuestDataScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketGetQuestDataScRsp(PlayerInstance player) : base(CmdIds.GetQuestDataScRsp)
     {
         var proto = new GetQuestDataScRsp();

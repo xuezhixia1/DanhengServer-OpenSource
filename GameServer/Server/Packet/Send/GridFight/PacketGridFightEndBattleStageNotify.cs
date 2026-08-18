@@ -9,6 +9,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.GridFight;
 
 public class PacketGridFightEndBattleStageNotify : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>GridFightEndBattleStageNotify</c> 协议包并写入数据。
+    /// </summary>
     public PacketGridFightEndBattleStageNotify(GridFightInstance inst, uint expAddNum, GridFightBasicInfoPb prev,
         GridFightBasicInfoPb cur, List<GridFightRoleDamageSttInfo> stt, List<GridFightTraitDamageSttInfo> traitStt, bool win, uint baseCoin, uint interestCoin,
         uint comboCoin, List<GridFightDropItemInfo> drops, uint progress) : base(CmdIds.GridFightEndBattleStageNotify)

@@ -9,6 +9,9 @@ public class GridFightAddGameItemSyncData(GridFightSrc src, List<GridFightEquipm
     public List<GridFightEquipmentItemPb> Equipment { get; } = equipment;
     public List<GridFightConsumableUpdateInfo> Consumables { get; } = consumables;
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public override GridFightSyncData ToProto()
     {
         return new GridFightSyncData

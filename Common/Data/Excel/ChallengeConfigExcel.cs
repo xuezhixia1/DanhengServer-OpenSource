@@ -36,32 +36,50 @@ public class ChallengeConfigExcel : ExcelResource
 
     [JsonIgnore] public Dictionary<int, List<ChallengeMonsterInfo>> ChallengeMonsters2 { get; set; } = new();
 
+    /// <summary>
+    /// 获取当前资源的唯一标识。
+    /// </summary>
     public override int GetId()
     {
         return ID;
     }
 
+    /// <summary>
+    /// 判断是否为 <c>Story</c>。
+    /// </summary>
     public bool IsStory()
     {
         return StoryExcel != null;
     }
 
+    /// <summary>
+    /// 判断是否为 <c>Boss</c>。
+    /// </summary>
     public bool IsBoss()
     {
         return BossExcel != null;
     }
 
+    /// <summary>
+    /// 设置 <c>StoryExcel</c>。
+    /// </summary>
     public void SetStoryExcel(ChallengeStoryExtraExcel storyExcel)
     {
         StoryExcel = storyExcel;
         ChallengeCountDown = (int)storyExcel.TurnLimit;
     }
 
+    /// <summary>
+    /// 设置 <c>BossExcel</c>。
+    /// </summary>
     public void SetBossExcel(ChallengeBossExtraExcel bossExcel)
     {
         BossExcel = bossExcel;
     }
 
+    /// <summary>
+    /// 在当前资源加载后登记或补充派生数据。
+    /// </summary>
     public override void Loaded()
     {
         // Cache challenge monsters

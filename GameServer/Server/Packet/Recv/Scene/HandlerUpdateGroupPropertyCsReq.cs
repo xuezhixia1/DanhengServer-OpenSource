@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Scene;
 [Opcode(CmdIds.UpdateGroupPropertyCsReq)]
 public class HandlerUpdateGroupPropertyCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>UpdateGroupPropertyCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = UpdateGroupPropertyCsReq.Parser.ParseFrom(data);

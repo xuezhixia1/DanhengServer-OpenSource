@@ -20,6 +20,9 @@ public class ChallengePeakManager(PlayerInstance player) : BasePlayerManager(pla
 {
     public bool BossIsHard { get; set; } = true;
 
+    /// <summary>
+    /// 获取 <c>ChallengePeakInfo</c>。
+    /// </summary>
     public ChallengePeakLevelInfo GetChallengePeakInfo(int groupId)
     {
         var proto = new ChallengePeakLevelInfo
@@ -116,6 +119,9 @@ public class ChallengePeakManager(PlayerInstance player) : BasePlayerManager(pla
         return proto;
     }
 
+    /// <summary>
+    /// 设置 <c>LineupAvatars</c>。
+    /// </summary>
     public async ValueTask SetLineupAvatars(int groupId, List<ChallengePeakLineup> lineups)
     {
         var datas = Player.ChallengeManager!.ChallengeData.PeakLevelDatas;
@@ -140,6 +146,9 @@ public class ChallengePeakManager(PlayerInstance player) : BasePlayerManager(pla
         await Player.SendPacket(new PacketChallengePeakGroupDataUpdateScNotify(GetChallengePeakInfo(groupId)));
     }
 
+    /// <summary>
+    /// 保存 <c>History</c> 数据。
+    /// </summary>
     public async ValueTask SaveHistory(ChallengePeakInstance inst, List<uint> targetIds)
     {
         if (inst.Config.BossExcel != null)
@@ -210,6 +219,9 @@ public class ChallengePeakManager(PlayerInstance player) : BasePlayerManager(pla
                 GetChallengePeakInfo((int)inst.Data.Peak.CurrentPeakGroupId)));
     }
 
+    /// <summary>
+    /// 启动 <c>Challenge</c>。
+    /// </summary>
     public async ValueTask StartChallenge(int levelId, uint buffId, List<int> avatarIdList)
     {
         // Get challenge excel

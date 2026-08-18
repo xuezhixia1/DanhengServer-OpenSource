@@ -10,6 +10,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Fight;
 [Opcode(CmdIds.FightEnterCsReq)]
 public class HandlerFightEnterCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>FightEnterCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = FightEnterCsReq.Parser.ParseFrom(data);

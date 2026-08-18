@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.Command.Command.Cmd;
 [CommandInfo("debug", "Game.Command.Debug.Desc", "Game.Command.Debug.Usage")]
 public class CommandDebug : ICommand
 {
+    /// <summary>
+    /// 处理指定的 <c>NextStage</c>。
+    /// </summary>
     [CommandMethod("0 specific")]
     public async ValueTask SpecificNextStage(CommandArg arg)
     {
@@ -39,6 +42,9 @@ public class CommandDebug : ICommand
         await arg.SendMsg(I18NManager.Translate("Game.Command.Debug.SetStageId"));
     }
 
+    /// <summary>
+    /// 添加 <c>Monster</c>。
+    /// </summary>
     [CommandMethod("0 monster")]
     public async ValueTask AddMonster(CommandArg arg)
     {
@@ -71,6 +77,9 @@ public class CommandDebug : ICommand
         await arg.SendMsg(I18NManager.Translate("Game.Command.Debug.SetStageId"));
     }
 
+    /// <summary>
+    /// 添加 <c>CustomPacket</c>。
+    /// </summary>
     [CommandMethod("0 customP")]
     public async ValueTask AddCustomPacket(CommandArg arg)
     {

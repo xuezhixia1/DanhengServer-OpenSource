@@ -23,6 +23,9 @@ public class BattleManager(PlayerInstance player) : BasePlayerManager(player)
     public StageConfigExcel? NextBattleStageConfig { get; set; }
     public List<int> NextBattleMonsterIds { get; set; } = [];
 
+    /// <summary>
+    /// 启动 <c>Battle</c>。
+    /// </summary>
     public async ValueTask<BattleInstance?> StartBattle(BaseGameEntity attackEntity,
         List<BaseGameEntity> targetEntityList,
         bool isSkill)
@@ -161,6 +164,9 @@ public class BattleManager(PlayerInstance player) : BasePlayerManager(player)
         return null;
     }
 
+    /// <summary>
+    /// 启动 <c>Stage</c>。
+    /// </summary>
     public async ValueTask StartStage(int eventId)
     {
         if (Player.BattleInstance != null)
@@ -211,6 +217,9 @@ public class BattleManager(PlayerInstance player) : BasePlayerManager(player)
         Player.SceneInstance?.OnEnterStage();
     }
 
+    /// <summary>
+    /// 启动 <c>CocoonStage</c>。
+    /// </summary>
     public async ValueTask<BattleInstance?> StartCocoonStage(int cocoonId, int wave, int worldLevel)
     {
         if (Player.BattleInstance != null) return null;
@@ -266,6 +275,9 @@ public class BattleManager(PlayerInstance player) : BasePlayerManager(player)
         return battleInstance;
     }
 
+    /// <summary>
+    /// 启动 <c>BattleCollege</c>。
+    /// </summary>
     public (Retcode, BattleInstance?) StartBattleCollege(int collegeId)
     {
         if (Player.BattleInstance != null) return (Retcode.RetInBattleNow, null);
@@ -295,6 +307,9 @@ public class BattleManager(PlayerInstance player) : BasePlayerManager(player)
         return (Retcode.RetSucc, battleInstance);
     }
 
+    /// <summary>
+    /// 启动 <c>GridFightBattle</c>。
+    /// </summary>
     public BattleInstance? StartGridFightBattle(GridFightInstance inst)
     {
         if (Player.BattleInstance != null) return null;
@@ -324,6 +339,9 @@ public class BattleManager(PlayerInstance player) : BasePlayerManager(player)
         return battleInstance;
     }
 
+    /// <summary>
+    /// 结束 <c>Battle</c>。
+    /// </summary>
     public async ValueTask EndBattle(PVEBattleResultCsReq req)
     {
         InvokeOnPlayerQuitBattle(Player, req);

@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.RogueModifier;
 [Opcode(CmdIds.RogueModifierSelectCellCsReq)]
 public class HandlerRogueModifierSelectCellCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>RogueModifierSelectCellCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = RogueModifierSelectCellCsReq.Parser.ParseFrom(data);

@@ -27,6 +27,9 @@ public class DanhengConnection
     public bool IsOnline = true;
     public StreamWriter? Writer;
 
+    /// <summary>
+    /// 初始化 <c>DanhengConnection</c> 实例。
+    /// </summary>
     public DanhengConnection(KcpConversation conversation, IPEndPoint remote)
     {
         Conversation = conversation;
@@ -45,12 +48,18 @@ public class DanhengConnection
     public SessionStateEnum State { get; set; } = SessionStateEnum.INACTIVE;
     //public PlayerInstance? Player { get; set; }
 
+    /// <summary>
+    /// 启动当前组件或流程。
+    /// </summary>
     public virtual void Start()
     {
         Logger.Info($"New connection from {RemoteEndPoint}.");
         State = SessionStateEnum.WAITING_FOR_TOKEN;
     }
 
+    /// <summary>
+    /// 停止当前组件或流程。
+    /// </summary>
     public virtual void Stop()
     {
         //Player?.OnLogoutAsync();
@@ -68,6 +77,9 @@ public class DanhengConnection
         IsOnline = false;
     }
 
+    /// <summary>
+    /// 记录协议包的方向、命令号与负载信息。
+    /// </summary>
     public void LogPacket(string sendOrRecv, ushort opcode, byte[] payload)
     {
         if (!ConfigManager.Config.ServerOption.LogOption.EnableGamePacketLog) return;
@@ -105,6 +117,9 @@ public class DanhengConnection
         }
     }
 
+    /// <summary>
+    /// 获取 <c>Writer</c>。
+    /// </summary>
     private StreamWriter GetWriter()
     {
         // Create the file if it doesn't exist
@@ -119,6 +134,9 @@ public class DanhengConnection
         return Writer;
     }
 
+    /// <summary>
+    /// 发送 <c>Packet</c>。
+    /// </summary>
     public async Task SendPacket(byte[] packet)
     {
         try
@@ -134,6 +152,9 @@ public class DanhengConnection
         }
     }
 
+    /// <summary>
+    /// 发送 <c>Packet</c>。
+    /// </summary>
     public async Task SendPacket(BasePacket packet)
     {
         // Test
@@ -203,6 +224,9 @@ public class DanhengConnection
         }
     }
 
+    /// <summary>
+    /// 发送 <c>Packet</c>。
+    /// </summary>
     public async Task SendPacket(int cmdId)
     {
         await SendPacket(new BasePacket((ushort)cmdId));

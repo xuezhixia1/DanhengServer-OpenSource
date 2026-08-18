@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Adventure;
 
 public class PacketQuickStartCocoonStageScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>QuickStartCocoonStageScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketQuickStartCocoonStageScRsp() : base(CmdIds.QuickStartCocoonStageScRsp)
     {
         var rsp = new QuickStartCocoonStageScRsp
@@ -16,6 +19,9 @@ public class PacketQuickStartCocoonStageScRsp : BasePacket
         SetData(rsp);
     }
 
+    /// <summary>
+    /// 构造 <c>QuickStartCocoonStageScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketQuickStartCocoonStageScRsp(BattleInstance battle, int cocoonId, int wave) : base(
         CmdIds.QuickStartCocoonStageScRsp)
     {

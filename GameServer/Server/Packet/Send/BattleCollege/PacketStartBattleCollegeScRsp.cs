@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.BattleCollege;
 
 public class PacketStartBattleCollegeScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>StartBattleCollegeScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketStartBattleCollegeScRsp(uint id, Retcode retCode, BattleInstance? instance) : base(
         CmdIds.StartBattleCollegeScRsp)
     {

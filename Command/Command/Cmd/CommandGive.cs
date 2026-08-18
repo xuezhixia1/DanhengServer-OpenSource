@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.Command.Command.Cmd;
 [CommandInfo("give", "Game.Command.Give.Desc", "Game.Command.Give.Usage", ["g"])]
 public class CommandGive : ICommand
 {
+    /// <summary>
+    /// 向目标发放 <c>Item</c>。
+    /// </summary>
     [CommandDefault]
     public async ValueTask GiveItem(CommandArg arg)
     {

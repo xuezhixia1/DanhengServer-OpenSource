@@ -8,6 +8,9 @@ namespace EggLink.DanhengServer.GameServer.Game.Mission.FinishType.Handler;
 [MissionFinishType(MissionFinishTypeEnum.HeartDialDialoguePerformanceFinish)]
 public class MissionHandlerHeartDialDialoguePerformanceFinish : MissionFinishTypeHandler
 {
+    /// <summary>
+    /// 处理 <c>MissionFinishType</c>。
+    /// </summary>
     public override async ValueTask HandleMissionFinishType(PlayerInstance player, SubMissionInfo info, object? arg)
     {
         if (arg is string str && str.StartsWith("HeartDial_"))
@@ -23,6 +26,9 @@ public class MissionHandlerHeartDialDialoguePerformanceFinish : MissionFinishTyp
         }
     }
 
+    /// <summary>
+    /// 处理 <c>QuestFinishType</c>。
+    /// </summary>
     public override async ValueTask HandleQuestFinishType(PlayerInstance player, QuestDataExcel quest,
         FinishWayExcel excel, object? arg)
     {

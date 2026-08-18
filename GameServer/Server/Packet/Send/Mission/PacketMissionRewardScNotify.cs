@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Mission;
 
 public class PacketMissionRewardScNotify : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>MissionRewardScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketMissionRewardScNotify(int mainMissionId, int subMissionId, List<ItemData> item) : base(
         CmdIds.MissionRewardScNotify)
     {

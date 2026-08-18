@@ -14,6 +14,9 @@ public class TrialActivityData
     public List<TrialActivityResultData> Activities { get; set; } = new();
     public int CurTrialStageId { get; set; } = 0;
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public List<TrialActivityInfo> ToProto()
     {
         var proto = new List<TrialActivityInfo>();

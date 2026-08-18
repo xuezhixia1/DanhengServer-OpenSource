@@ -5,6 +5,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.SwitchHand;
 
 public class PacketSwitchHandCoinUpdateScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>SwitchHandCoinUpdateScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketSwitchHandCoinUpdateScRsp(Retcode ret) : base(CmdIds.SwitchHandCoinUpdateScRsp)
     {
         var proto = new SwitchHandCoinUpdateScRsp
@@ -14,6 +17,9 @@ public class PacketSwitchHandCoinUpdateScRsp : BasePacket
         SetData(proto);
     }
 
+    /// <summary>
+    /// 构造 <c>SwitchHandCoinUpdateScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketSwitchHandCoinUpdateScRsp(uint coinNum) : base(CmdIds.SwitchHandCoinUpdateScRsp)
     {
         var proto = new SwitchHandCoinUpdateScRsp

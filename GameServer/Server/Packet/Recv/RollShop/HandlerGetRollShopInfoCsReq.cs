@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.RollShop;
 [Opcode(CmdIds.GetRollShopInfoCsReq)]
 public class HandlerGetRollShopInfoCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>GetRollShopInfoCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = GetRollShopInfoCsReq.Parser.ParseFrom(data);

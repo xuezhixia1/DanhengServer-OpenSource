@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Challenge;
 
 public class PacketGetChallengeGroupStatisticsScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>GetChallengeGroupStatisticsScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketGetChallengeGroupStatisticsScRsp(uint groupId, ChallengeGroupStatisticsPb? data) : base(
         CmdIds.GetChallengeGroupStatisticsScRsp)
     {

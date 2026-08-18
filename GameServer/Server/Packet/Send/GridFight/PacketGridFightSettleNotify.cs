@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.GridFight;
 
 public class PacketGridFightSettleNotify : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>GridFightSettleNotify</c> 协议包并写入数据。
+    /// </summary>
     public PacketGridFightSettleNotify(GridFightInstance inst) : base(CmdIds.GridFightSettleNotify)
     {
         var divisionId = GameData.GridFightDivisionInfoData.Where(x => x.Value.SeasonID == GridFightManager.CurSeasonId)

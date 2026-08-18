@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Raid;
 
 public class PacketRaidInfoNotify : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>RaidInfoNotify</c> 协议包并写入数据。
+    /// </summary>
     public PacketRaidInfoNotify(RaidRecord record) : base(CmdIds.RaidInfoNotify)
     {
         var proto = new RaidInfoNotify
@@ -20,6 +23,9 @@ public class PacketRaidInfoNotify : BasePacket
         SetData(proto);
     }
 
+    /// <summary>
+    /// 构造 <c>RaidInfoNotify</c> 协议包并写入数据。
+    /// </summary>
     public PacketRaidInfoNotify() : base(CmdIds.RaidInfoNotify)
     {
         var proto = new RaidInfoNotify();

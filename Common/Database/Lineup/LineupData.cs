@@ -15,6 +15,9 @@ public class LineupData : BaseDatabaseDataHelper
     [SugarColumn(IsIgnore = true)] public int ExtraMpCount { get; set; }
     [SugarColumn(IsJson = true)] public Dictionary<int, LineupInfo> Lineups { get; set; } = []; // 9 * 4
 
+    /// <summary>
+    /// 获取 <c>CurLineupIndex</c>。
+    /// </summary>
     public int GetCurLineupIndex()
     {
         return CurExtraLineup == -1 ? CurLineup : CurExtraLineup;
@@ -33,11 +36,17 @@ public class LineupInfo
 
     [JsonIgnore] public AvatarData? AvatarData { get; set; }
 
+    /// <summary>
+    /// 获取 <c>Slot</c>。
+    /// </summary>
     public int GetSlot(int avatarId)
     {
         return BaseAvatars?.FindIndex(item => item.BaseAvatarId == avatarId) ?? -1;
     }
 
+    /// <summary>
+    /// 恢复当前队伍中角色的生命值与能量。
+    /// </summary>
     public bool Heal(int count, bool allowRevive)
     {
         var result = false;
@@ -64,6 +73,9 @@ public class LineupInfo
         return result;
     }
 
+    /// <summary>
+    /// 消耗 <c>NowPercentHp</c>。
+    /// </summary>
     public bool CostNowPercentHp(double count)
     {
         var result = false;
@@ -88,6 +100,9 @@ public class LineupInfo
         return result;
     }
 
+    /// <summary>
+    /// 添加 <c>PercentSp</c>。
+    /// </summary>
     public bool AddPercentSp(int count)
     {
         var result = false;
@@ -111,11 +126,17 @@ public class LineupInfo
         return result;
     }
 
+    /// <summary>
+    /// 判断是否为 <c>ExtraLineup</c>。
+    /// </summary>
     public bool IsExtraLineup()
     {
         return LineupType != 0;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public Proto.LineupInfo ToProto()
     {
         Mp = Math.Min(5 + (LineupData?.ExtraMpCount ?? 0), Mp);

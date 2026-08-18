@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Scene;
 [Opcode(CmdIds.EnterSectionCsReq)]
 public class HandlerEnterSectionCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>EnterSectionCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = EnterSectionCsReq.Parser.ParseFrom(data);

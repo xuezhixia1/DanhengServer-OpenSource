@@ -9,6 +9,9 @@ public class RogueTournBuffGroupExcel : BaseRogueBuffGroupExcel
     public int RogueBuffGroupID { get; set; }
     public List<int> RogueBuffDrop { get; set; } = [];
 
+    /// <summary>
+    /// 在当前资源加载后登记或补充派生数据。
+    /// </summary>
     public override void Loaded()
     {
         GroupId = RogueBuffGroupID;
@@ -16,11 +19,17 @@ public class RogueTournBuffGroupExcel : BaseRogueBuffGroupExcel
         LoadBuff();
     }
 
+    /// <summary>
+    /// 在全部同类资源加载完成后执行收尾处理。
+    /// </summary>
     public override void AfterAllDone()
     {
         LoadBuff();
     }
 
+    /// <summary>
+    /// 加载 <c>Buff</c> 数据。
+    /// </summary>
     public void LoadBuff()
     {
         if (IsLoaded) return;

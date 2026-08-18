@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Recommend;
 [Opcode(CmdIds.RelicSmartWearGetPinRelicCsReq)]
 public class HandlerRelicSmartWearGetPinRelicCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>RelicSmartWearGetPinRelicCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = RelicSmartWearGetPinRelicCsReq.Parser.ParseFrom(data);

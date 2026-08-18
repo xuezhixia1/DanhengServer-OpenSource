@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Offering;
 [Opcode(CmdIds.TakeOfferingRewardCsReq)]
 public class HandlerTakeOfferingRewardCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>TakeOfferingRewardCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = TakeOfferingRewardCsReq.Parser.ParseFrom(data);

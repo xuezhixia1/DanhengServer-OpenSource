@@ -10,6 +10,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.RollShop;
 [Opcode(CmdIds.DoGachaInRollShopCsReq)]
 public class HandlerDoGachaInRollShopCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>DoGachaInRollShopCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = DoGachaInRollShopCsReq.Parser.ParseFrom(data);

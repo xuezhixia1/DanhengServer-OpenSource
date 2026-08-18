@@ -7,6 +7,9 @@ public class PredicateConfigInfo : TaskConfigInfo
 {
     public bool Inverse { get; set; } = false;
 
+    /// <summary>
+    /// 加载 <c>FromJsonObject</c> 数据。
+    /// </summary>
     public new static PredicateConfigInfo LoadFromJsonObject(JObject obj)
     {
         PredicateConfigInfo info = new();

@@ -11,6 +11,9 @@ public class TrainPartyManager(PlayerInstance player) : BasePlayerManager(player
     public TrainData Data { get; } =
         DatabaseHelper.Instance!.GetInstanceOrCreateNew<TrainData>(player.Uid);
 
+    /// <summary>
+    /// 设置 <c>DynamicId</c>。
+    /// </summary>
     public TrainAreaInfo? SetDynamicId(int areaId, int slotId, int dynamicId)
     {
         if (!Data.Areas.TryGetValue(areaId, out var area)) return null;
@@ -20,6 +23,9 @@ public class TrainPartyManager(PlayerInstance player) : BasePlayerManager(player
         return area;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public TrainPartyData ToProto()
     {
         var proto = new TrainPartyData
@@ -32,6 +38,9 @@ public class TrainPartyManager(PlayerInstance player) : BasePlayerManager(player
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>PartyInfo</c>。
+    /// </summary>
     public TrainPartyInfo ToPartyInfo()
     {
         var proto = new TrainPartyInfo
@@ -45,6 +54,9 @@ public class TrainPartyManager(PlayerInstance player) : BasePlayerManager(player
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Passenger</c>。
+    /// </summary>
     public static TrainPartyPassengerInfo ToPassenger()
     {
         var info = new TrainPartyPassengerInfo();

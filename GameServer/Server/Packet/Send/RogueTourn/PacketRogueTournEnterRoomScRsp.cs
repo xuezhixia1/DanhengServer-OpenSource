@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.RogueTourn;
 
 public class PacketRogueTournEnterRoomScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>RogueTournEnterRoomScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketRogueTournEnterRoomScRsp(Retcode ret, RogueTournInstance? instance) : base(
         CmdIds.RogueTournEnterRoomScRsp)
     {

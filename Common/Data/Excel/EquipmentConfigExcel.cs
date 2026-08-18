@@ -16,11 +16,17 @@ public class EquipmentConfigExcel : ExcelResource
     [JsonConverter(typeof(StringEnumConverter))]
     public RarityEnum Rarity { get; set; } = 0;
 
+    /// <summary>
+    /// 获取当前资源的唯一标识。
+    /// </summary>
     public override int GetId()
     {
         return EquipmentID;
     }
 
+    /// <summary>
+    /// 在当前资源加载后登记或补充派生数据。
+    /// </summary>
     public override void Loaded()
     {
         if (Release == false) return;

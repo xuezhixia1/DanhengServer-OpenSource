@@ -7,6 +7,9 @@ public class AddAdventureModifier : TaskConfigInfo
     public TargetEvaluator TargetType { get; set; } = new();
     public string ModifierName { get; set; } = "";
 
+    /// <summary>
+    /// 加载 <c>FromJsonObject</c> 数据。
+    /// </summary>
     public new static TaskConfigInfo LoadFromJsonObject(JObject obj)
     {
         var info = new AddAdventureModifier

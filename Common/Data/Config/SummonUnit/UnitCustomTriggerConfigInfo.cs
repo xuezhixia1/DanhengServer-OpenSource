@@ -38,6 +38,9 @@ public class UnitCustomTriggerConfigInfo
     public bool TriggerByFakeAvatar { get; set; }
     public bool SkipFakeAvatar { get; set; }
 
+    /// <summary>
+    /// 加载 <c>FromJsonObject</c> 数据。
+    /// </summary>
     public static UnitCustomTriggerConfigInfo LoadFromJsonObject(JObject obj)
     {
         UnitCustomTriggerConfigInfo info = new();

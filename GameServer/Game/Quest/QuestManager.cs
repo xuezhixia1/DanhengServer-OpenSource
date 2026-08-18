@@ -20,6 +20,9 @@ public class QuestManager(PlayerInstance player) : BasePlayerManager(player)
 
     #region Handler
 
+    /// <summary>
+    /// 处理 <c>BattleStart</c> 事件。
+    /// </summary>
     public void OnBattleStart(BattleInstance instance)
     {
         foreach (var questInfo in GetRunningQuest())
@@ -38,6 +41,9 @@ public class QuestManager(PlayerInstance player) : BasePlayerManager(player)
 
     #region Actions
 
+    /// <summary>
+    /// 接取或接受 <c>QuestByCondition</c>。
+    /// </summary>
     public async ValueTask AcceptQuestByCondition()
     {
         if (!ConfigManager.Config.ServerOption.EnableQuest) return;
@@ -92,6 +98,9 @@ public class QuestManager(PlayerInstance player) : BasePlayerManager(player)
             await Player.SendPacket(new PacketPlayerSyncScNotify(syncList));
     }
 
+    /// <summary>
+    /// 接取或接受 <c>Quest</c>。
+    /// </summary>
     public async ValueTask<QuestInfo?> AcceptQuest(int questId, bool sync = true)
     {
         if (!ConfigManager.Config.ServerOption.EnableQuest) return null;
@@ -115,6 +124,9 @@ public class QuestManager(PlayerInstance player) : BasePlayerManager(player)
         return questInfo;
     }
 
+    /// <summary>
+    /// 完成 <c>Quest</c>。
+    /// </summary>
     public async ValueTask FinishQuest(int questId, bool push = true)
     {
         if (!ConfigManager.Config.ServerOption.EnableQuest) return;
@@ -139,6 +151,9 @@ public class QuestManager(PlayerInstance player) : BasePlayerManager(player)
         await AcceptQuestByCondition();
     }
 
+    /// <summary>
+    /// 完成 <c>QuestByClient</c>。
+    /// </summary>
     public async ValueTask<Retcode> FinishQuestByClient(int questId)
     {
         if (!ConfigManager.Config.ServerOption.EnableQuest) return Retcode.RetSucc;
@@ -165,6 +180,9 @@ public class QuestManager(PlayerInstance player) : BasePlayerManager(player)
         return Retcode.RetSucc;
     }
 
+    /// <summary>
+    /// 领取或取出 <c>QuestReward</c>。
+    /// </summary>
     public async ValueTask<(Retcode, List<ItemData>?)> TakeQuestReward(int questId)
     {
         GameData.QuestDataData.TryGetValue(questId, out var questExcel);
@@ -183,6 +201,9 @@ public class QuestManager(PlayerInstance player) : BasePlayerManager(player)
         return (Retcode.RetSucc, items);
     }
 
+    /// <summary>
+    /// 添加 <c>QuestProgress</c>。
+    /// </summary>
     public async ValueTask AddQuestProgress(int questId, int progress, bool push = false)
     {
         GameData.QuestDataData.TryGetValue(questId, out var questExcel);
@@ -201,6 +222,9 @@ public class QuestManager(PlayerInstance player) : BasePlayerManager(player)
             WaitToSync.SafeAdd(questInfo);
     }
 
+    /// <summary>
+    /// 更新 <c>QuestProgress</c>。
+    /// </summary>
     public async ValueTask UpdateQuestProgress(int questId, int progress, bool push = false)
     {
         GameData.QuestDataData.TryGetValue(questId, out var questExcel);
@@ -221,6 +245,9 @@ public class QuestManager(PlayerInstance player) : BasePlayerManager(player)
             WaitToSync.SafeAdd(questInfo);
     }
 
+    /// <summary>
+    /// 同步 <c>Quest</c>。
+    /// </summary>
     public async ValueTask SyncQuest()
     {
         if (WaitToSync.Count == 0) return;
@@ -232,6 +259,9 @@ public class QuestManager(PlayerInstance player) : BasePlayerManager(player)
 
     #region Information
 
+    /// <summary>
+    /// 获取 <c>QuestStatus</c>。
+    /// </summary>
     public QuestStatus GetQuestStatus(int questId)
     {
         if (!ConfigManager.Config.ServerOption.EnableQuest) return QuestStatus.QuestFinish;
@@ -240,6 +270,9 @@ public class QuestManager(PlayerInstance player) : BasePlayerManager(player)
         return questInfo.QuestStatus;
     }
 
+    /// <summary>
+    /// 获取 <c>RunningQuest</c>。
+    /// </summary>
     public List<QuestInfo> GetRunningQuest()
     {
         if (!ConfigManager.Config.ServerOption.EnableQuest) return [];
@@ -247,6 +280,9 @@ public class QuestManager(PlayerInstance player) : BasePlayerManager(player)
         return QuestData.Quests.Values.Where(x => x.QuestStatus == QuestStatus.QuestDoing).ToList();
     }
 
+    /// <summary>
+    /// 获取 <c>QuestProgress</c>。
+    /// </summary>
     public int GetQuestProgress(int questId)
     {
         if (!QuestData.Quests.TryGetValue(questId, out var questInfo)) return 0;

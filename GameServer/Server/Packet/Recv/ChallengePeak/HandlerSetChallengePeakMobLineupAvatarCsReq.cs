@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.ChallengePeak;
 [Opcode(CmdIds.SetChallengePeakMobLineupAvatarCsReq)]
 public class HandlerSetChallengePeakMobLineupAvatarCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>SetChallengePeakMobLineupAvatarCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = SetChallengePeakMobLineupAvatarCsReq.Parser.ParseFrom(data);

@@ -10,6 +10,9 @@ namespace EggLink.DanhengServer.GameServer.Game.ChessRogue.Modifier.ModifierEffe
 [ModifierEffect(ModifierEffectTypeEnum.ReRandomCellTypeGetMoney)]
 public class ModifierEffectReRandomCellTypeGetMoney : ModifierEffectHandler
 {
+    /// <summary>
+    /// 处理 <c>Confirmed</c> 事件。
+    /// </summary>
     public override async ValueTask OnConfirmed(ChessRogueDiceModifierInstance modifierInstance,
         ChessRogueInstance chessRogueInstance)
     {
@@ -25,6 +28,9 @@ public class ModifierEffectReRandomCellTypeGetMoney : ModifierEffectHandler
         await ValueTask.CompletedTask;
     }
 
+    /// <summary>
+    /// 选择 <c>ModifierCell</c>。
+    /// </summary>
     public override async ValueTask SelectModifierCell(ChessRogueDiceModifierInstance modifierInstance,
         ChessRogueInstance chessRogueInstance,
         int selectCellId)
@@ -52,6 +58,9 @@ public class ModifierEffectReRandomCellTypeGetMoney : ModifierEffectHandler
             ChessRogueCellUpdateReason.Modifier));
     }
 
+    /// <summary>
+    /// 选择 <c>Cell</c>。
+    /// </summary>
     public override async ValueTask SelectCell(ChessRogueDiceModifierInstance modifierInstance,
         ChessRogueInstance chessRogueInstance,
         int selectCellId)
@@ -59,11 +68,17 @@ public class ModifierEffectReRandomCellTypeGetMoney : ModifierEffectHandler
         await ValueTask.CompletedTask;
     }
 
+    /// <summary>
+    /// 在 <c>Battle</c> 前执行准备处理。
+    /// </summary>
     public override void BeforeBattle(ChessRogueDiceModifierInstance modifierInstance, BattleInstance battle,
         ChessRogueInstance instance)
     {
     }
 
+    /// <summary>
+    /// 在 <c>Battle</c> 后执行收尾处理。
+    /// </summary>
     public override async ValueTask AfterBattle(ChessRogueDiceModifierInstance modifierInstance, BattleInstance battle)
     {
         await ValueTask.CompletedTask;

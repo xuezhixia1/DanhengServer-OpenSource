@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Multiplayer;
 
 public class PacketMultiplayerGetFightGateScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>MultiplayerGetFightGateScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketMultiplayerGetFightGateScRsp(Retcode code) : base(CmdIds.MultiplayerGetFightGateScRsp)
     {
         var proto = new MultiplayerGetFightGateScRsp
@@ -17,6 +20,9 @@ public class PacketMultiplayerGetFightGateScRsp : BasePacket
         SetData(proto);
     }
 
+    /// <summary>
+    /// 构造 <c>MultiplayerGetFightGateScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketMultiplayerGetFightGateScRsp(BaseMultiPlayerGameRoomInstance room) : base(
         CmdIds.MultiplayerGetFightGateScRsp)
     {

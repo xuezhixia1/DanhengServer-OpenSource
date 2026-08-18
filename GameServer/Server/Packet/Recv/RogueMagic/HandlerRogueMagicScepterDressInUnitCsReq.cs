@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.RogueMagic;
 [Opcode(CmdIds.RogueMagicScepterDressInUnitCsReq)]
 public class HandlerRogueMagicScepterDressInUnitCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>RogueMagicScepterDressInUnitCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = RogueMagicScepterDressInUnitCsReq.Parser.ParseFrom(data);

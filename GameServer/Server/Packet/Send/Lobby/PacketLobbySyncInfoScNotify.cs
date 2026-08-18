@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Lobby;
 
 public class PacketLobbySyncInfoScNotify : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>LobbySyncInfoScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketLobbySyncInfoScNotify(int uid, LobbyRoomInstance room, LobbyModifyType modifyType) : base(
         CmdIds.LobbySyncInfoScNotify)
     {

@@ -10,11 +10,17 @@ public abstract class BaseMultiPlayerGameRoomInstance(long roomId, LobbyRoomInst
     public LobbyRoomInstance ParentLobby { get; } = parentLobby;
     public List<BaseGamePlayerInstance> Players { get; } = [];
 
+    /// <summary>
+    /// 获取 <c>PlayerById</c>。
+    /// </summary>
     public BaseGamePlayerInstance? GetPlayerById(int uid)
     {
         return Players.FirstOrDefault(player => player.LobbyPlayer.Player.Uid == uid);
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>SessionInfo</c>。
+    /// </summary>
     public FightSessionInfo ToSessionInfo()
     {
         return new FightSessionInfo

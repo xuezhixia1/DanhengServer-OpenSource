@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.TrainParty;
 [Opcode(CmdIds.TrainPartyBuildDiyCsReq)]
 public class HandlerTrainPartyBuildDiyCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>TrainPartyBuildDiyCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = TrainPartyBuildDiyCsReq.Parser.ParseFrom(data);

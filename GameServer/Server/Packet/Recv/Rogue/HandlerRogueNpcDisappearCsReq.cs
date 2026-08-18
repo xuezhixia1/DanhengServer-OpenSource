@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Rogue;
 [Opcode(CmdIds.RogueNpcDisappearCsReq)]
 public class HandlerRogueNpcDisappearCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>RogueNpcDisappearCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = RogueNpcDisappearCsReq.Parser.ParseFrom(data);

@@ -8,6 +8,9 @@ public class ComboTokenResJson
 
     public class LoginData
     {
+        /// <summary>
+        /// 初始化 <c>LoginData</c> 实例。
+        /// </summary>
         public LoginData(string openId, string comboToken)
         {
             open_id = openId;

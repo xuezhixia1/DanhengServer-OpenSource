@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.ChallengePeak;
 
 public class PacketGetChallengePeakDataScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>GetChallengePeakDataScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketGetChallengePeakDataScRsp(PlayerInstance player) : base(CmdIds.GetChallengePeakDataScRsp)
     {
         var proto = new GetChallengePeakDataScRsp

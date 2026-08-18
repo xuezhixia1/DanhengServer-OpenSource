@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Marble;
 
 public class PacketMarbleGetDataScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>MarbleGetDataScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketMarbleGetDataScRsp() : base(CmdIds.MarbleGetDataScRsp)
     {
         var proto = new MarbleGetDataScRsp

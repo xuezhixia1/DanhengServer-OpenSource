@@ -20,12 +20,18 @@ public class CollisionSimulator(
     private float TopBound { get; } = topBound;
     private float BottomBound { get; } = bottomBound;
 
+    /// <summary>
+    /// 添加 <c>Ball</c>。
+    /// </summary>
     public void AddBall(int id, Vector2 position, float mass, float radius, Vector2? velocity = null,
         bool isStatic = false, int hp = 100, int atk = 0)
     {
         Balls.Add(new Ball(id, position, mass, radius, velocity, isStatic, hp, atk));
     }
 
+    /// <summary>
+    /// 推进 <c>Time</c>。
+    /// </summary>
     public void AdvanceTime(float time)
     {
         CurTime += time;
@@ -51,6 +57,9 @@ public class CollisionSimulator(
         CheckBallCollision();
     }
 
+    /// <summary>
+    /// 检查 <c>WallCollision</c> 是否满足要求。
+    /// </summary>
     public void CheckWallCollision()
     {
         foreach (var ball in Balls.Where(ball => !ball.IsStatic))
@@ -83,6 +92,9 @@ public class CollisionSimulator(
         }
     }
 
+    /// <summary>
+    /// 检查 <c>BallCollision</c> 是否满足要求。
+    /// </summary>
     public void CheckBallCollision()
     {
         for (var i = 0; i < Balls.Count; i++)
@@ -97,6 +109,9 @@ public class CollisionSimulator(
         }
     }
 
+    /// <summary>
+    /// 处理 <c>BallCollision</c>。
+    /// </summary>
     public void HandleBallCollision(Ball ballA, Ball ballB)
     {
         var deltaPos = ballB.Position - ballA.Position;
@@ -167,6 +182,9 @@ public class CollisionSimulator(
         }
     }
 
+    /// <summary>
+    /// 运行一次完整的碰撞物理模拟。
+    /// </summary>
     public void Simulate()
     {
         while (!AllObjectStopped())
@@ -185,6 +203,9 @@ public class CollisionSimulator(
         }
     }
 
+    /// <summary>
+    /// 判断全部模拟对象是否已经停止。
+    /// </summary>
     public bool AllObjectStopped()
     {
         return Balls.All(ball => ball.Velocity.Length() == 0);

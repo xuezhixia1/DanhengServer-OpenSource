@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.JukeBox;
 
 public class PacketGetJukeboxDataScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>GetJukeboxDataScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketGetJukeboxDataScRsp(PlayerInstance player) : base(CmdIds.GetJukeboxDataScRsp)
     {
         var proto = new GetJukeboxDataScRsp

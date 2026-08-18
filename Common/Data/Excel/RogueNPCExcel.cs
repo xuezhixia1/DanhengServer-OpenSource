@@ -11,16 +11,25 @@ public class RogueNPCExcel : ExcelResource
 
     [JsonIgnore] public RogueNPCConfigInfo? RogueNpcConfig { get; set; }
 
+    /// <summary>
+    /// 获取当前资源的唯一标识。
+    /// </summary>
     public override int GetId()
     {
         return RogueNPCID;
     }
 
+    /// <summary>
+    /// 在当前资源加载后登记或补充派生数据。
+    /// </summary>
     public override void Loaded()
     {
         GameData.RogueNPCData.TryAdd(RogueNPCID, this);
     }
 
+    /// <summary>
+    /// 判断是否可以执行 <c>UseInVer</c>。
+    /// </summary>
     public bool CanUseInVer(int version)
     {
         return RogueNpcConfig != null;

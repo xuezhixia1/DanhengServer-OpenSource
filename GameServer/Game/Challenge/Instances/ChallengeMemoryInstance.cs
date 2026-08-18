@@ -26,6 +26,9 @@ public class ChallengeMemoryInstance(PlayerInstance player, ChallengeDataPb data
 
     #region Serialization
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public override CurChallenge ToProto()
     {
         return new CurChallenge
@@ -43,36 +46,57 @@ public class ChallengeMemoryInstance(PlayerInstance player, ChallengeDataPb data
 
     #region Getter & Setter
 
+    /// <summary>
+    /// 设置 <c>CurrentExtraLineup</c>。
+    /// </summary>
     public void SetCurrentExtraLineup(ExtraLineupType type)
     {
         Data.Memory.CurrentExtraLineup = (ChallengeLineupTypePb)type;
     }
 
+    /// <summary>
+    /// 获取 <c>StageMonsters</c>。
+    /// </summary>
     public override Dictionary<int, List<ChallengeConfigExcel.ChallengeMonsterInfo>> GetStageMonsters()
     {
         return Data.Memory.CurrentStage == 1 ? Config.ChallengeMonsters1 : Config.ChallengeMonsters2;
     }
 
+    /// <summary>
+    /// 获取 <c>Stars</c>。
+    /// </summary>
     public override uint GetStars()
     {
         return Data.Memory.Stars;
     }
 
+    /// <summary>
+    /// 获取 <c>CurrentExtraLineupType</c>。
+    /// </summary>
     public override int GetCurrentExtraLineupType()
     {
         return (int)Data.Memory.CurrentExtraLineup;
     }
 
+    /// <summary>
+    /// 设置 <c>StartPos</c>。
+    /// </summary>
     public override void SetStartPos(Position pos)
     {
         Data.Memory.StartPos = pos.ToVector3Pb();
     }
 
+    /// <summary>
+    /// 设置 <c>StartRot</c>。
+    /// </summary>
     public override void SetStartRot(Position rot)
     {
         Data.Memory.StartRot = rot.ToVector3Pb();
     }
 
+    /// <summary>
+    /// 设置 <c>SavedMp</c>。
+    /// </summary>
     public override void SetSavedMp(int mp)
     {
         Data.Memory.SavedMp = (uint)mp;
@@ -82,6 +106,9 @@ public class ChallengeMemoryInstance(PlayerInstance player, ChallengeDataPb data
 
     #region Handlers
 
+    /// <summary>
+    /// 处理 <c>BattleStart</c> 事件。
+    /// </summary>
     public override void OnBattleStart(BattleInstance battle)
     {
         base.OnBattleStart(battle);
@@ -94,6 +121,9 @@ public class ChallengeMemoryInstance(PlayerInstance player, ChallengeDataPb data
         });
     }
 
+    /// <summary>
+    /// 处理 <c>BattleEnd</c> 事件。
+    /// </summary>
     public override async ValueTask OnBattleEnd(BattleInstance battle, PVEBattleResultCsReq req)
     {
         switch (req.EndStatus)
@@ -135,6 +165,9 @@ public class ChallengeMemoryInstance(PlayerInstance player, ChallengeDataPb data
         }
     }
 
+    /// <summary>
+    /// 计算 <c>Stars</c>。
+    /// </summary>
     public uint CalculateStars()
     {
         var targets = Config.ChallengeTargetID!;
@@ -160,6 +193,9 @@ public class ChallengeMemoryInstance(PlayerInstance player, ChallengeDataPb data
         return Math.Min(stars, 7);
     }
 
+    /// <summary>
+    /// 推进 <c>Stage</c>。
+    /// </summary>
     private async ValueTask AdvanceStage()
     {
         if (Data.Memory.CurrentStage >= Config.StageNum)

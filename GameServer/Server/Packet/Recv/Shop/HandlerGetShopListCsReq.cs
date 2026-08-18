@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Shop;
 [Opcode(CmdIds.GetShopListCsReq)]
 public class HandlerGetShopListCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>GetShopListCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = GetShopListCsReq.Parser.ParseFrom(data);

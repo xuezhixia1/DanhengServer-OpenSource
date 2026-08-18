@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Multiplayer;
 [Opcode(CmdIds.MultiplayerGetFightGateCsReq)]
 public class HandlerMultiplayerGetFightGateCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>MultiplayerGetFightGateCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var room = ServerUtils.MultiPlayerGameServerManager.GetPlayerJoinedRoom(connection.Player!.Uid);

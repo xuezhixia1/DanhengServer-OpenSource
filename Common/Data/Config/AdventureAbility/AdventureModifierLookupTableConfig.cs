@@ -6,6 +6,9 @@ public class AdventureModifierLookupTableConfig
 {
     public Dictionary<string, AdventureModifierConfig> ModifierMap { get; set; } = [];
 
+    /// <summary>
+    /// 加载 <c>FromJObject</c> 数据。
+    /// </summary>
     public static AdventureModifierLookupTableConfig LoadFromJObject(JObject obj)
     {
         var info = new AdventureModifierLookupTableConfig();

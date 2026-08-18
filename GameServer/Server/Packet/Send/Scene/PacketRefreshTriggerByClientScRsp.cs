@@ -5,6 +5,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Scene;
 
 public class PacketRefreshTriggerByClientScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>RefreshTriggerByClientScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketRefreshTriggerByClientScRsp(Retcode ret, string triggerName, uint entityId) : base(
         CmdIds.RefreshTriggerByClientScRsp)
     {

@@ -12,6 +12,9 @@ namespace EggLink.DanhengServer.GameServer.Game.GridFight.Component;
 
 public class GridFightOrbComponent(GridFightInstance inst) : BaseGridFightComponent(inst)
 {
+    /// <summary>
+    /// 提取 <c>CombinationBonus</c>。
+    /// </summary>
     public static List<GridFightBasicBonusPoolV2Excel> ExtractCombinationBonus(uint combineBonusId)
     {
         List<GridFightBasicBonusPoolV2Excel> bonusPools = [];
@@ -41,6 +44,9 @@ public class GridFightOrbComponent(GridFightInstance inst) : BaseGridFightCompon
 
     public GridFightOrbInfoPb Data { get; set; } = new();
 
+    /// <summary>
+    /// 添加 <c>Orb</c>。
+    /// </summary>
     public async ValueTask<List<BaseGridFightSyncData>> AddOrb(uint orbItemId, GridFightSrc src = GridFightSrc.KGridFightSrcNone, bool sendPacket = true, uint groupId = 0, params uint[] param)
     {
         if (!GameData.GridFightOrbData.ContainsKey(orbItemId))  // sanity check
@@ -63,6 +69,9 @@ public class GridFightOrbComponent(GridFightInstance inst) : BaseGridFightCompon
         return [syncData];
     }
 
+    /// <summary>
+    /// 使用 <c>Orb</c>。
+    /// </summary>
     public async ValueTask UseOrb(List<uint> uniqueIds)
     {
         List<BaseGridFightSyncData> syncDatas = [];
@@ -89,6 +98,9 @@ public class GridFightOrbComponent(GridFightInstance inst) : BaseGridFightCompon
             await Inst.Player.SendPacket(new PacketGridFightSyncUpdateResultScNotify(syncDatas));
     }
 
+    /// <summary>
+    /// 领取或取出 <c>OrbEffect</c>。
+    /// </summary>
     private async ValueTask<(List<BaseGridFightSyncData>, List<GridFightDropItemInfo>)> TakeOrbEffect(
         GridFightOrbExcel excel, uint groupId)
     {
@@ -124,6 +136,9 @@ public class GridFightOrbComponent(GridFightInstance inst) : BaseGridFightCompon
         return await TakeOrbDefaultEffect(excel.Type, groupId);
     }
 
+    /// <summary>
+    /// 领取或取出 <c>OrbDefaultEffect</c>。
+    /// </summary>
     private async ValueTask<(List<BaseGridFightSyncData>, List<GridFightDropItemInfo>)> TakeOrbDefaultEffect(GridFightOrbTypeEnum type, uint groupId)
     {
         List<BaseGridFightSyncData> syncDatas = [];
@@ -348,6 +363,9 @@ public class GridFightOrbComponent(GridFightInstance inst) : BaseGridFightCompon
         return (syncDatas, dropItems);
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public override GridFightGameInfo ToProto()
     {
         return new GridFightGameInfo
@@ -362,6 +380,9 @@ public class GridFightOrbComponent(GridFightInstance inst) : BaseGridFightCompon
 
 public static class GridFightOrbComponentExtensions
 {
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public static GridGameOrbInfo ToProto(this GridFightGameOrbPb orb)
     {
         return new GridGameOrbInfo
@@ -371,6 +392,9 @@ public static class GridFightOrbComponentExtensions
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>SyncInfo</c>。
+    /// </summary>
     public static GridFightOrbSyncInfo ToSyncInfo(this GridFightGameOrbPb orb)
     {
         return new GridFightOrbSyncInfo

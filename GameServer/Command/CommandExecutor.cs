@@ -8,6 +8,9 @@ public static class CommandExecutor
 
     public static event RunCommand? OnRunCommand;
 
+    /// <summary>
+    /// 执行 <c>Command</c>。
+    /// </summary>
     public static void ExecuteCommand(ICommandSender sender, string cmd)
     {
         OnRunCommand?.Invoke(sender, cmd);

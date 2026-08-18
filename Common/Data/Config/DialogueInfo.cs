@@ -9,6 +9,9 @@ public class DialogueInfo
 
     [JsonIgnore] public List<int> DialogueIds { get; set; } = [];
 
+    /// <summary>
+    /// 在当前资源加载后登记或补充派生数据。
+    /// </summary>
     public void Loaded()
     {
         foreach (var task in OnInitSequece)

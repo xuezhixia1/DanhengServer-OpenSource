@@ -35,6 +35,9 @@ public class FloorInfo
     [JsonIgnore] public int StartGroupID { get; set; }
     [JsonIgnore] public List<FloorSavedValueInfo> FloorSavedValue { get; set; } = [];
 
+    /// <summary>
+    /// 获取 <c>AnchorInfo</c>。
+    /// </summary>
     public AnchorInfo? GetAnchorInfo(int groupId, int anchorId)
     {
         Groups.TryGetValue(groupId, out var group);
@@ -44,6 +47,9 @@ public class FloorInfo
     }
 
 
+    /// <summary>
+    /// 处理 <c>Load</c> 事件。
+    /// </summary>
     public void OnLoad()
     {
         if (Loaded) return;
@@ -111,6 +117,9 @@ public class FloorDimensionInfo
 
     [JsonIgnore] public List<int> GroupIDList { get; set; } = [];
 
+    /// <summary>
+    /// 处理 <c>Load</c> 事件。
+    /// </summary>
     public void OnLoad(FloorInfo floor)
     {
         foreach (var data in SavedValues)

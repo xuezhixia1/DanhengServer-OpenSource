@@ -5,6 +5,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Friend;
 
 public class PacketSyncAddBlacklistScNotify : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>SyncAddBlacklistScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketSyncAddBlacklistScNotify(int uid)
         : base(CmdIds.SyncAddBlacklistScNotify)
     {

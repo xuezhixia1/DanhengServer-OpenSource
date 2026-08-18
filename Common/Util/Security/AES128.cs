@@ -2,26 +2,41 @@
 
 public class AES128
 {
+    /// <summary>
+    /// 对数据执行异或运算。
+    /// </summary>
     private static void Xor(byte[] a, byte[] b, int n)
     {
         for (var i = 0; i < n; i++) a[i] ^= b[i];
     }
 
+    /// <summary>
+    /// 将 AES 状态与当前轮密钥执行异或。
+    /// </summary>
     private static void XorRoundKey(byte[] state, byte[] keys, int round)
     {
         Xor(state, keys.Skip(round * 16).Take(16).ToArray(), 16);
     }
 
+    /// <summary>
+    /// 执行 AES 字节替换变换。
+    /// </summary>
     private static void SubBytes(byte[] a, int n)
     {
         for (var i = 0; i < n; i++) a[i] = Magic.LookupSbox[a[i]];
     }
 
+    /// <summary>
+    /// 执行 AES 逆字节替换变换。
+    /// </summary>
     private static void SubBytesInv(byte[] a, int n)
     {
         for (var i = 0; i < n; i++) a[i] = Magic.LookupSboxInv[a[i]];
     }
 
+    /// <summary>
+    /// 执行 AES 密钥扩展的核心变换。
+    /// </summary>
     private static void KeyScheduleCore(byte[] a, int i)
     {
         var temp = a[0];
@@ -35,6 +50,9 @@ public class AES128
         a[0] ^= Magic.LookupRcon[i];
     }
 
+    /// <summary>
+    /// 生成 AES-128 轮密钥表。
+    /// </summary>
     public static void Aes128LoadSchedule(byte[] key, out byte[] schedule)
     {
         schedule = new byte[16 * 11];
@@ -68,6 +86,9 @@ public class AES128
         }
     }
 
+    /// <summary>
+    /// 执行 AES 行移位变换。
+    /// </summary>
     private static void ShiftRows(byte[] state)
     {
         var temp = new byte[16];
@@ -76,6 +97,9 @@ public class AES128
         for (var i = 0; i < 16; i++) state[i] = temp[Magic.ShiftRowsTable[i]];
     }
 
+    /// <summary>
+    /// 执行 AES 逆行移位变换。
+    /// </summary>
     private static void ShiftRowsInv(byte[] state)
     {
         var temp = new byte[16];
@@ -84,6 +108,9 @@ public class AES128
         for (var i = 0; i < 16; i++) state[i] = temp[Magic.ShiftRowsTableInv[i]];
     }
 
+    /// <summary>
+    /// 执行 AES 单列混合变换。
+    /// </summary>
     private static void MixCol(byte[] state, int offset)
     {
         var a0 = state[offset];
@@ -97,6 +124,9 @@ public class AES128
         state[offset + 3] = (byte)(Magic.LookupG2[a3] ^ Magic.LookupG3[a0] ^ a1 ^ a2);
     }
 
+    /// <summary>
+    /// 执行 AES 列混合变换。
+    /// </summary>
     private static void MixCols(byte[] state)
     {
         MixCol(state, 0);
@@ -105,6 +135,9 @@ public class AES128
         MixCol(state, 12);
     }
 
+    /// <summary>
+    /// 执行 AES 单列逆混合变换。
+    /// </summary>
     private static void MixColInv(byte[] state, int offset)
     {
         var a0 = state[offset];
@@ -121,6 +154,9 @@ public class AES128
             (byte)(Magic.LookupG14[a3] ^ Magic.LookupG9[a2] ^ Magic.LookupG13[a1] ^ Magic.LookupG11[a0]);
     }
 
+    /// <summary>
+    /// 执行 AES 逆列混合变换。
+    /// </summary>
     private static void MixColsInv(byte[] state)
     {
         MixColInv(state, 0);
@@ -129,6 +165,9 @@ public class AES128
         MixColInv(state, 12);
     }
 
+    /// <summary>
+    /// 使用 AES-128 加密输入数据。
+    /// </summary>
     public static void Aes128Enc(byte[] plaintext, byte[] schedule, byte[] ciphertext)
     {
         Array.Copy(plaintext, ciphertext, 16);
@@ -147,6 +186,9 @@ public class AES128
         XorRoundKey(ciphertext, schedule, 10);
     }
 
+    /// <summary>
+    /// 执行逆向 AES-128 加密变换。
+    /// </summary>
     public static void RevAes128Enc(byte[] plaintext, byte[] schedule, byte[] ciphertext)
     {
         Array.Copy(plaintext, ciphertext, 16);
@@ -165,6 +207,9 @@ public class AES128
         XorRoundKey(ciphertext, schedule, 10);
     }
 
+    /// <summary>
+    /// 使用 AES-128 解密输入数据。
+    /// </summary>
     public static void Aes128Dec(byte[] ciphertext, byte[] schedule, byte[] plaintext)
     {
         Array.Copy(ciphertext, plaintext, 16);
@@ -183,6 +228,9 @@ public class AES128
         XorRoundKey(plaintext, schedule, 0);
     }
 
+    /// <summary>
+    /// 执行逆向 AES-128 解密变换。
+    /// </summary>
     public static void RevAes128Dec(byte[] ciphertext, byte[] schedule, byte[] plaintext)
     {
         Array.Copy(ciphertext, plaintext, 16);

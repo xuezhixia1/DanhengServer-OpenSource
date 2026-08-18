@@ -8,6 +8,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.MiscModule;
 [Opcode(CmdIds.MazeKillDirectCsReq)]
 public class HandlerMazeKillDirectCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>MazeKillDirectCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = MazeKillDirectCsReq.Parser.ParseFrom(data);

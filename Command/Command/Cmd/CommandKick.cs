@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.Command.Command.Cmd;
 [CommandInfo("kick", "Game.Command.Kick.Desc", "Game.Command.Kick.Usage", permission: "egglink.manage")]
 public class CommandKick : ICommand
 {
+    /// <summary>
+    /// 将指定玩家移出当前会话。
+    /// </summary>
     [CommandDefault]
     public async ValueTask Kick(CommandArg arg)
     {

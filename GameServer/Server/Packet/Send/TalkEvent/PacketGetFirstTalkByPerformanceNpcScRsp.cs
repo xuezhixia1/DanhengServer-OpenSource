@@ -5,6 +5,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.TalkEvent;
 
 public class PacketGetFirstTalkByPerformanceNpcScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>GetFirstTalkByPerformanceNpcScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketGetFirstTalkByPerformanceNpcScRsp(GetFirstTalkByPerformanceNpcCsReq req) : base(
         CmdIds.GetFirstTalkByPerformanceNpcScRsp)
     {

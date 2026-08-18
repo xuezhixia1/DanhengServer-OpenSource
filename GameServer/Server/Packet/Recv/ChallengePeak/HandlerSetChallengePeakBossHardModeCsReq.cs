@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.ChallengePeak;
 [Opcode(CmdIds.SetChallengePeakBossHardModeCsReq)]
 public class HandlerSetChallengePeakBossHardModeCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>SetChallengePeakBossHardModeCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = SetChallengePeakBossHardModeCsReq.Parser.ParseFrom(data);

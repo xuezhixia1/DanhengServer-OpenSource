@@ -32,6 +32,9 @@ public class MissionManager(PlayerInstance player) : BasePlayerManager(player)
 
     #region Mission Actions
 
+    /// <summary>
+    /// 接取或接受 <c>MainMission</c>。
+    /// </summary>
     public async ValueTask<List<MissionSync?>> AcceptMainMission(int missionId, bool sendPacket = true)
     {
         if (!ConfigManager.Config.ServerOption.EnableMission) return [];
@@ -70,6 +73,9 @@ public class MissionManager(PlayerInstance player) : BasePlayerManager(player)
         return list;
     }
 
+    /// <summary>
+    /// 接取或接受 <c>MainMissionByCondition</c>。
+    /// </summary>
     public async ValueTask<MissionSync> AcceptMainMissionByCondition(bool sendPacket = true)
     {
         var sync = new MissionSync();
@@ -87,6 +93,9 @@ public class MissionManager(PlayerInstance player) : BasePlayerManager(player)
         return sync;
     }
 
+    /// <summary>
+    /// 重新接取 <c>MainMission</c>。
+    /// </summary>
     public async ValueTask<List<MissionSync?>> ReAcceptMainMission(int missionId, bool sendPacket = true)
     {
         if (!ConfigManager.Config.ServerOption.EnableMission) return [];
@@ -113,6 +122,9 @@ public class MissionManager(PlayerInstance player) : BasePlayerManager(player)
         return await AcceptMainMission(missionId, sendPacket);
     }
 
+    /// <summary>
+    /// 移除 <c>MainMission</c>。
+    /// </summary>
     public async ValueTask RemoveMainMission(int missionId)
     {
         if (!ConfigManager.Config.ServerOption.EnableMission) return;
@@ -137,12 +149,18 @@ public class MissionManager(PlayerInstance player) : BasePlayerManager(player)
         await Player.SendPacket(new PacketPlayerSyncScNotify(sync));
     }
 
+    /// <summary>
+    /// 接取或接受 <c>SubMission</c>。
+    /// </summary>
     public async ValueTask AcceptSubMission(int missionId)
     {
         if (!ConfigManager.Config.ServerOption.EnableMission) return;
         await AcceptSubMission(missionId, true);
     }
 
+    /// <summary>
+    /// 接取或接受 <c>SubMission</c>。
+    /// </summary>
     public async ValueTask<MissionSync?> AcceptSubMission(int missionId, bool sendPacket,
         bool doFinishTypeAction = true)
     {
@@ -187,6 +205,9 @@ public class MissionManager(PlayerInstance player) : BasePlayerManager(player)
         return sync;
     }
 
+    /// <summary>
+    /// 完成 <c>MainMission</c>。
+    /// </summary>
     public async ValueTask FinishMainMission(int missionId)
     {
         if (!ConfigManager.Config.ServerOption.EnableMission) return;
@@ -221,6 +242,9 @@ public class MissionManager(PlayerInstance player) : BasePlayerManager(player)
         PluginEvent.InvokeOnPlayerFinishMainMission(Player, missionId);
     }
 
+    /// <summary>
+    /// 完成 <c>SubMission</c>。
+    /// </summary>
     public async ValueTask FinishSubMission(int missionId)
     {
         if (!ConfigManager.Config.ServerOption.EnableMission) return;
@@ -319,6 +343,9 @@ public class MissionManager(PlayerInstance player) : BasePlayerManager(player)
         PluginEvent.InvokeOnPlayerFinishSubMission(Player, missionId);
     }
 
+    /// <summary>
+    /// 处理 <c>FinishAction</c>。
+    /// </summary>
     public async ValueTask HandleFinishAction(MissionInfo info, int subMissionId)
     {
         var subMission = info.SubMissionList.Find(x => x.ID == subMissionId);
@@ -327,6 +354,9 @@ public class MissionManager(PlayerInstance player) : BasePlayerManager(player)
         foreach (var action in subMission.FinishActionList ?? []) await HandleFinishAction(action);
     }
 
+    /// <summary>
+    /// 处理 <c>FinishAction</c>。
+    /// </summary>
     public async ValueTask HandleFinishAction(FinishActionInfo actionInfo)
     {
         ActionHandlers.TryGetValue(actionInfo.FinishActionType, out var handler);
@@ -334,6 +364,9 @@ public class MissionManager(PlayerInstance player) : BasePlayerManager(player)
             await handler.OnHandle(actionInfo.FinishActionPara, actionInfo.FinishActionParaString, Player);
     }
 
+    /// <summary>
+    /// 处理 <c>MissionReward</c>。
+    /// </summary>
     public async ValueTask HandleMissionReward(int mainMissionId)
     {
         GameData.MainMissionData.TryGetValue(mainMissionId, out var mainMission);
@@ -371,6 +404,9 @@ public class MissionManager(PlayerInstance player) : BasePlayerManager(player)
             await Player.SendPacket(new PacketMissionRewardScNotify(mainMissionId, 0, itemList));
     }
 
+    /// <summary>
+    /// 处理 <c>SubMissionReward</c>。
+    /// </summary>
     public async ValueTask HandleSubMissionReward(int subMissionId)
     {
         GameData.SubMissionInfoData.TryGetValue(subMissionId, out var subMission);
@@ -389,6 +425,9 @@ public class MissionManager(PlayerInstance player) : BasePlayerManager(player)
         await Player.SendPacket(new PacketSubMissionRewardScNotify(subMissionId, itemList));
     }
 
+    /// <summary>
+    /// 处理 <c>FinishType</c>。
+    /// </summary>
     public async ValueTask HandleFinishType(MissionFinishTypeEnum finishType, object? arg = null, bool pushQuest = true)
     {
         FinishTypeHandlers.TryGetValue(finishType, out var handler);
@@ -412,12 +451,18 @@ public class MissionManager(PlayerInstance player) : BasePlayerManager(player)
             await Player.QuestManager!.SyncQuest();
     }
 
+    /// <summary>
+    /// 处理 <c>AllFinishType</c>。
+    /// </summary>
     public async ValueTask HandleAllFinishType(object? arg = null)
     {
         foreach (var handler in FinishTypeHandlers) await HandleFinishType(handler.Key, arg, false);
         await Player.QuestManager!.SyncQuest();
     }
 
+    /// <summary>
+    /// 处理 <c>TalkStr</c>。
+    /// </summary>
     public async ValueTask HandleTalkStr(string talkString)
     {
         if (!ConfigManager.Config.ServerOption.EnableMission) return;
@@ -439,6 +484,9 @@ public class MissionManager(PlayerInstance player) : BasePlayerManager(player)
         }
     }
 
+    /// <summary>
+    /// 处理 <c>CustomValue</c>。
+    /// </summary>
     public async ValueTask HandleCustomValue(List<MissionCustomValue> values, int missionId)
     {
         if (!ConfigManager.Config.ServerOption.EnableMission) return;
@@ -491,6 +539,9 @@ public class MissionManager(PlayerInstance player) : BasePlayerManager(player)
             }
     }
 
+    /// <summary>
+    /// 添加 <c>MissionProgress</c>。
+    /// </summary>
     public async ValueTask AddMissionProgress(int missionId, int progress)
     {
         if (!ConfigManager.Config.ServerOption.EnableMission) return;
@@ -512,6 +563,9 @@ public class MissionManager(PlayerInstance player) : BasePlayerManager(player)
         await Player.SendPacket(new PacketPlayerSyncScNotify(sync));
     }
 
+    /// <summary>
+    /// 设置 <c>MissionProgress</c>。
+    /// </summary>
     public async ValueTask SetMissionProgress(int missionId, int progress, bool sendPacket = true)
     {
         if (!ConfigManager.Config.ServerOption.EnableMission) return;
@@ -537,6 +591,9 @@ public class MissionManager(PlayerInstance player) : BasePlayerManager(player)
 
     #region Mission Status
 
+    /// <summary>
+    /// 获取 <c>MainMissionStatus</c>。
+    /// </summary>
     public MissionPhaseEnum GetMainMissionStatus(int missionId)
     {
         if (!ConfigManager.Config.ServerOption.EnableMission) return MissionPhaseEnum.Finish;
@@ -544,6 +601,9 @@ public class MissionManager(PlayerInstance player) : BasePlayerManager(player)
         return Data.GetMainMissionStatus(missionId);
     }
 
+    /// <summary>
+    /// 获取 <c>SubMissionStatus</c>。
+    /// </summary>
     public MissionPhaseEnum GetSubMissionStatus(int missionId)
     {
         if (!ConfigManager.Config.ServerOption.EnableMission) return MissionPhaseEnum.Finish;
@@ -551,6 +611,9 @@ public class MissionManager(PlayerInstance player) : BasePlayerManager(player)
         return Data.GetSubMissionStatus(missionId);
     }
 
+    /// <summary>
+    /// 获取 <c>SubMissionInfo</c>。
+    /// </summary>
     public SubMissionInfo? GetSubMissionInfo(int missionId)
     {
         GameData.SubMissionInfoData.TryGetValue(missionId, out var subMission);
@@ -558,6 +621,9 @@ public class MissionManager(PlayerInstance player) : BasePlayerManager(player)
         return subMission.SubMissionInfo;
     }
 
+    /// <summary>
+    /// 获取 <c>RunningSubMissionIdList</c>。
+    /// </summary>
     public List<int> GetRunningSubMissionIdList()
     {
         if (!ConfigManager.Config.ServerOption.EnableMission) return [];
@@ -567,6 +633,9 @@ public class MissionManager(PlayerInstance player) : BasePlayerManager(player)
         return list;
     }
 
+    /// <summary>
+    /// 获取 <c>RunningSubMissionList</c>。
+    /// </summary>
     public List<SubMissionInfo> GetRunningSubMissionList()
     {
         if (!ConfigManager.Config.ServerOption.EnableMission) return [];
@@ -583,6 +652,9 @@ public class MissionManager(PlayerInstance player) : BasePlayerManager(player)
         return list;
     }
 
+    /// <summary>
+    /// 获取 <c>MissionProgress</c>。
+    /// </summary>
     public int GetMissionProgress(int missionId)
     {
         GameData.SubMissionInfoData.TryGetValue(missionId, out var subMission);
@@ -596,6 +668,9 @@ public class MissionManager(PlayerInstance player) : BasePlayerManager(player)
 
     #region Handlers
 
+    /// <summary>
+    /// 处理 <c>BattleFinish</c> 事件。
+    /// </summary>
     public async ValueTask OnBattleFinish(BattleInstance instance, PVEBattleResultCsReq req)
     {
         foreach (var mission in GetRunningSubMissionIdList())
@@ -613,6 +688,9 @@ public class MissionManager(PlayerInstance player) : BasePlayerManager(player)
         await HandleAllFinishType(instance);
     }
 
+    /// <summary>
+    /// 处理 <c>PlayerInteractWithProp</c> 事件。
+    /// </summary>
     public async ValueTask OnPlayerInteractWithProp()
     {
         foreach (var id in GetRunningSubMissionIdList())
@@ -623,6 +701,9 @@ public class MissionManager(PlayerInstance player) : BasePlayerManager(player)
             }
     }
 
+    /// <summary>
+    /// 处理 <c>PlayerChangeScene</c> 事件。
+    /// </summary>
     public async ValueTask OnPlayerChangeScene()
     {
         foreach (var id in GetRunningSubMissionIdList())
@@ -639,6 +720,9 @@ public class MissionManager(PlayerInstance player) : BasePlayerManager(player)
         }
     }
 
+    /// <summary>
+    /// 处理 <c>LoadScene</c> 事件。
+    /// </summary>
     public void OnLoadScene(SceneInfo info)
     {
         var targetSubIds =

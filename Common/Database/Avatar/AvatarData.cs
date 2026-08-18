@@ -37,6 +37,9 @@ public abstract class BaseAvatarInfo
     public int ExtraLineupSp { get; set; }
     public Dictionary<int, PathInfo> PathInfos { get; set; } = [];
 
+    /// <summary>
+    /// 设置 <c>CurHp</c>。
+    /// </summary>
     public void SetCurHp(int value, bool isExtraLineup)
     {
         if (isExtraLineup)
@@ -45,6 +48,9 @@ public abstract class BaseAvatarInfo
             CurrentHp = value;
     }
 
+    /// <summary>
+    /// 设置 <c>CurSp</c>。
+    /// </summary>
     public void SetCurSp(int value, bool isExtraLineup)
     {
         if (isExtraLineup)
@@ -53,16 +59,25 @@ public abstract class BaseAvatarInfo
             CurrentSp = value;
     }
 
+    /// <summary>
+    /// 获取 <c>CurHp</c>。
+    /// </summary>
     public int GetCurHp(bool isExtraLineup)
     {
         return isExtraLineup ? ExtraLineupHp : CurrentHp;
     }
 
+    /// <summary>
+    /// 获取 <c>CurSp</c>。
+    /// </summary>
     public int GetCurSp(bool isExtraLineup)
     {
         return isExtraLineup ? ExtraLineupSp : CurrentSp;
     }
 
+    /// <summary>
+    /// 获取 <c>CurPathInfo</c>。
+    /// </summary>
     public PathInfo GetCurPathInfo()
     {
         if (PathInfos.TryGetValue(AvatarId, out var info)) return info;
@@ -71,28 +86,46 @@ public abstract class BaseAvatarInfo
         return PathInfos[AvatarId];
     }
 
+    /// <summary>
+    /// 获取 <c>PathInfo</c>。
+    /// </summary>
     public PathInfo? GetPathInfo(int pathId)
     {
         if (PathInfos.TryGetValue(pathId, out var value)) return value;
         return null;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>BattleProto</c>。
+    /// </summary>
     public abstract BattleAvatar ToBattleProto(PlayerDataCollection collection,
         AvatarType avatarType = AvatarType.AvatarFormalType);
 
+    /// <summary>
+    /// 将当前对象转换为 <c>LineupInfo</c>。
+    /// </summary>
     public abstract LineupAvatar ToLineupInfo(int slot, LineupInfo info,
         AvatarType avatarType = AvatarType.AvatarFormalType);
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public abstract Proto.Avatar ToProto();
 }
 
 public class FormalAvatarInfo : BaseAvatarInfo
 {
+    /// <summary>
+    /// 初始化 <c>FormalAvatarInfo</c> 实例。
+    /// </summary>
     public FormalAvatarInfo()
     {
         // only for db
     }
 
+    /// <summary>
+    /// 初始化 <c>FormalAvatarInfo</c> 实例。
+    /// </summary>
     public FormalAvatarInfo(int baseAvatarId, int avatarId, bool addSkills)
     {
         // TODO add skills
@@ -106,11 +139,17 @@ public class FormalAvatarInfo : BaseAvatarInfo
     public long Timestamp { get; set; }
     public bool IsMarked { get; set; } = false;
 
+    /// <summary>
+    /// 判断是否包含 <c>TakenReward</c>。
+    /// </summary>
     public bool HasTakenReward(int promotion)
     {
         return (Rewards & (1 << promotion)) != 0;
     }
 
+    /// <summary>
+    /// 校验 <c>Hero</c>。
+    /// </summary>
     public void ValidateHero(Gender gender)
     {
         foreach (var pathInfo in PathInfos.ToArray())
@@ -122,6 +161,9 @@ public class FormalAvatarInfo : BaseAvatarInfo
         }
     }
 
+    /// <summary>
+    /// 检查 <c>PathSkillTree</c> 是否满足要求。
+    /// </summary>
     public void CheckPathSkillTree()
     {
         if (!GameData.AvatarConfigData.TryGetValue(AvatarId, out var excel)) return;
@@ -135,11 +177,17 @@ public class FormalAvatarInfo : BaseAvatarInfo
         PathInfos.Add(AvatarId, path);
     }
 
+    /// <summary>
+    /// 领取或取出 <c>Reward</c>。
+    /// </summary>
     public void TakeReward(int promotion)
     {
         Rewards |= 1 << promotion;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public override Proto.Avatar ToProto()
     {
         var proto = new Proto.Avatar
@@ -178,6 +226,9 @@ public class FormalAvatarInfo : BaseAvatarInfo
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>LineupInfo</c>。
+    /// </summary>
     public override LineupAvatar ToLineupInfo(int slot, LineupInfo info,
         AvatarType avatarType = AvatarType.AvatarFormalType)
     {
@@ -197,6 +248,9 @@ public class FormalAvatarInfo : BaseAvatarInfo
 
     #region Battle Proto
 
+    /// <summary>
+    /// 将当前对象转换为 <c>BattleProto</c>。
+    /// </summary>
     public override BattleAvatar ToBattleProto(PlayerDataCollection collection, AvatarType avatarType = AvatarType.AvatarFormalType)
     {
         var proto = CreateBaseProto(collection, avatarType);
@@ -215,6 +269,9 @@ public class FormalAvatarInfo : BaseAvatarInfo
         return proto;
     }
 
+    /// <summary>
+    /// 创建 <c>BaseProto</c>。
+    /// </summary>
     private BattleAvatar CreateBaseProto(PlayerDataCollection collection, AvatarType avatarType)
     {
         var isBattle = collection.LineupInfo.LineupType != 0;
@@ -234,15 +291,24 @@ public class FormalAvatarInfo : BaseAvatarInfo
         };
     }
 
+    /// <summary>
+    /// 判断是否为 <c>UpgradableType</c>。
+    /// </summary>
     private static bool IsUpgradableType(AvatarType avatarType) =>
         avatarType is AvatarType.AvatarGridFightType or AvatarType.AvatarUpgradeAvailableType;
 
+    /// <summary>
+    /// 应用 <c>MaxLevel</c>。
+    /// </summary>
     private static void ApplyMaxLevel(BattleAvatar proto)
     {
         proto.Level = 80;
         proto.Promotion = 6;
     }
 
+    /// <summary>
+    /// 处理 <c>Skills</c>。
+    /// </summary>
     private void ProcessSkills(BattleAvatar proto, bool isUpgradable)
     {
         foreach (var (skillId, level) in GetCurPathInfo().GetSkillTree())
@@ -257,12 +323,18 @@ public class FormalAvatarInfo : BaseAvatarInfo
         }
     }
 
+    /// <summary>
+    /// 获取 <c>UpgradedSkillLevel</c>。
+    /// </summary>
     private static int GetUpgradedSkillLevel(int skillId, int currentLevel)
     {
         var maxLevel = GameData.AvatarSkillTreeConfigData.GetValueOrDefault(skillId * 100 + currentLevel)?.MaxLevel ?? 1;
         return Math.Max(Math.Max(1, maxLevel - 2), currentLevel);
     }
 
+    /// <summary>
+    /// 处理 <c>Relics</c>。
+    /// </summary>
     private void ProcessRelics(BattleAvatar proto, PlayerDataCollection collection, bool isUpgradable)
     {
         var relicUpgradeType = GameData.UpgradeAvatarSubTypeData.GetValueOrDefault((uint)AvatarId)?.SubType
@@ -282,6 +354,9 @@ public class FormalAvatarInfo : BaseAvatarInfo
         }
     }
 
+    /// <summary>
+    /// 创建 <c>RelicForSlot</c>。
+    /// </summary>
     private BattleRelic? CreateRelicForSlot(int slot, int relicId, PlayerDataCollection collection,
         bool isUpgradable, UpgradeAvatarSubRelicTypeEnum upgradeType, AvatarRelicRecommendExcel? recommend)
     {
@@ -295,6 +370,9 @@ public class FormalAvatarInfo : BaseAvatarInfo
         return isUpgradable ? CreateInternalRelic(slot, upgradeType, recommend) : null;
     }
 
+    /// <summary>
+    /// 创建 <c>RelicFromItem</c>。
+    /// </summary>
     private static BattleRelic CreateRelicFromItem(ItemData item)
     {
         var relic = new BattleRelic
@@ -309,6 +387,9 @@ public class FormalAvatarInfo : BaseAvatarInfo
         return relic;
     }
 
+    /// <summary>
+    /// 创建 <c>InternalRelic</c>。
+    /// </summary>
     private BattleRelic? CreateInternalRelic(int slot, UpgradeAvatarSubRelicTypeEnum upgradeType, AvatarRelicRecommendExcel? recommend)
     {
         if (recommend == null) return null;
@@ -326,19 +407,31 @@ public class FormalAvatarInfo : BaseAvatarInfo
         return BuildBattleRelic(relicItem, mainAffixId, relicInfo);
     }
 
+    /// <summary>
+    /// 获取 <c>RecommendedRelicSet</c>。
+    /// </summary>
     private static uint GetRecommendedRelicSet(int slot, AvatarRelicRecommendExcel recommend) =>
         slot <= 4 ? recommend.Set4IDList.First() : recommend.Set2IDList.First();
 
+    /// <summary>
+    /// 获取 <c>RelicUpgradeInfo</c>。
+    /// </summary>
     private UpgradeAvatarSubRelicExcel? GetRelicUpgradeInfo(UpgradeAvatarSubRelicTypeEnum upgradeType, RelicTypeEnum slotType) =>
         GameData.UpgradeAvatarSubRelicData.GetValueOrDefault(upgradeType, [])
             .GetValueOrDefault(RarityEnum.CombatPowerRelicRarity5, [])
             .GetValueOrDefault(15u, [])
             .GetValueOrDefault(slotType);
 
+    /// <summary>
+    /// 查找 <c>RelicConfig</c>。
+    /// </summary>
     private static RelicConfigExcel? FindRelicConfig(uint relicSet, RelicTypeEnum slotType) =>
         GameData.RelicConfigData.Values.FirstOrDefault(x =>
             x.SetID == relicSet && x.Rarity == RarityEnum.CombatPowerRelicRarity5 && x.Type == slotType);
 
+    /// <summary>
+    /// 获取 <c>MainAffixId</c>。
+    /// </summary>
     private uint GetMainAffixId(int slot, AvatarRelicRecommendExcel recommend, RelicConfigExcel relicItem)
     {
         var mainAffix = recommend.PropertyList.FirstOrDefault(x => x.RelicType == (RelicTypeEnum)slot)?.PropertyType;
@@ -350,6 +443,9 @@ public class FormalAvatarInfo : BaseAvatarInfo
             .FirstOrDefault(x => x.Property == mainAffix)?.AffixID ?? 0);
     }
 
+    /// <summary>
+    /// 构建 <c>BattleRelic</c>。
+    /// </summary>
     private static BattleRelic BuildBattleRelic(RelicConfigExcel relicItem, uint mainAffixId, UpgradeAvatarSubRelicExcel relicInfo)
     {
         var battleRelic = new BattleRelic
@@ -376,6 +472,9 @@ public class FormalAvatarInfo : BaseAvatarInfo
         return battleRelic;
     }
 
+    /// <summary>
+    /// 处理 <c>Equipment</c>。
+    /// </summary>
     private void ProcessEquipment(BattleAvatar proto, PlayerDataCollection collection, bool isUpgradable, AvatarConfigExcel avatarConf)
     {
         var equipId = GetCurPathInfo().EquipId;
@@ -399,6 +498,9 @@ public class FormalAvatarInfo : BaseAvatarInfo
         }
     }
 
+    /// <summary>
+    /// 创建 <c>EquipmentFromItem</c>。
+    /// </summary>
     private BattleEquipment CreateEquipmentFromItem(ItemData item, bool isUpgradable, AvatarConfigExcel avatarConf)
     {
         var (itemId, level, promotion, rank) = (item.ItemId, item.Level, item.Promotion, item.Rank);
@@ -415,6 +517,9 @@ public class FormalAvatarInfo : BaseAvatarInfo
         };
     }
 
+    /// <summary>
+    /// 升级 <c>Equipment</c>。
+    /// </summary>
     private (int itemId, int level, int promotion, int rank) UpgradeEquipment(int itemId, int rank, AvatarConfigExcel avatarConf)
     {
         if (GameData.EquipmentConfigData.TryGetValue(itemId, out var equipConf) &&
@@ -432,6 +537,9 @@ public class FormalAvatarInfo : BaseAvatarInfo
         return (itemId, 80, 6, rank);
     }
 
+    /// <summary>
+    /// 创建 <c>EquipmentFromData</c>。
+    /// </summary>
     private static BattleEquipment CreateEquipmentFromData(ItemData data) => new()
     {
         Id = (uint)data.ItemId,
@@ -440,6 +548,9 @@ public class FormalAvatarInfo : BaseAvatarInfo
         Rank = (uint)data.Rank
     };
 
+    /// <summary>
+    /// 创建 <c>InternalEquipment</c>。
+    /// </summary>
     private static BattleEquipment? CreateInternalEquipment(AvatarConfigExcel avatarConf)
     {
         if (!GameData.UpgradeAvatarEquipmentData.TryGetValue(avatarConf.AvatarBaseType, out var equipInfo))
@@ -454,6 +565,9 @@ public class FormalAvatarInfo : BaseAvatarInfo
         };
     }
 
+    /// <summary>
+    /// 获取 <c>RandomRelicMainAffix</c>。
+    /// </summary>
     public uint GetRandomRelicMainAffix(int itemId)
     {
         GameData.RelicConfigData.TryGetValue(itemId, out var config);
@@ -467,6 +581,9 @@ public class FormalAvatarInfo : BaseAvatarInfo
 
     #endregion
 
+    /// <summary>
+    /// 将当前对象转换为 <c>PeakAvatarProto</c>。
+    /// </summary>
     public ChallengePeakAvatar ToPeakAvatarProto()
     {
         return new ChallengePeakAvatar
@@ -484,6 +601,9 @@ public class FormalAvatarInfo : BaseAvatarInfo
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>AvatarPathProto</c>。
+    /// </summary>
     public List<MultiPathAvatarInfo> ToAvatarPathProto()
     {
         var res = new List<MultiPathAvatarInfo>();
@@ -519,6 +639,9 @@ public class FormalAvatarInfo : BaseAvatarInfo
         return res;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>DetailProto</c>。
+    /// </summary>
     public DisplayAvatarDetailInfo ToDetailProto(int pos, PlayerDataCollection collection)
     {
         var proto = new DisplayAvatarDetailInfo
@@ -561,6 +684,9 @@ public class SpecialAvatarInfo : BaseAvatarInfo
     public int SpecialAvatarId { get; set; }
 
 
+    /// <summary>
+    /// 检查 <c>Level</c> 是否满足要求。
+    /// </summary>
     public void CheckLevel(int worldLevel)
     {
         if (!GameData.SpecialAvatarData.TryGetValue(AvatarId * 10 + worldLevel, out var specialAvatar))
@@ -579,6 +705,9 @@ public class SpecialAvatarInfo : BaseAvatarInfo
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public override Proto.Avatar ToProto()
     {
         var proto = new Proto.Avatar
@@ -609,6 +738,9 @@ public class SpecialAvatarInfo : BaseAvatarInfo
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>LineupInfo</c>。
+    /// </summary>
     public override LineupAvatar ToLineupInfo(int slot, LineupInfo info,
         AvatarType avatarType = AvatarType.AvatarFormalType)
     {
@@ -626,6 +758,9 @@ public class SpecialAvatarInfo : BaseAvatarInfo
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>BattleProto</c>。
+    /// </summary>
     public override BattleAvatar ToBattleProto(PlayerDataCollection collection,
         AvatarType avatarType = AvatarType.AvatarFormalType)
     {
@@ -735,6 +870,9 @@ public class PathInfo(int pathId)
     public int EnhanceId { get; set; }
     public Dictionary<int, EnhanceInfo> EnhanceInfos { get; set; } = [];
 
+    /// <summary>
+    /// 获取 <c>SkillTree</c>。
+    /// </summary>
     public Dictionary<int, int> GetSkillTree()
     {
         if (EnhanceInfos.TryGetValue(EnhanceId, out var enhance)) return enhance.SkillTree;

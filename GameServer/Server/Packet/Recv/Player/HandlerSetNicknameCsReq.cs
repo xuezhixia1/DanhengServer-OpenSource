@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Player;
 [Opcode(CmdIds.SetNicknameCsReq)]
 public class HandlerSetNicknameCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>SetNicknameCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var player = connection.Player!;

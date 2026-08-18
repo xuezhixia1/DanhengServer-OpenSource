@@ -10,6 +10,9 @@ namespace EggLink.DanhengServer.Command.Command.Cmd;
 [CommandInfo("scene", "Game.Command.Scene.Desc", "Game.Command.Scene.Usage")]
 public class CommandScene : ICommand
 {
+    /// <summary>
+    /// 获取 <c>LoadedGroup</c>。
+    /// </summary>
     [CommandMethod("0 group")]
     public async ValueTask GetLoadedGroup(CommandArg arg)
     {
@@ -27,6 +30,9 @@ public class CommandScene : ICommand
         await arg.SendMsg(I18NManager.Translate("Game.Command.Scene.LoadedGroups", string.Join(", ", loadedGroup)));
     }
 
+    /// <summary>
+    /// 获取 <c>Prop</c>。
+    /// </summary>
     [CommandMethod("0 prop")]
     public async ValueTask GetProp(CommandArg arg)
     {
@@ -56,6 +62,9 @@ public class CommandScene : ICommand
             prop.State.ToString()));
     }
 
+    /// <summary>
+    /// 移除 <c>Entity</c>。
+    /// </summary>
     [CommandMethod("0 remove")]
     public async ValueTask RemoveEntity(CommandArg arg)
     {
@@ -77,6 +86,9 @@ public class CommandScene : ICommand
         await arg.SendMsg(I18NManager.Translate("Game.Command.Scene.EntityRemoved", entity.EntityId.ToString()));
     }
 
+    /// <summary>
+    /// 解锁 <c>All</c>。
+    /// </summary>
     [CommandMethod("0 unlockall")]
     public async ValueTask UnlockAll(CommandArg arg)
     {
@@ -94,6 +106,9 @@ public class CommandScene : ICommand
         await arg.SendMsg(I18NManager.Translate("Game.Command.Scene.AllPropsUnlocked"));
     }
 
+    /// <summary>
+    /// 解锁 <c>AllGroup</c>。
+    /// </summary>
     [CommandMethod("0 unlockallgroup")]
     public async ValueTask UnlockAllGroup(CommandArg arg)
     {
@@ -133,6 +148,9 @@ public class CommandScene : ICommand
         await arg.SendMsg(I18NManager.Translate("Game.Command.Scene.AllPropsUnlocked"));
     }
 
+    /// <summary>
+    /// 修改 <c>Scene</c>。
+    /// </summary>
     [CommandMethod("0 change")]
     public async ValueTask ChangeScene(CommandArg arg)
     {
@@ -153,6 +171,9 @@ public class CommandScene : ICommand
         await arg.SendMsg(I18NManager.Translate("Game.Command.Scene.SceneChanged", arg.GetInt(0).ToString()));
     }
 
+    /// <summary>
+    /// 重新加载 <c>Scene</c> 数据。
+    /// </summary>
     [CommandMethod("0 reload")]
     public async ValueTask ReloadScene(CommandArg arg)
     {
@@ -167,6 +188,9 @@ public class CommandScene : ICommand
         await arg.SendMsg(I18NManager.Translate("Game.Command.Scene.SceneReloaded"));
     }
 
+    /// <summary>
+    /// 重置 <c>Floor</c>。
+    /// </summary>
     [CommandMethod("0 reset")]
     public async ValueTask ResetFloor(CommandArg arg)
     {
@@ -193,6 +217,9 @@ public class CommandScene : ICommand
         await arg.SendMsg(I18NManager.Translate("Game.Command.Scene.SceneReset", floorId.ToString()));
     }
 
+    /// <summary>
+    /// 设置 <c>FSV</c>。
+    /// </summary>
     [CommandMethod("0 fsv")]
     public async ValueTask SetFSV(CommandArg arg)
     {
@@ -215,6 +242,9 @@ public class CommandScene : ICommand
         await arg.SendMsg(I18NManager.Translate("Game.Command.Scene.FSVSet", name, value.ToString()));
     }
 
+    /// <summary>
+    /// 设置 <c>GP</c>。
+    /// </summary>
     [CommandMethod("0 gp")]
     public async ValueTask SetGP(CommandArg arg)
     {
@@ -238,6 +268,9 @@ public class CommandScene : ICommand
         await arg.SendMsg(I18NManager.Translate("Game.Command.Scene.FSVSet", name, value.ToString()));
     }
 
+    /// <summary>
+    /// 获取 <c>CurrentScene</c>。
+    /// </summary>
     [CommandMethod("0 cur")]
     public async ValueTask GetCurrentScene(CommandArg arg)
     {
@@ -252,6 +285,9 @@ public class CommandScene : ICommand
             player.Data.PlaneId.ToString(), player.Data.FloorId.ToString()));
     }
 
+    /// <summary>
+    /// 获取 <c>NearestProp</c>。
+    /// </summary>
     [CommandMethod("0 near")]
     public async ValueTask GetNearestProp(CommandArg arg)
     {
@@ -280,6 +316,9 @@ public class CommandScene : ICommand
                 $"Nearest Prop {nearest.EntityId}: PropId {nearest.PropInfo.ID}, GroupId {nearest.GroupId}, State {nearest.State}");
     }
 
+    /// <summary>
+    /// 将玩家传送到指定位置。
+    /// </summary>
     [CommandMethod("0 forward")]
     public async ValueTask Teleport(CommandArg arg)
     {

@@ -23,6 +23,9 @@ public class RogueMagicRoomConfig
 
     public List<int> SubMonsterGroup { get; set; } = []; // combine with DefaultLoadGroup
 
+    /// <summary>
+    /// 创建当前对象的独立副本。
+    /// </summary>
     public RogueMagicRoomConfig Clone(RogueMagicRoomTypeEnum type)
     {
         return new RogueMagicRoomConfig

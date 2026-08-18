@@ -8,6 +8,9 @@ namespace EggLink.DanhengServer.GameServer.Game.MultiPlayer.MarbleGame;
 
 public class MarbleGamePlayerInstance : BaseGamePlayerInstance
 {
+    /// <summary>
+    /// 初始化 <c>MarbleGamePlayerInstance</c> 实例。
+    /// </summary>
     public MarbleGamePlayerInstance(LobbyPlayerInstance lobby, MarbleTeamType type) : base(lobby)
     {
         TeamType = type;
@@ -54,6 +57,9 @@ public class MarbleGamePlayerInstance : BaseGamePlayerInstance
     public int Score { get; set; }
     public HashSet<int> AllowMoveSealList { get; set; } = [];
 
+    /// <summary>
+    /// 修改 <c>Round</c>。
+    /// </summary>
     public void ChangeRound()
     {
         foreach (var instance in SealList.Values) AllowMoveSealList.Add(instance.Id);

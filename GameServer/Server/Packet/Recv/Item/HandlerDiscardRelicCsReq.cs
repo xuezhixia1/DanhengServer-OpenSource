@@ -8,6 +8,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Item;
 [Opcode(CmdIds.DiscardRelicCsReq)]
 public class HandlerDiscardRelicCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>DiscardRelicCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = DiscardRelicCsReq.Parser.ParseFrom(data);

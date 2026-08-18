@@ -23,6 +23,9 @@ public class AdventureTriggerAttack : TaskConfigInfo
     public bool AttackDetectCollision { get; set; }
 
 
+    /// <summary>
+    /// 加载 <c>FromJsonObject</c> 数据。
+    /// </summary>
     public new static TaskConfigInfo LoadFromJsonObject(JObject obj)
     {
         var info = new AdventureTriggerAttack

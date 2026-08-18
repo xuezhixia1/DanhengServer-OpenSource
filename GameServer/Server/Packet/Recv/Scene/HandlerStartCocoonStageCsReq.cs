@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Scene;
 [Opcode(CmdIds.StartCocoonStageCsReq)]
 public class HandlerStartCocoonStageCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>StartCocoonStageCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = StartCocoonStageCsReq.Parser.ParseFrom(data);

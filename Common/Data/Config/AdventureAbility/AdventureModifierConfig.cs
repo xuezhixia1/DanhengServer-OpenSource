@@ -46,6 +46,9 @@ public class AdventureModifierConfig
     //public ModifierStacking Stacking { get; set; }
 
 
+    /// <summary>
+    /// 加载 <c>FromJObject</c> 数据。
+    /// </summary>
     public static AdventureModifierConfig LoadFromJObject(JObject obj)
     {
         var info = new AdventureModifierConfig();

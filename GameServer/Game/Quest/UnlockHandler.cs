@@ -9,6 +9,9 @@ public class UnlockHandler(PlayerInstance player)
 {
     public PlayerInstance Player { get; } = player;
 
+    /// <summary>
+    /// 获取 <c>UnlockStatus</c>。
+    /// </summary>
     public bool GetUnlockStatus(int unlockId)
     {
         GameData.FuncUnlockDataData.TryGetValue(unlockId, out var unlockData);

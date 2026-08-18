@@ -8,6 +8,9 @@ namespace EggLink.DanhengServer.Command.Command.Cmd;
 [CommandInfo("grid", "Game.Command.Grid.Desc", "Game.Command.Grid.Usage")]
 public class CommandGrid : ICommand
 {
+    /// <summary>
+    /// 添加 <c>Role</c>。
+    /// </summary>
     [CommandMethod("role")]
     public async ValueTask AddRole(CommandArg arg)
     {
@@ -43,6 +46,9 @@ public class CommandGrid : ICommand
         await arg.SendMsg(I18NManager.Translate("Game.Command.Grid.AddedRole"));
     }
 
+    /// <summary>
+    /// 更新 <c>Gold</c>。
+    /// </summary>
     [CommandMethod("gold")]
     public async ValueTask UpdateGold(CommandArg arg)
     {
@@ -71,6 +77,9 @@ public class CommandGrid : ICommand
         await arg.SendMsg(I18NManager.Translate("Game.Command.Grid.UpdateGold", gold.ToString()));
     }
 
+    /// <summary>
+    /// 添加 <c>Equipment</c>。
+    /// </summary>
     [CommandMethod("equip")]
     public async ValueTask AddEquipment(CommandArg arg)
     {
@@ -99,6 +108,9 @@ public class CommandGrid : ICommand
         await arg.SendMsg(I18NManager.Translate("Game.Command.Grid.AddEquipment", equipmentId.ToString()));
     }
 
+    /// <summary>
+    /// 添加 <c>Orb</c>。
+    /// </summary>
     [CommandMethod("orb")]
     public async ValueTask AddOrb(CommandArg arg)
     {
@@ -127,6 +139,9 @@ public class CommandGrid : ICommand
         await arg.SendMsg(I18NManager.Translate("Game.Command.Grid.AddOrb", orbId.ToString()));
     }
 
+    /// <summary>
+    /// 添加 <c>Consumable</c>。
+    /// </summary>
     [CommandMethod("consumable")]
     public async ValueTask AddConsumable(CommandArg arg)
     {
@@ -155,6 +170,9 @@ public class CommandGrid : ICommand
         await arg.SendMsg(I18NManager.Translate("Game.Command.Grid.AddConsumable", consumableId.ToString()));
     }
 
+    /// <summary>
+    /// 设置 <c>Section</c>。
+    /// </summary>
     [CommandMethod("section")]
     public async ValueTask SetSection(CommandArg arg)
     {

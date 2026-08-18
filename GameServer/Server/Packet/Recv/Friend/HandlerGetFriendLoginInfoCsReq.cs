@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Friend;
 [Opcode(CmdIds.GetFriendLoginInfoCsReq)]
 public class HandlerGetFriendLoginInfoCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>GetFriendLoginInfoCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var friends = connection.Player!.FriendManager!

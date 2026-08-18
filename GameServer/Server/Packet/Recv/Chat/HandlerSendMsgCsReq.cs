@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Chat;
 [Opcode(CmdIds.SendMsgCsReq)]
 public class HandlerSendMsgCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>SendMsgCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = SendMsgCsReq.Parser.ParseFrom(data);

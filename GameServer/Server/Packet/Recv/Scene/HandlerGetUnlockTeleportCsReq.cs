@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Scene;
 [Opcode(CmdIds.GetUnlockTeleportCsReq)]
 public class HandlerGetUnlockTeleportCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>GetUnlockTeleportCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = GetUnlockTeleportCsReq.Parser.ParseFrom(data);

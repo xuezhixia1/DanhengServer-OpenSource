@@ -15,6 +15,9 @@ public class HandlerPlayerGetTokenCsReq : Handler
 {
     private readonly Logger _logger = new("GameServer");
 
+    /// <summary>
+    /// 处理 <c>PlayerGetTokenCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = PlayerGetTokenCsReq.Parser.ParseFrom(data);

@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Offering;
 [Opcode(CmdIds.SubmitOfferingItemCsReq)]
 public class HandlerSubmitOfferingItemCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>SubmitOfferingItemCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = SubmitOfferingItemCsReq.Parser.ParseFrom(data);

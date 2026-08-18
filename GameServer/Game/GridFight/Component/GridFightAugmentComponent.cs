@@ -10,6 +10,9 @@ public class GridFightAugmentComponent(GridFightInstance inst) : BaseGridFightCo
 {
     public GridFightAugmentInfoPb Data { get; set; } = new();
 
+    /// <summary>
+    /// 添加 <c>Augment</c>。
+    /// </summary>
     public async ValueTask<List<BaseGridFightSyncData>> AddAugment(uint augmentId, bool sendPacket = true, GridFightSrc src = GridFightSrc.KGridFightSrcSelectAugment, uint syncGroup = 0)
     {
         if (!GameData.GridFightAugmentData.TryGetValue(augmentId, out var excel)) return [];
@@ -35,6 +38,9 @@ public class GridFightAugmentComponent(GridFightInstance inst) : BaseGridFightCo
         return [syncData];
     }
 
+    /// <summary>
+    /// 获取 <c>AugmentDifficulty</c>。
+    /// </summary>
     public uint GetAugmentDifficulty()
     {
         if (!GameData.GridFightDivisionInfoData.TryGetValue(Inst.DivisionId, out var excel)) return 0;
@@ -53,6 +59,9 @@ public class GridFightAugmentComponent(GridFightInstance inst) : BaseGridFightCo
         return difficulty;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public override GridFightGameInfo ToProto()
     {
         return new GridFightGameInfo
@@ -67,6 +76,9 @@ public class GridFightAugmentComponent(GridFightInstance inst) : BaseGridFightCo
 
 public static class GridFightAugmentExtensions 
 {
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public static GridGameAugmentInfo ToProto(this GridFightGameAugmentPb info)
     {
         return new GridGameAugmentInfo
@@ -76,6 +88,9 @@ public static class GridFightAugmentExtensions
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>BattleInfo</c>。
+    /// </summary>
     public static BattleGridFightAugmentInfo ToBattleInfo(this GridFightGameAugmentPb info)
     {
         return new BattleGridFightAugmentInfo

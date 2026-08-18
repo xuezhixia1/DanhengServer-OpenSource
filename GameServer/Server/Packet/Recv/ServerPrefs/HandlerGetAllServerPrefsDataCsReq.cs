@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.ServerPrefs;
 [Opcode(CmdIds.GetAllServerPrefsDataCsReq)]
 public class HandlerGetAllServerPrefsDataCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>GetAllServerPrefsDataCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var infos = connection.Player?.ServerPrefsData?.ServerPrefsDict.Values.ToList() ?? [];

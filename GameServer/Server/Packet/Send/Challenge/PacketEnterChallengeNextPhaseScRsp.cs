@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Challenge;
 
 public class PacketEnterChallengeNextPhaseScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>EnterChallengeNextPhaseScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketEnterChallengeNextPhaseScRsp(PlayerInstance instance) : base(CmdIds.EnterChallengeNextPhaseScRsp)
     {
         var proto = new EnterChallengeNextPhaseScRsp
@@ -16,6 +19,9 @@ public class PacketEnterChallengeNextPhaseScRsp : BasePacket
         SetData(proto);
     }
 
+    /// <summary>
+    /// 构造 <c>EnterChallengeNextPhaseScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketEnterChallengeNextPhaseScRsp(Retcode code) : base(CmdIds.EnterChallengeNextPhaseScRsp)
     {
         var proto = new EnterChallengeNextPhaseScRsp

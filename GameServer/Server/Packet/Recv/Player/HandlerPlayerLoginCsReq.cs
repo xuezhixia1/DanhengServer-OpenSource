@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Player;
 [Opcode(CmdIds.PlayerLoginCsReq)]
 public class HandlerPlayerLoginCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>PlayerLoginCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         connection.State = SessionStateEnum.ACTIVE;

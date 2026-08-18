@@ -16,6 +16,9 @@ public static class ServerUtils
     public static LobbyServerManager LobbyServerManager { get; set; } = new();
     public static MultiPlayerGameServerManager MultiPlayerGameServerManager { get; set; } = new();
 
+    /// <summary>
+    /// 初始化 <c>Handlers</c>。
+    /// </summary>
     public static void InitializeHandlers()
     {
         // mission handlers

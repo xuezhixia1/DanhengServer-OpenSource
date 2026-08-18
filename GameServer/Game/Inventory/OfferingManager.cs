@@ -12,6 +12,9 @@ public class OfferingManager(PlayerInstance player) : BasePlayerManager(player)
 {
     public OfferingData Data = DatabaseHelper.Instance!.GetInstanceOrCreateNew<OfferingData>(player.Uid);
 
+    /// <summary>
+    /// 获取 <c>OfferingData</c>。
+    /// </summary>
     public OfferingTypeData? GetOfferingData(int offeringId)
     {
         if (Data.Offerings.TryGetValue(offeringId, out var offeringData)) return offeringData;
@@ -33,6 +36,9 @@ public class OfferingManager(PlayerInstance player) : BasePlayerManager(player)
         return data;
     }
 
+    /// <summary>
+    /// 更新 <c>OfferingData</c>。
+    /// </summary>
     public async ValueTask UpdateOfferingData()
     {
         List<OfferingTypeData> syncData = [];
@@ -59,6 +65,9 @@ public class OfferingManager(PlayerInstance player) : BasePlayerManager(player)
         foreach (var data in syncData) await Player.SendPacket(new PacketOfferingInfoScNotify(data));
     }
 
+    /// <summary>
+    /// 提交 <c>OfferingItem</c>。
+    /// </summary>
     public async ValueTask<(Retcode, OfferingTypeData? data)> SubmitOfferingItem(int offeringId)
     {
         var offering = GetOfferingData(offeringId);
@@ -97,6 +106,9 @@ public class OfferingManager(PlayerInstance player) : BasePlayerManager(player)
         return (Retcode.RetSucc, offering);
     }
 
+    /// <summary>
+    /// 领取或取出 <c>OfferingReward</c>。
+    /// </summary>
     public async ValueTask<(Retcode, OfferingTypeData? data, List<ItemData> reward)> TakeOfferingReward(int offeringId,
         List<int> takeList)
     {

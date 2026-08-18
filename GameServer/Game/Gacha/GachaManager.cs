@@ -13,6 +13,9 @@ namespace EggLink.DanhengServer.GameServer.Game.Gacha;
 
 public class GachaManager : BasePlayerManager
 {
+    /// <summary>
+    /// 初始化 <c>GachaManager</c> 实例。
+    /// </summary>
     public GachaManager(PlayerInstance player) : base(player)
     {
         GachaData = DatabaseHelper.Instance!.GetInstanceOrCreateNew<GachaData>(player.Uid);
@@ -29,6 +32,9 @@ public class GachaManager : BasePlayerManager
 
     public GachaData GachaData { get; }
 
+    /// <summary>
+    /// 获取 <c>PurpleAvatars</c>。
+    /// </summary>
     public List<int> GetPurpleAvatars()
     {
         var purpleAvatars = new List<int>();
@@ -41,11 +47,17 @@ public class GachaManager : BasePlayerManager
         return purpleAvatars;
     }
 
+    /// <summary>
+    /// 获取 <c>GoldAvatars</c>。
+    /// </summary>
     public List<int> GetGoldAvatars()
     {
         return [1003, 1004, 1101, 1107, 1104, 1209, 1211];
     }
 
+    /// <summary>
+    /// 获取 <c>AllGoldAvatars</c>。
+    /// </summary>
     public List<int> GetAllGoldAvatars()
     {
         var avatars = new List<int>();
@@ -55,6 +67,9 @@ public class GachaManager : BasePlayerManager
         return avatars;
     }
 
+    /// <summary>
+    /// 获取 <c>BlueWeapons</c>。
+    /// </summary>
     public List<int> GetBlueWeapons()
     {
         var purpleWeapons = new List<int>();
@@ -64,6 +79,9 @@ public class GachaManager : BasePlayerManager
         return purpleWeapons;
     }
 
+    /// <summary>
+    /// 获取 <c>PurpleWeapons</c>。
+    /// </summary>
     public List<int> GetPurpleWeapons()
     {
         var purpleWeapons = new List<int>();
@@ -73,11 +91,17 @@ public class GachaManager : BasePlayerManager
         return purpleWeapons;
     }
 
+    /// <summary>
+    /// 获取 <c>GoldWeapons</c>。
+    /// </summary>
     public List<int> GetGoldWeapons()
     {
         return [23000, 23002, 23003, 23004, 23005, 23012, 23013];
     }
 
+    /// <summary>
+    /// 获取 <c>AllGoldWeapons</c>。
+    /// </summary>
     public List<int> GetAllGoldWeapons()
     {
         var weapons = new List<int>();
@@ -87,6 +111,9 @@ public class GachaManager : BasePlayerManager
         return weapons;
     }
 
+    /// <summary>
+    /// 获取 <c>Rarity</c>。
+    /// </summary>
     public int GetRarity(int itemId)
     {
         if (GetAllGoldAvatars().Contains(itemId) || GetAllGoldWeapons().Contains(itemId)) return 5;
@@ -98,6 +125,9 @@ public class GachaManager : BasePlayerManager
         return 0;
     }
 
+    /// <summary>
+    /// 获取 <c>Type</c>。
+    /// </summary>
     public int GetType(int itemId)
     {
         if (GetAllGoldAvatars().Contains(itemId) || GetPurpleAvatars().Contains(itemId)) return 1;
@@ -108,6 +138,9 @@ public class GachaManager : BasePlayerManager
         return 0;
     }
 
+    /// <summary>
+    /// 执行 <c>Gacha</c>。
+    /// </summary>
     public async ValueTask<DoGachaScRsp?> DoGacha(int bannerId, int times)
     {
         var banner = GameData.BannersConfig.Banners.Find(x => x.GachaId == bannerId);
@@ -287,6 +320,9 @@ public class GachaManager : BasePlayerManager
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public GetGachaInfoScRsp ToProto()
     {
         var proto = new GetGachaInfoScRsp

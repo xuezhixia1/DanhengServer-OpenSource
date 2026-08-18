@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Raid;
 
 public class PacketStartRaidScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>StartRaidScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketStartRaidScRsp(RaidRecord record, PlayerInstance player) : base(CmdIds.StartRaidScRsp)
     {
         var proto = new StartRaidScRsp
@@ -23,6 +26,9 @@ public class PacketStartRaidScRsp : BasePacket
         SetData(proto);
     }
 
+    /// <summary>
+    /// 构造 <c>StartRaidScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketStartRaidScRsp(Retcode ret) : base(CmdIds.StartRaidScRsp)
     {
         var proto = new StartRaidScRsp

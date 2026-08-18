@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Battle;
 
 public class PacketGetFarmStageGachaInfoScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>GetFarmStageGachaInfoScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketGetFarmStageGachaInfoScRsp(GetFarmStageGachaInfoCsReq req) : base(CmdIds.GetFarmStageGachaInfoScRsp)
     {
         var proto = new GetFarmStageGachaInfoScRsp();

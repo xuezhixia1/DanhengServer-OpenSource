@@ -5,6 +5,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Mission;
 
 public class PacketUpdateTrackMainMissionIdScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>UpdateTrackMainMissionIdScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketUpdateTrackMainMissionIdScRsp(int prev, int cur) : base(CmdIds.UpdateTrackMainMissionIdScRsp)
     {
         var proto = new UpdateTrackMainMissionIdScRsp

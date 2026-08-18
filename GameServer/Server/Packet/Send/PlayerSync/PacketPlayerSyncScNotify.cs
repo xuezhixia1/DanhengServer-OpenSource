@@ -12,6 +12,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.PlayerSync;
 
 public class PacketPlayerSyncScNotify : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>PlayerSyncScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketPlayerSyncScNotify(List<BaseSyncData> datas) : base(CmdIds.PlayerSyncScNotify)
     {
         var proto = new PlayerSyncScNotify();
@@ -21,6 +24,9 @@ public class PacketPlayerSyncScNotify : BasePacket
         SetData(proto);
     }
 
+    /// <summary>
+    /// 构造 <c>PlayerSyncScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketPlayerSyncScNotify(ItemData item) : base(CmdIds.PlayerSyncScNotify)
     {
         var proto = new PlayerSyncScNotify();
@@ -28,6 +34,9 @@ public class PacketPlayerSyncScNotify : BasePacket
         SetData(proto);
     }
 
+    /// <summary>
+    /// 构造 <c>PlayerSyncScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketPlayerSyncScNotify(List<ItemData> item) : base(CmdIds.PlayerSyncScNotify)
     {
         var proto = new PlayerSyncScNotify();
@@ -35,6 +44,9 @@ public class PacketPlayerSyncScNotify : BasePacket
         SetData(proto);
     }
 
+    /// <summary>
+    /// 构造 <c>PlayerSyncScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketPlayerSyncScNotify(BaseAvatarInfo avatar) : base(CmdIds.PlayerSyncScNotify)
     {
         var proto = new PlayerSyncScNotify
@@ -49,6 +61,9 @@ public class PacketPlayerSyncScNotify : BasePacket
         SetData(proto);
     }
 
+    /// <summary>
+    /// 构造 <c>PlayerSyncScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketPlayerSyncScNotify(List<BaseAvatarInfo> avatars) : base(CmdIds.PlayerSyncScNotify)
     {
         var proto = new PlayerSyncScNotify
@@ -66,6 +81,9 @@ public class PacketPlayerSyncScNotify : BasePacket
         SetData(proto);
     }
 
+    /// <summary>
+    /// 构造 <c>PlayerSyncScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketPlayerSyncScNotify(List<FormalAvatarInfo> avatars) : base(CmdIds.PlayerSyncScNotify)
     {
         var proto = new PlayerSyncScNotify
@@ -83,6 +101,9 @@ public class PacketPlayerSyncScNotify : BasePacket
         SetData(proto);
     }
 
+    /// <summary>
+    /// 构造 <c>PlayerSyncScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketPlayerSyncScNotify(BaseAvatarInfo avatar, ItemData item) : base(CmdIds.PlayerSyncScNotify)
     {
         var proto = new PlayerSyncScNotify();
@@ -96,6 +117,9 @@ public class PacketPlayerSyncScNotify : BasePacket
         SetData(proto);
     }
 
+    /// <summary>
+    /// 构造 <c>PlayerSyncScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketPlayerSyncScNotify(MissionSync mission) : base(CmdIds.PlayerSyncScNotify)
     {
         var proto = new PlayerSyncScNotify
@@ -106,6 +130,9 @@ public class PacketPlayerSyncScNotify : BasePacket
         SetData(proto);
     }
 
+    /// <summary>
+    /// 构造 <c>PlayerSyncScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketPlayerSyncScNotify(PlayerBasicInfo info) : base(CmdIds.PlayerSyncScNotify)
     {
         var proto = new PlayerSyncScNotify
@@ -116,6 +143,9 @@ public class PacketPlayerSyncScNotify : BasePacket
         SetData(proto);
     }
 
+    /// <summary>
+    /// 构造 <c>PlayerSyncScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketPlayerSyncScNotify(PlayerBasicInfo info, List<ItemData> item) : base(CmdIds.PlayerSyncScNotify)
     {
         var proto = new PlayerSyncScNotify
@@ -128,6 +158,9 @@ public class PacketPlayerSyncScNotify : BasePacket
         SetData(proto);
     }
 
+    /// <summary>
+    /// 构造 <c>PlayerSyncScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketPlayerSyncScNotify(MessageGroupData? groupData, MessageSectionData? sectionData) : base(
         CmdIds.PlayerSyncScNotify)
     {
@@ -154,6 +187,9 @@ public class PacketPlayerSyncScNotify : BasePacket
         SetData(proto);
     }
 
+    /// <summary>
+    /// 构造 <c>PlayerSyncScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketPlayerSyncScNotify(QuestInfo quest) : base(CmdIds.PlayerSyncScNotify)
     {
         var proto = new PlayerSyncScNotify();
@@ -162,6 +198,9 @@ public class PacketPlayerSyncScNotify : BasePacket
         SetData(proto);
     }
 
+    /// <summary>
+    /// 构造 <c>PlayerSyncScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketPlayerSyncScNotify(List<QuestInfo> quest) : base(CmdIds.PlayerSyncScNotify)
     {
         var proto = new PlayerSyncScNotify();
@@ -170,6 +209,9 @@ public class PacketPlayerSyncScNotify : BasePacket
         SetData(proto);
     }
 
+    /// <summary>
+    /// 添加 <c>ItemToProto</c>。
+    /// </summary>
     private void AddItemToProto(ItemData item, PlayerSyncScNotify notify)
     {
         GameData.ItemConfigData.TryGetValue(item.ItemId, out var itemConfig);

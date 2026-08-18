@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.RogueTourn;
 [Opcode(CmdIds.RogueTournGetPermanentTalentInfoCsReq)]
 public class HandlerRogueTournGetPermanentTalentInfoCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>RogueTournGetPermanentTalentInfoCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         await connection.SendPacket(new PacketRogueTournGetPermanentTalentInfoScRsp(connection.Player!));

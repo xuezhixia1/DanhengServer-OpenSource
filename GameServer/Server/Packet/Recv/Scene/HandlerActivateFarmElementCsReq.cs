@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Scene;
 [Opcode(CmdIds.ActivateFarmElementCsReq)]
 public class HandlerActivateFarmElementCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>ActivateFarmElementCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = ActivateFarmElementCsReq.Parser.ParseFrom(data);

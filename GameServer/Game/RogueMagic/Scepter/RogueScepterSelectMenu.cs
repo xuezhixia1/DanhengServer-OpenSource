@@ -16,6 +16,9 @@ public class RogueScepterSelectMenu(BaseRogueInstance rogue) : BaseRogueSelectMe
     public int Count { get; set; } = 3;
     public List<RogueMagicScepterExcel> ScepterPool { get; set; } = [];
 
+    /// <summary>
+    /// 执行一次随机抽取。
+    /// </summary>
     public override void Roll()
     {
         if (Scepters.Count > 0) return; // already init
@@ -45,6 +48,9 @@ public class RogueScepterSelectMenu(BaseRogueInstance rogue) : BaseRogueSelectMe
         Scepters = result;
     }
 
+    /// <summary>
+    /// 设置 <c>ScepterPool</c>。
+    /// </summary>
     public void SetScepterPool(List<RogueMagicScepterExcel> scepters, int count = 3)
     {
         ScepterPool.Clear();
@@ -52,6 +58,9 @@ public class RogueScepterSelectMenu(BaseRogueInstance rogue) : BaseRogueSelectMe
         Count = count;
     }
 
+    /// <summary>
+    /// 重新随机抽取 <c>Scepter</c>。
+    /// </summary>
     public async ValueTask RerollScepter()
     {
         if (RollFreeCount > 0)
@@ -68,6 +77,9 @@ public class RogueScepterSelectMenu(BaseRogueInstance rogue) : BaseRogueSelectMe
         Roll();
     }
 
+    /// <summary>
+    /// 获取 <c>ActionInstance</c>。
+    /// </summary>
     public RogueActionInstance GetActionInstance()
     {
         rogue.CurActionQueuePosition += QueueAppend;
@@ -79,6 +91,9 @@ public class RogueScepterSelectMenu(BaseRogueInstance rogue) : BaseRogueSelectMe
     }
 
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public RogueMagicScepterSelectInfo ToProto()
     {
         return new RogueMagicScepterSelectInfo

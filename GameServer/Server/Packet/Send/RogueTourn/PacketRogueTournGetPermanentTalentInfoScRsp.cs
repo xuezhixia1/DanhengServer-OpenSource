@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.RogueTourn;
 
 public class PacketRogueTournGetPermanentTalentInfoScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>RogueTournGetPermanentTalentInfoScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketRogueTournGetPermanentTalentInfoScRsp(PlayerInstance player) : base(
         CmdIds.RogueTournGetPermanentTalentInfoScRsp)
     {

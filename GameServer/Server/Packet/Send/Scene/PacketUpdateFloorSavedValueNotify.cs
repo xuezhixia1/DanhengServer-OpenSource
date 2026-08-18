@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Scene;
 
 public class PacketUpdateFloorSavedValueNotify : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>UpdateFloorSavedValueNotify</c> 协议包并写入数据。
+    /// </summary>
     public PacketUpdateFloorSavedValueNotify(string name, int savedValue, PlayerInstance player) : base(
         CmdIds.UpdateFloorSavedValueNotify)
     {
@@ -20,6 +23,9 @@ public class PacketUpdateFloorSavedValueNotify : BasePacket
         SetData(proto);
     }
 
+    /// <summary>
+    /// 构造 <c>UpdateFloorSavedValueNotify</c> 协议包并写入数据。
+    /// </summary>
     public PacketUpdateFloorSavedValueNotify(Dictionary<string, int> update, PlayerInstance player) : base(
         CmdIds.UpdateFloorSavedValueNotify)
     {

@@ -8,6 +8,9 @@ public class TaskConfigInfo
     public string Type { get; set; } = "";
     public bool TaskEnabled { get; set; } = false;
 
+    /// <summary>
+    /// 加载 <c>FromJsonObject</c> 数据。
+    /// </summary>
     public static TaskConfigInfo LoadFromJsonObject(JObject json)
     {
         var type = json[nameof(Type)]?.Value<string>() ?? "";

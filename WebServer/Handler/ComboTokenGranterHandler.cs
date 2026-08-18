@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.WebServer.Handler;
 
 public class ComboTokenGranterHandler
 {
+    /// <summary>
+    /// 执行当前处理器的核心处理流程。
+    /// </summary>
     public JsonResult Handle(int app_id, int channel_id, string data, string device, string sign)
     {
         var tokenData = JsonConvert.DeserializeObject<LoginTokenData>(data);

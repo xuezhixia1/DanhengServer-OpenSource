@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.PlayerBoard;
 
 public class PacketSetDisplayAvatarScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>SetDisplayAvatarScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketSetDisplayAvatarScRsp(RepeatedField<DisplayAvatarData> avatars) : base(CmdIds.SetDisplayAvatarScRsp)
     {
         var proto = new SetDisplayAvatarScRsp();

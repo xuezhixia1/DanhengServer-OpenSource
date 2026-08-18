@@ -5,6 +5,9 @@ namespace EggLink.DanhengServer.Command.Command.Cmd;
 [CommandInfo("clear", "Game.Command.Clear.Desc", "Game.Command.Clear.Usage")]
 public class CommandClear : ICommand
 {
+    /// <summary>
+    /// 清空 <c>Equipment</c>。
+    /// </summary>
     [CommandMethod("equipment")]
     public async ValueTask ClearEquipment(CommandArg arg)
     {
@@ -23,6 +26,9 @@ public class CommandClear : ICommand
         await arg.SendMsg(I18NManager.Translate("Game.Command.Clear.ClearEquipment", removeList.Count.ToString()));
     }
 
+    /// <summary>
+    /// 清空 <c>Relic</c>。
+    /// </summary>
     [CommandMethod("relic")]
     public async ValueTask ClearRelic(CommandArg arg)
     {

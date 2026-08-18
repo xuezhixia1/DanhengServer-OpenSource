@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.Command.Command.Cmd;
 [CommandInfo("lineup", "Game.Command.Lineup.Desc", "Game.Command.Lineup.Usage")]
 public class CommandLineup : ICommand
 {
+    /// <summary>
+    /// 设置 <c>LineupMp</c>。
+    /// </summary>
     [CommandMethod("0 mp")]
     public async ValueTask SetLineupMp(CommandArg arg)
     {
@@ -20,6 +23,9 @@ public class CommandLineup : ICommand
         await arg.SendMsg(I18NManager.Translate("Game.Command.Lineup.PlayerGainedMp", count.ToString()));
     }
 
+    /// <summary>
+    /// 恢复 <c>Lineup</c>。
+    /// </summary>
     [CommandMethod("0 heal")]
     public async ValueTask HealLineup(CommandArg arg)
     {

@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Scene;
 
 public class PacketSceneCastSkillScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>SceneCastSkillScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketSceneCastSkillScRsp(uint castEntityId, List<HitMonsterInstance> hitMonsters) : base(
         CmdIds.SceneCastSkillScRsp)
     {
@@ -19,6 +22,9 @@ public class PacketSceneCastSkillScRsp : BasePacket
         SetData(proto);
     }
 
+    /// <summary>
+    /// 构造 <c>SceneCastSkillScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketSceneCastSkillScRsp(uint castEntityId, BattleInstance battle, List<HitMonsterInstance> hitMonsters) :
         base(CmdIds.SceneCastSkillScRsp)
     {
@@ -33,6 +39,9 @@ public class PacketSceneCastSkillScRsp : BasePacket
         SetData(proto);
     }
 
+    /// <summary>
+    /// 构造 <c>SceneCastSkillScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketSceneCastSkillScRsp(Retcode retCode, uint castEntityId, BattleInstance? battle,
         List<HitMonsterInstance> hitMonsters) :
         base(CmdIds.SceneCastSkillScRsp)

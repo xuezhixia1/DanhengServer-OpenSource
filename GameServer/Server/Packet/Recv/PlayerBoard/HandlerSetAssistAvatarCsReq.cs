@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.PlayerBoard;
 [Opcode(CmdIds.SetAssistAvatarCsReq)]
 public class HandlerSetAssistAvatarCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>SetAssistAvatarCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = SetAssistAvatarCsReq.Parser.ParseFrom(data);

@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Lobby;
 [Opcode(CmdIds.LobbyQuitCsReq)]
 public class HandlerLobbyQuitCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>LobbyQuitCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var room = ServerUtils.LobbyServerManager.GetPlayerJoinedRoom(connection.Player!.Uid);

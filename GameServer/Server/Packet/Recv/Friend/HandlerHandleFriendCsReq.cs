@@ -8,6 +8,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Friend;
 [Opcode(CmdIds.HandleFriendCsReq)]
 public class HandlerHandleFriendCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>HandleFriendCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = HandleFriendCsReq.Parser.ParseFrom(data);

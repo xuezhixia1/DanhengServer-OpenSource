@@ -9,6 +9,9 @@ namespace EggLink.DanhengServer.GameServer.Game.Rogue.Miracle;
 
 public class RogueMiracleInstance
 {
+    /// <summary>
+    /// 初始化 <c>RogueMiracleInstance</c> 实例。
+    /// </summary>
     public RogueMiracleInstance(BaseRogueInstance instance, int miracleId)
     {
         Instance = instance;
@@ -30,6 +33,9 @@ public class RogueMiracleInstance
     public bool IsDestroyed { get; set; }
     public RogueMiracleEffect? MiracleEffect { get; }
 
+    /// <summary>
+    /// 处理 <c>StartBattle</c> 事件。
+    /// </summary>
     public void OnStartBattle(BattleInstance battle)
     {
         if (IsDestroyed) return;
@@ -62,30 +68,45 @@ public class RogueMiracleInstance
                 }
     }
 
+    /// <summary>
+    /// 处理 <c>EndBattle</c> 事件。
+    /// </summary>
     public void OnEndBattle(BattleInstance battle)
     {
         if (IsDestroyed) return;
         if (MiracleEffect == null) return;
     }
 
+    /// <summary>
+    /// 处理 <c>EnterNextRoom</c> 事件。
+    /// </summary>
     public void OnEnterNextRoom()
     {
         if (IsDestroyed) return;
         if (MiracleEffect == null) return;
     }
 
+    /// <summary>
+    /// 处理 <c>GetMiracle</c> 事件。
+    /// </summary>
     public void OnGetMiracle()
     {
         if (IsDestroyed) return;
         if (MiracleEffect == null) return;
     }
 
+    /// <summary>
+    /// 处理 <c>Destroy</c> 事件。
+    /// </summary>
     public void OnDestroy()
     {
         if (IsDestroyed) return;
         if (MiracleEffect == null) return;
     }
 
+    /// <summary>
+    /// 计算 <c>Arg</c>。
+    /// </summary>
     public int CalculateArg(RogueMiracleEffectTypeEnum type)
     {
         switch (type)
@@ -107,6 +128,9 @@ public class RogueMiracleInstance
         }
     }
 
+    /// <summary>
+    /// 消耗 <c>Durability</c>。
+    /// </summary>
     public async ValueTask CostDurability(int value)
     {
         UsedTimes = Math.Min(UsedTimes + value, Durability); // Prevent overflow
@@ -124,6 +148,9 @@ public class RogueMiracleInstance
         }
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public RogueMiracle ToProto()
     {
         return new RogueMiracle
@@ -134,6 +161,9 @@ public class RogueMiracleInstance
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>GameMiracleProto</c>。
+    /// </summary>
     public GameRogueMiracle ToGameMiracleProto()
     {
         return new GameRogueMiracle
@@ -144,6 +174,9 @@ public class RogueMiracleInstance
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>GetResult</c>。
+    /// </summary>
     public RogueCommonActionResult ToGetResult(RogueCommonActionResultSourceType source = RogueCommonActionResultSourceType.Select)
     {
         return new RogueCommonActionResult

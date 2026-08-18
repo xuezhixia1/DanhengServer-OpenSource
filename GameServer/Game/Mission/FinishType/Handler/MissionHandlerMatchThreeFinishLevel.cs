@@ -9,6 +9,9 @@ namespace EggLink.DanhengServer.GameServer.Game.Mission.FinishType.Handler;
 [MissionFinishType(MissionFinishTypeEnum.MatchThreeFinishLevel)]
 public class MissionHandlerMatchThreeFinishLevel : MissionFinishTypeHandler
 {
+    /// <summary>
+    /// 处理 <c>MissionFinishType</c>。
+    /// </summary>
     public override async ValueTask HandleMissionFinishType(PlayerInstance player, SubMissionInfo info, object? arg)
     {
         if (arg is MatchThreeLevelEndCsReq req)
@@ -16,6 +19,9 @@ public class MissionHandlerMatchThreeFinishLevel : MissionFinishTypeHandler
                 await player.MissionManager!.FinishSubMission(info.ID);
     }
 
+    /// <summary>
+    /// 处理 <c>QuestFinishType</c>。
+    /// </summary>
     public override async ValueTask HandleQuestFinishType(PlayerInstance player, QuestDataExcel quest,
         FinishWayExcel excel, object? arg)
     {

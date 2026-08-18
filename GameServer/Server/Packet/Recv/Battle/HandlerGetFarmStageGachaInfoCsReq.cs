@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Battle;
 [Opcode(CmdIds.GetFarmStageGachaInfoCsReq)]
 public class HandlerGetFarmStageGachaInfoCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>GetFarmStageGachaInfoCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = GetFarmStageGachaInfoCsReq.Parser.ParseFrom(data);

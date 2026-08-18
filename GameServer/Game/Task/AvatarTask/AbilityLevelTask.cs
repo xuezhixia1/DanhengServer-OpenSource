@@ -23,6 +23,9 @@ public class AbilityLevelTask(PlayerInstance player)
 
     #region Selector
 
+    /// <summary>
+    /// 定位或处理 <c>Alias</c>。
+    /// </summary>
     public async ValueTask<object> TargetAlias(AbilityLevelParam param)
     {
         await ValueTask.CompletedTask;
@@ -49,6 +52,9 @@ public class AbilityLevelTask(PlayerInstance player)
 
     #region Manage
 
+    /// <summary>
+    /// 触发 <c>Tasks</c>。
+    /// </summary>
     public async ValueTask<AbilityLevelResult> TriggerTasks(AdventureAbilityConfigListInfo abilities,
         List<TaskConfigInfo> tasks, BaseGameEntity casterEntity, List<BaseGameEntity> targetEntities,
         SceneCastSkillCsReq req,
@@ -73,6 +79,9 @@ public class AbilityLevelTask(PlayerInstance player)
         return new AbilityLevelResult(instance, battleInfos);
     }
 
+    /// <summary>
+    /// 触发 <c>Task</c>。
+    /// </summary>
     public async ValueTask<AbilityLevelResult> TriggerTask(AbilityLevelParam param)
     {
         try
@@ -95,6 +104,9 @@ public class AbilityLevelTask(PlayerInstance player)
         return new AbilityLevelResult();
     }
 
+    /// <summary>
+    /// 获取 <c>ExecuteTask</c>；不存在时创建。
+    /// </summary>
     private ExecuteTask? GetOrCreateExecuteTask(string methodName)
     {
         // try to get from cache
@@ -116,6 +128,9 @@ public class AbilityLevelTask(PlayerInstance player)
 
     #region Task
 
+    /// <summary>
+    /// 筛选或判断 <c>TaskList</c>。
+    /// </summary>
     public async ValueTask<object> PredicateTaskList(AbilityLevelParam param)
     {
         BattleInstance? instance = null;
@@ -158,6 +173,9 @@ public class AbilityLevelTask(PlayerInstance player)
         return new AbilityLevelResult(instance, battleInfos);
     }
 
+    /// <summary>
+    /// 执行冒险玩法的 <c>TriggerAttack</c> 处理。
+    /// </summary>
     public async ValueTask<object> AdventureTriggerAttack(AbilityLevelParam param)
     {
         BattleInstance? instance = null;
@@ -204,6 +222,9 @@ public class AbilityLevelTask(PlayerInstance player)
         return new AbilityLevelResult(instance, battleInfos);
     }
 
+    /// <summary>
+    /// 添加 <c>MazeBuff</c>。
+    /// </summary>
     public async ValueTask<object> AddMazeBuff(AbilityLevelParam param)
     {
         BattleInstance? instance = null;
@@ -237,6 +258,9 @@ public class AbilityLevelTask(PlayerInstance player)
         return new AbilityLevelResult(instance, battleInfos);
     }
 
+    /// <summary>
+    /// 移除 <c>MazeBuff</c>。
+    /// </summary>
     public async ValueTask<object> RemoveMazeBuff(AbilityLevelParam param)
     {
         BattleInstance? instance = null;
@@ -258,6 +282,9 @@ public class AbilityLevelTask(PlayerInstance player)
         return new AbilityLevelResult(instance, battleInfos);
     }
 
+    /// <summary>
+    /// 执行冒险玩法的 <c>FireProjectile</c> 处理。
+    /// </summary>
     public async ValueTask<object> AdventureFireProjectile(AbilityLevelParam param)
     {
         BattleInstance? instance = null;
@@ -287,6 +314,9 @@ public class AbilityLevelTask(PlayerInstance player)
         return new AbilityLevelResult(instance, battleInfos);
     }
 
+    /// <summary>
+    /// 创建并处理新的 <c>AdventureFireProjectile</c>。
+    /// </summary>
     public async ValueTask<object> NewAdventureFireProjectile(AbilityLevelParam param)
     {
         BattleInstance? instance = null;
@@ -316,6 +346,9 @@ public class AbilityLevelTask(PlayerInstance player)
         return new AbilityLevelResult(instance, battleInfos);
     }
 
+    /// <summary>
+    /// 创建 <c>SummonUnit</c>。
+    /// </summary>
     public async ValueTask<object> CreateSummonUnit(AbilityLevelParam param)
     {
         if (param.Act is CreateSummonUnit createSummonUnit)
@@ -343,6 +376,9 @@ public class AbilityLevelTask(PlayerInstance player)
         return new AbilityLevelResult();
     }
 
+    /// <summary>
+    /// 销毁 <c>SummonUnit</c>。
+    /// </summary>
     public async ValueTask<object> DestroySummonUnit(AbilityLevelParam param)
     {
         if (param.Act is DestroySummonUnit destroySummonUnit)
@@ -351,6 +387,9 @@ public class AbilityLevelTask(PlayerInstance player)
         return new AbilityLevelResult();
     }
 
+    /// <summary>
+    /// 添加 <c>AdventureModifier</c>。
+    /// </summary>
     public async ValueTask<object> AddAdventureModifier(AbilityLevelParam param)
     {
         if (param.Act is AddAdventureModifier addAdventureModifier)
@@ -364,6 +403,9 @@ public class AbilityLevelTask(PlayerInstance player)
         return new AbilityLevelResult();
     }
 
+    /// <summary>
+    /// 移除 <c>AdventureModifier</c>。
+    /// </summary>
     public async ValueTask<object> RemoveAdventureModifier(AbilityLevelParam param)
     {
         if (param.Act is RemoveAdventureModifier removeAdventureModifier)
@@ -377,6 +419,9 @@ public class AbilityLevelTask(PlayerInstance player)
         return new AbilityLevelResult();
     }
 
+    /// <summary>
+    /// 移除 <c>SelfModifier</c>。
+    /// </summary>
     public async ValueTask<object> RemoveSelfModifier(AbilityLevelParam param)
     {
         if (param.ModifierName != null)
@@ -386,6 +431,9 @@ public class AbilityLevelTask(PlayerInstance player)
         return new AbilityLevelResult();
     }
 
+    /// <summary>
+    /// 刷新 <c>MazeBuffTime</c>。
+    /// </summary>
     public async ValueTask<object> RefreshMazeBuffTime(AbilityLevelParam param)
     {
         if (param.Act is RefreshMazeBuffTime refreshMazeBuffTime)
@@ -400,6 +448,9 @@ public class AbilityLevelTask(PlayerInstance player)
         return new AbilityLevelResult();
     }
 
+    /// <summary>
+    /// 执行冒险玩法的 <c>ModifyMaxMazeMP</c> 处理。
+    /// </summary>
     public async ValueTask<object> AdvModifyMaxMazeMP(AbilityLevelParam param)
     {
         await ValueTask.CompletedTask;
@@ -418,6 +469,9 @@ public class AbilityLevelTask(PlayerInstance player)
         return new AbilityLevelResult();
     }
 
+    /// <summary>
+    /// 执行冒险玩法的 <c>SetAttackTargetMonsterDie</c> 处理。
+    /// </summary>
     public async ValueTask<object> AdventureSetAttackTargetMonsterDie(AbilityLevelParam param)
     {
         var avatar = param.CasterEntity as AvatarSceneInfo;
@@ -465,6 +519,9 @@ public class AbilityLevelTask(PlayerInstance player)
 
     #region Predicate
 
+    /// <summary>
+    /// 判断 <c>AllowInstantKill</c> 条件是否成立。
+    /// </summary>
     public async ValueTask<object> ByAllowInstantKill(AbilityLevelParam param)
     {
         await ValueTask.CompletedTask;
@@ -477,6 +534,9 @@ public class AbilityLevelTask(PlayerInstance player)
         return false;
     }
 
+    /// <summary>
+    /// 判断 <c>IsContainAdventureModifier</c> 条件是否成立。
+    /// </summary>
     public async ValueTask<object> ByIsContainAdventureModifier(AbilityLevelParam param)
     {
         await ValueTask.CompletedTask;
@@ -509,6 +569,9 @@ public class AbilityLevelTask(PlayerInstance player)
         return false;
     }
 
+    /// <summary>
+    /// 执行冒险玩法的 <c>ByInMotionState</c> 处理。
+    /// </summary>
     public async ValueTask<object> AdventureByInMotionState(AbilityLevelParam param)
     {
         await ValueTask.CompletedTask;
@@ -516,6 +579,9 @@ public class AbilityLevelTask(PlayerInstance player)
         return true;
     }
 
+    /// <summary>
+    /// 执行冒险玩法的 <c>ByPlayerCurrentSkillType</c> 处理。
+    /// </summary>
     public async ValueTask<object> AdventureByPlayerCurrentSkillType(AbilityLevelParam param)
     {
         await ValueTask.CompletedTask;
@@ -526,6 +592,9 @@ public class AbilityLevelTask(PlayerInstance player)
         return false;
     }
 
+    /// <summary>
+    /// 判断 <c>CompareCarryMazebuff</c> 条件是否成立。
+    /// </summary>
     public async ValueTask<object> ByCompareCarryMazebuff(AbilityLevelParam param)
     {
         await ValueTask.CompletedTask;
@@ -536,6 +605,9 @@ public class AbilityLevelTask(PlayerInstance player)
         return false;
     }
 
+    /// <summary>
+    /// 判断 <c>And</c> 条件是否成立。
+    /// </summary>
     public async ValueTask<object> ByAnd(AbilityLevelParam param)
     {
         await ValueTask.CompletedTask;

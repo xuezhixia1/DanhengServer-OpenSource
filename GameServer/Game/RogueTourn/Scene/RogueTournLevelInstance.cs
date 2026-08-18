@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Game.RogueTourn.Scene;
 
 public class RogueTournLevelInstance
 {
+    /// <summary>
+    /// 初始化 <c>RogueTournLevelInstance</c> 实例。
+    /// </summary>
     public RogueTournLevelInstance(int levelIndex, int layerId)
     {
         LevelIndex = levelIndex;
@@ -46,6 +49,9 @@ public class RogueTournLevelInstance
 
     public int EntranceId { get; set; }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public RogueTournLevel ToProto()
     {
         var proto = new RogueTournLevel

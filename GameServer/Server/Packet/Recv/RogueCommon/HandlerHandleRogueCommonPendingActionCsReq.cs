@@ -8,6 +8,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.RogueCommon;
 [Opcode(CmdIds.HandleRogueCommonPendingActionCsReq)]
 public class HandlerHandleRogueCommonPendingActionCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>HandleRogueCommonPendingActionCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = HandleRogueCommonPendingActionCsReq.Parser.ParseFrom(data);

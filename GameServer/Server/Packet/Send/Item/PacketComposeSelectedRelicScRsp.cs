@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Item;
 
 public class PacketComposeSelectedRelicScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>ComposeSelectedRelicScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketComposeSelectedRelicScRsp(uint composeId) : base(CmdIds.ComposeSelectedRelicScRsp)
     {
         var proto = new ComposeSelectedRelicScRsp
@@ -17,6 +20,9 @@ public class PacketComposeSelectedRelicScRsp : BasePacket
         SetData(proto);
     }
 
+    /// <summary>
+    /// 构造 <c>ComposeSelectedRelicScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketComposeSelectedRelicScRsp(uint composeId, Retcode retcode) : base(CmdIds.ComposeSelectedRelicScRsp)
     {
         var proto = new ComposeSelectedRelicScRsp
@@ -28,6 +34,9 @@ public class PacketComposeSelectedRelicScRsp : BasePacket
         SetData(proto);
     }
 
+    /// <summary>
+    /// 构造 <c>ComposeSelectedRelicScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketComposeSelectedRelicScRsp(uint composeId, ItemData item)
         : base(CmdIds.ComposeSelectedRelicScRsp)
     {

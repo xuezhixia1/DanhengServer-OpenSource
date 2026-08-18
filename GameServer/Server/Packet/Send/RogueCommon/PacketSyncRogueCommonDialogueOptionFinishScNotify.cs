@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.RogueCommon;
 
 public class PacketSyncRogueCommonDialogueOptionFinishScNotify : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>SyncRogueCommonDialogueOptionFinishScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketSyncRogueCommonDialogueOptionFinishScNotify(RogueEventInstance instance) : base(
         CmdIds.SyncRogueCommonDialogueOptionFinishScNotify)
     {

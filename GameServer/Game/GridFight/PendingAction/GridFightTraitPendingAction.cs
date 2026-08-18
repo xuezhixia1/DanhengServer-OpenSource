@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Game.GridFight.PendingAction;
 public class GridFightTraitPendingAction(GridFightInstance inst, GridFightGameTraitEffectPb effect) : BaseGridFightPendingAction(inst)
 {
     public GridFightGameTraitEffectPb Effect { get; set; } = effect;
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public override GridFightPendingAction ToProto()
     {
         return new GridFightPendingAction

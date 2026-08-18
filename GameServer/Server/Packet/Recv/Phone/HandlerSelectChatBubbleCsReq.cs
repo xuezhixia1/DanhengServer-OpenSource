@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Phone;
 [Opcode(CmdIds.SelectChatBubbleCsReq)]
 public class HandlerSelectChatBubbleCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>SelectChatBubbleCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = SelectChatBubbleCsReq.Parser.ParseFrom(data);

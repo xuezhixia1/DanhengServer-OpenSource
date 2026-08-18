@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.RogueMagic;
 [Opcode(CmdIds.RogueMagicSettleCsReq)]
 public class HandlerRogueMagicSettleCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>RogueMagicSettleCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var inst = connection.Player!.RogueMagicManager?.RogueMagicInstance;

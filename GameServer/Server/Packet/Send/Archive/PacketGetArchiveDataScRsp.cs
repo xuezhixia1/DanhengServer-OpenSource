@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Archive;
 
 public class PacketGetArchiveDataScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>GetArchiveDataScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketGetArchiveDataScRsp(PlayerInstance player) : base(CmdIds.GetArchiveDataScRsp)
     {
         var proto = new GetArchiveDataScRsp();

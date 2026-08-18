@@ -26,51 +26,81 @@ public class ChallengeBossInstance(PlayerInstance player, ChallengeDataPb data)
 
     #region Setter & Getter
 
+    /// <summary>
+    /// 获取 <c>Stars</c>。
+    /// </summary>
     public override uint GetStars()
     {
         return Data.Boss.Stars;
     }
 
+    /// <summary>
+    /// 获取 <c>Score1</c>。
+    /// </summary>
     public override uint GetScore1()
     {
         return Data.Boss.ScoreStage1;
     }
 
+    /// <summary>
+    /// 获取 <c>Score2</c>。
+    /// </summary>
     public override uint GetScore2()
     {
         return Data.Boss.ScoreStage2;
     }
 
+    /// <summary>
+    /// 设置 <c>CurrentExtraLineup</c>。
+    /// </summary>
     public void SetCurrentExtraLineup(ExtraLineupType type)
     {
         Data.Boss.CurrentExtraLineup = (ChallengeLineupTypePb)type;
     }
 
+    /// <summary>
+    /// 获取 <c>TotalScore</c>。
+    /// </summary>
     public int GetTotalScore()
     {
         return (int)(Data.Boss.ScoreStage1 + Data.Boss.ScoreStage2);
     }
 
+    /// <summary>
+    /// 获取 <c>CurrentExtraLineupType</c>。
+    /// </summary>
     public override int GetCurrentExtraLineupType()
     {
         return (int)Data.Boss.CurrentExtraLineup;
     }
 
+    /// <summary>
+    /// 设置 <c>StartPos</c>。
+    /// </summary>
     public override void SetStartPos(Position pos)
     {
         Data.Boss.StartPos = pos.ToVector3Pb();
     }
 
+    /// <summary>
+    /// 设置 <c>StartRot</c>。
+    /// </summary>
     public override void SetStartRot(Position rot)
     {
         Data.Boss.StartRot = rot.ToVector3Pb();
     }
 
+    /// <summary>
+    /// 设置 <c>SavedMp</c>。
+    /// </summary>
     public override void SetSavedMp(int mp)
     {
         Data.Boss.SavedMp = (uint)mp;
     }
 
+    /// <summary>
+    /// 获取 <c>StageMonsters</c>。
+    /// </summary>
     public override Dictionary<int, List<ChallengeConfigExcel.ChallengeMonsterInfo>> GetStageMonsters()
     {
         return Data.Boss.CurrentStage == 1
@@ -82,6 +112,9 @@ public class ChallengeBossInstance(PlayerInstance player, ChallengeDataPb data)
 
     #region Serialization
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public override CurChallenge ToProto()
     {
         return new CurChallenge
@@ -103,6 +136,9 @@ public class ChallengeBossInstance(PlayerInstance player, ChallengeDataPb data)
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>StageInfo</c>。
+    /// </summary>
     public override ChallengeStageInfo ToStageInfo()
     {
         var proto = new ChallengeStageInfo
@@ -176,6 +212,9 @@ public class ChallengeBossInstance(PlayerInstance player, ChallengeDataPb data)
 
     #region Handlers
 
+    /// <summary>
+    /// 处理 <c>BattleStart</c> 事件。
+    /// </summary>
     public override void OnBattleStart(BattleInstance battle)
     {
         base.OnBattleStart(battle);
@@ -198,6 +237,9 @@ public class ChallengeBossInstance(PlayerInstance player, ChallengeDataPb data)
         });
     }
 
+    /// <summary>
+    /// 处理 <c>BattleEnd</c> 事件。
+    /// </summary>
     public override async ValueTask OnBattleEnd(BattleInstance battle, PVEBattleResultCsReq req)
     {
         // Calculate score for current stage
@@ -248,6 +290,9 @@ public class ChallengeBossInstance(PlayerInstance player, ChallengeDataPb data)
         }
     }
 
+    /// <summary>
+    /// 计算 <c>Stars</c>。
+    /// </summary>
     public uint CalculateStars()
     {
         var targets = Config.ChallengeTargetID!;
@@ -270,6 +315,9 @@ public class ChallengeBossInstance(PlayerInstance player, ChallengeDataPb data)
         return Math.Min(stars, 7);
     }
 
+    /// <summary>
+    /// 推进 <c>Stage</c>。
+    /// </summary>
     private async ValueTask AdvanceStage(PVEBattleResultCsReq req)
     {
         if (Data.Boss.CurrentStage >= Config.StageNum)
@@ -303,6 +351,9 @@ public class ChallengeBossInstance(PlayerInstance player, ChallengeDataPb data)
         }
     }
 
+    /// <summary>
+    /// 推进到挑战的下一阶段。
+    /// </summary>
     public async ValueTask NextPhase()
     {
         // Increment and reset stage

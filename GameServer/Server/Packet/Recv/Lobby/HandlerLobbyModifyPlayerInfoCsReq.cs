@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Lobby;
 [Opcode(CmdIds.LobbyModifyPlayerInfoCsReq)]
 public class HandlerLobbyModifyPlayerInfoCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>LobbyModifyPlayerInfoCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = LobbyModifyPlayerInfoCsReq.Parser.ParseFrom(data);

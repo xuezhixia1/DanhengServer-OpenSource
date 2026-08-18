@@ -9,6 +9,9 @@ public class MultiPlayerGameServerManager
     public Dictionary<long, BaseMultiPlayerGameRoomInstance> Rooms { get; } = [];
     public long CurRoomId { get; set; }
 
+    /// <summary>
+    /// 创建 <c>Room</c>。
+    /// </summary>
     public BaseMultiPlayerGameRoomInstance? CreateRoom(LobbyRoomInstance lobbyRoom)
     {
         if (lobbyRoom.GameMode != FightGameMode.Marble) return null;
@@ -19,11 +22,17 @@ public class MultiPlayerGameServerManager
         return room;
     }
 
+    /// <summary>
+    /// 移除 <c>Room</c>。
+    /// </summary>
     public void RemoveRoom(long roomId)
     {
         Rooms.Remove(roomId, out _);
     }
 
+    /// <summary>
+    /// 获取 <c>PlayerJoinedRoom</c>。
+    /// </summary>
     public BaseMultiPlayerGameRoomInstance? GetPlayerJoinedRoom(int uid)
     {
         foreach (var room in Rooms.Values)

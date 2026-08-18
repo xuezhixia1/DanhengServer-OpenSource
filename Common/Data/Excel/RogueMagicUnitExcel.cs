@@ -42,11 +42,17 @@ public class RogueMagicUnitExcel : ExcelResource
     public bool IsPassiveUnit { get; set; }
     public bool IsActiveUnit { get; set; }
 
+    /// <summary>
+    /// 获取当前资源的唯一标识。
+    /// </summary>
     public override int GetId()
     {
         return MagicUnitID * 100 + MagicUnitLevel;
     }
 
+    /// <summary>
+    /// 在当前资源加载后登记或补充派生数据。
+    /// </summary>
     public override void Loaded()
     {
         GameData.RogueMagicUnitData.Add(GetId(), this);

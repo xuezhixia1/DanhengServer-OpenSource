@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.PlayerBoard;
 [Opcode(CmdIds.SetHeadIconCsReq)]
 public class HandlerSetHeadIconCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>SetHeadIconCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var player = connection.Player!;

@@ -8,6 +8,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Avatar;
 [Opcode(CmdIds.TakePromotionRewardCsReq)]
 public class HandlerTakePromotionRewardCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>TakePromotionRewardCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = TakePromotionRewardCsReq.Parser.ParseFrom(data);

@@ -18,6 +18,9 @@ public class LevelTask(PlayerInstance player)
 
     #region Prop Target
 
+    /// <summary>
+    /// 定位或处理 <c>FetchAdvPropEx</c>。
+    /// </summary>
     public async ValueTask<object?> TargetFetchAdvPropEx(TargetEvaluator act, SubMissionData subMission,
         GroupInfo? group = null)
     {
@@ -39,16 +42,25 @@ public class LevelTask(PlayerInstance player)
 
     #region Manage
 
+    /// <summary>
+    /// 触发 <c>InitAct</c>。
+    /// </summary>
     public void TriggerInitAct(LevelInitSequeceConfigInfo act, SubMissionData subMission, GroupInfo? group = null)
     {
         foreach (var task in act.TaskList) TriggerTask(task, subMission, group);
     }
 
+    /// <summary>
+    /// 触发 <c>StartAct</c>。
+    /// </summary>
     public void TriggerStartAct(LevelStartSequeceConfigInfo act, SubMissionData subMission, GroupInfo? group = null)
     {
         foreach (var task in act.TaskList) TriggerTask(task, subMission, group);
     }
 
+    /// <summary>
+    /// 触发 <c>Task</c>。
+    /// </summary>
     private void TriggerTask(TaskConfigInfo act, SubMissionData subMission, GroupInfo? group = null)
     {
         try
@@ -63,6 +75,9 @@ public class LevelTask(PlayerInstance player)
         }
     }
 
+    /// <summary>
+    /// 获取 <c>ExecuteTask</c>；不存在时创建。
+    /// </summary>
     private ExecuteTask? GetOrCreateExecuteTask(string methodName)
     {
         // try to get from cache
@@ -85,6 +100,9 @@ public class LevelTask(PlayerInstance player)
 
     #region Task
 
+    /// <summary>
+    /// 播放 <c>Message</c>。
+    /// </summary>
     public async ValueTask<object?> PlayMessage(TaskConfigInfo act, SubMissionData subMission, GroupInfo? group = null)
     {
         if (act is PlayMessage message) await Player.MessageManager!.AddMessageSection(message.MessageSectionID);
@@ -92,6 +110,9 @@ public class LevelTask(PlayerInstance player)
         return null;
     }
 
+    /// <summary>
+    /// 销毁 <c>Prop</c>。
+    /// </summary>
     public async ValueTask<object?> DestroyProp(TaskConfigInfo act, SubMissionData subMission, GroupInfo? group = null)
     {
         if (act is DestroyProp destroyProp)
@@ -103,6 +124,9 @@ public class LevelTask(PlayerInstance player)
         return null;
     }
 
+    /// <summary>
+    /// 触发 <c>CustomString</c>。
+    /// </summary>
     public async ValueTask<object?> TriggerCustomString(TaskConfigInfo act, SubMissionData subMission,
         GroupInfo? group = null)
     {
@@ -122,6 +146,9 @@ public class LevelTask(PlayerInstance player)
         return null;
     }
 
+    /// <summary>
+    /// 进入 <c>Map</c>。
+    /// </summary>
     public async ValueTask<object?> EnterMap(TaskConfigInfo act, SubMissionData subMission, GroupInfo? group = null)
     {
         if (act is EnterMap enterMap)
@@ -130,6 +157,9 @@ public class LevelTask(PlayerInstance player)
         return null;
     }
 
+    /// <summary>
+    /// 进入 <c>MapByCondition</c>。
+    /// </summary>
     public async ValueTask<object?> EnterMapByCondition(TaskConfigInfo act, SubMissionData subMission,
         GroupInfo? group = null)
     {
@@ -139,6 +169,9 @@ public class LevelTask(PlayerInstance player)
         return null;
     }
 
+    /// <summary>
+    /// 触发 <c>Performance</c>。
+    /// </summary>
     public async ValueTask<object?> TriggerPerformance(TaskConfigInfo act, SubMissionData subMission,
         GroupInfo? group = null)
     {
@@ -157,6 +190,9 @@ public class LevelTask(PlayerInstance player)
         return null;
     }
 
+    /// <summary>
+    /// 筛选或判断 <c>TaskList</c>。
+    /// </summary>
     public async ValueTask<object?> PredicateTaskList(TaskConfigInfo act, SubMissionData subMission,
         GroupInfo? group = null)
     {
@@ -180,6 +216,9 @@ public class LevelTask(PlayerInstance player)
         return null;
     }
 
+    /// <summary>
+    /// 修改 <c>PropState</c>。
+    /// </summary>
     public async ValueTask<object?> ChangePropState(TaskConfigInfo act, SubMissionData subMission,
         GroupInfo? group = null)
     {
@@ -215,6 +254,9 @@ public class LevelTask(PlayerInstance player)
         return null;
     }
 
+    /// <summary>
+    /// 创建 <c>TrialPlayer</c>。
+    /// </summary>
     public async ValueTask<object?> CreateTrialPlayer(TaskConfigInfo act, SubMissionData subMission,
         GroupInfo? group = null)
     {
@@ -228,6 +270,9 @@ public class LevelTask(PlayerInstance player)
         return null;
     }
 
+    /// <summary>
+    /// 替换 <c>TrialPlayer</c>。
+    /// </summary>
     public async ValueTask<object?> ReplaceTrialPlayer(TaskConfigInfo act, SubMissionData subMission,
         GroupInfo? group = null)
     {
@@ -249,6 +294,9 @@ public class LevelTask(PlayerInstance player)
         return null;
     }
 
+    /// <summary>
+    /// 执行故事线的 <c>ReplaceTrialPlayer</c> 处理。
+    /// </summary>
     public async ValueTask<object?> StoryLineReplaceTrialPlayer(TaskConfigInfo act, SubMissionData subMission,
         GroupInfo? group = null)
     {
@@ -262,6 +310,9 @@ public class LevelTask(PlayerInstance player)
         return null;
     }
 
+    /// <summary>
+    /// 替换 <c>VirtualTeam</c>。
+    /// </summary>
     public async ValueTask<object?> ReplaceVirtualTeam(TaskConfigInfo act, SubMissionData subMission,
         GroupInfo? group = null)
     {
@@ -286,6 +337,9 @@ public class LevelTask(PlayerInstance player)
         return null;
     }
 
+    /// <summary>
+    /// 创建 <c>HeroTrialPlayer</c>。
+    /// </summary>
     public async ValueTask<object?> CreateHeroTrialPlayer(TaskConfigInfo act, SubMissionData subMission,
         GroupInfo? group = null)
     {
@@ -324,6 +378,9 @@ public class LevelTask(PlayerInstance player)
         return null;
     }
 
+    /// <summary>
+    /// 销毁 <c>TrialPlayer</c>。
+    /// </summary>
     public async ValueTask<object?> DestroyTrialPlayer(TaskConfigInfo act, SubMissionData subMission,
         GroupInfo? group = null)
     {
@@ -333,6 +390,9 @@ public class LevelTask(PlayerInstance player)
         return null;
     }
 
+    /// <summary>
+    /// 修改 <c>GroupState</c>。
+    /// </summary>
     public async ValueTask<object?> ChangeGroupState(TaskConfigInfo act, SubMissionData subMission,
         GroupInfo? group = null)
     {
@@ -345,6 +405,9 @@ public class LevelTask(PlayerInstance player)
         return null;
     }
 
+    /// <summary>
+    /// 触发 <c>EntityServerEvent</c>。
+    /// </summary>
     public async ValueTask<object?> TriggerEntityServerEvent(TaskConfigInfo act, SubMissionData subMission,
         GroupInfo? group = null)
     {
@@ -358,6 +421,9 @@ public class LevelTask(PlayerInstance player)
         return null;
     }
 
+    /// <summary>
+    /// 触发 <c>EntityEvent</c>。
+    /// </summary>
     public async ValueTask<object?> TriggerEntityEvent(TaskConfigInfo act, SubMissionData subMission,
         GroupInfo? group = null)
     {
@@ -372,6 +438,9 @@ public class LevelTask(PlayerInstance player)
         return null;
     }
 
+    /// <summary>
+    /// 处理场景物件的 <c>SetupUITrigger</c>。
+    /// </summary>
     public async ValueTask<object?> PropSetupUITrigger(TaskConfigInfo act, SubMissionData subMission,
         GroupInfo? group = null)
     {
@@ -384,6 +453,9 @@ public class LevelTask(PlayerInstance player)
         return null;
     }
 
+    /// <summary>
+    /// 处理场景物件的 <c>StateExecute</c>。
+    /// </summary>
     public async ValueTask<object?> PropStateExecute(TaskConfigInfo act, SubMissionData subMission,
         GroupInfo? group = null)
     {
@@ -407,6 +479,9 @@ public class LevelTask(PlayerInstance player)
 
     #region Task Condition
 
+    /// <summary>
+    /// 判断 <c>CompareSubMissionState</c> 条件是否成立。
+    /// </summary>
     public async ValueTask<object?> ByCompareSubMissionState(TaskConfigInfo act, SubMissionData subMission,
         GroupInfo? group = null)
     {
@@ -421,6 +496,9 @@ public class LevelTask(PlayerInstance player)
         return false;
     }
 
+    /// <summary>
+    /// 判断 <c>CompareFloorSavedValue</c> 条件是否成立。
+    /// </summary>
     public async ValueTask<object?> ByCompareFloorSavedValue(TaskConfigInfo act, SubMissionData subMission,
         GroupInfo? group = null)
     {

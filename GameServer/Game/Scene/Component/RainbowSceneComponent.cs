@@ -10,6 +10,9 @@ public class RainbowSceneComponent(SceneInstance scene) : BaseSceneComponent(sce
 {
     public int CurTargetPuzzleGroupId { get; set; }
 
+    /// <summary>
+    /// 初始化 <c>ialize</c>。
+    /// </summary>
     public override ValueTask Initialize()
     {
         CurTargetPuzzleGroupId =
@@ -19,6 +22,9 @@ public class RainbowSceneComponent(SceneInstance scene) : BaseSceneComponent(sce
         return ValueTask.CompletedTask;
     }
 
+    /// <summary>
+    /// 处理场景组属性更新事件。
+    /// </summary>
     private async ValueTask GroupPropertyUpdated(GroupPropertyRefreshData data)
     {
         var modifiedGroupActions = GameData.SceneRainbowGroupPropertyData.FloorProperty
@@ -36,6 +42,9 @@ public class RainbowSceneComponent(SceneInstance scene) : BaseSceneComponent(sce
         await ExecuteRainbowActions(targetActions.Actions);
     }
 
+    /// <summary>
+    /// 执行 <c>RainbowActions</c>。
+    /// </summary>
     private async ValueTask ExecuteRainbowActions(List<RainbowActionInfo> actions)
     {
         foreach (var action in actions)
@@ -67,6 +76,9 @@ public class RainbowSceneComponent(SceneInstance scene) : BaseSceneComponent(sce
             }
     }
 
+    /// <summary>
+    /// 设置 <c>GroupProperty</c>。
+    /// </summary>
     private async ValueTask SetGroupProperty(Dictionary<string, object> param)
     {
         var groupId = (int)(long)(param.GetValueOrDefault("GroupId") ?? 0);
@@ -79,6 +91,9 @@ public class RainbowSceneComponent(SceneInstance scene) : BaseSceneComponent(sce
         await SceneInst.UpdateGroupProperty(groupId, propertyName, propertyValue, false);
     }
 
+    /// <summary>
+    /// 修改 <c>CurrentTargetPuzzle</c>。
+    /// </summary>
     private void ChangeCurrentTargetPuzzle(Dictionary<string, object> param)
     {
         var groupId = (int)(long)(param.GetValueOrDefault("GroupId") ?? 0);
@@ -88,6 +103,9 @@ public class RainbowSceneComponent(SceneInstance scene) : BaseSceneComponent(sce
         SceneInst.Player.SceneData!.FloorTargetPuzzleGroupData[SceneInst.FloorId] = groupId;
     }
 
+    /// <summary>
+    /// 设置 <c>GroupPropertyByCopyAnother</c>。
+    /// </summary>
     private async ValueTask SetGroupPropertyByCopyAnother(Dictionary<string, object> param)
     {
         var groupId = (int)(long)(param.GetValueOrDefault("GroupId") ?? 0);
@@ -100,6 +118,9 @@ public class RainbowSceneComponent(SceneInstance scene) : BaseSceneComponent(sce
         await SceneInst.UpdateGroupProperty(groupId, propertyName, copyFromGroupProperty, false);
     }
 
+    /// <summary>
+    /// 判断属性值是否与目标值相等。
+    /// </summary>
     private async ValueTask PropertyValueEqual(Dictionary<string, object> param)
     {
         var groupId = (int)(long)(param.GetValueOrDefault("GroupId") ?? 0);
@@ -118,6 +139,9 @@ public class RainbowSceneComponent(SceneInstance scene) : BaseSceneComponent(sce
             await ExecuteRainbowActions(actions);
     }
 
+    /// <summary>
+    /// 设置 <c>FloorSavedValue</c>。
+    /// </summary>
     private async ValueTask SetFloorSavedValue(Dictionary<string, object> param)
     {
         var savedValueName = (string)(param.GetValueOrDefault("SavedValueName") ?? string.Empty);
@@ -129,6 +153,9 @@ public class RainbowSceneComponent(SceneInstance scene) : BaseSceneComponent(sce
         await SceneInst.UpdateFloorSavedValue(savedValueName, savedValue);
     }
 
+    /// <summary>
+    /// 调用 <c>CurrentTargetPuzzlePropertyAction</c>。
+    /// </summary>
     private async ValueTask CallCurrentTargetPuzzlePropertyAction(Dictionary<string, object> param)
     {
         var propertyName = (string)(param.GetValueOrDefault("PropertyName") ?? string.Empty);
@@ -151,6 +178,9 @@ public class RainbowSceneComponent(SceneInstance scene) : BaseSceneComponent(sce
         await ExecuteRainbowActions(targetActions.Actions);
     }
 
+    /// <summary>
+    /// 调用 <c>CurrentTargetPuzzlePropertyChanged</c>。
+    /// </summary>
     private async ValueTask CallCurrentTargetPuzzlePropertyChanged(Dictionary<string, object> param)
     {
         var propertyName = (string)(param.GetValueOrDefault("PropertyName") ?? string.Empty);

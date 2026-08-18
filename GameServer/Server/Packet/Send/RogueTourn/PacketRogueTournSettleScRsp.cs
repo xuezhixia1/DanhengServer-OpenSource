@@ -8,6 +8,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.RogueTourn;
 
 public class PacketRogueTournSettleScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>RogueTournSettleScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketRogueTournSettleScRsp(RogueTournInstance instance) : base(CmdIds.RogueTournSettleScRsp)
     {
         var maxDivision = GameData.RogueTournDivisionData.Values.MaxBy(x => x.DivisionLevel) ?? new RogueTournDivisionExcel();
@@ -34,6 +37,9 @@ public class PacketRogueTournSettleScRsp : BasePacket
         SetData(proto);
     }
 
+    /// <summary>
+    /// 构造 <c>RogueTournSettleScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketRogueTournSettleScRsp() : base(CmdIds.RogueTournSettleScRsp)
     {
         var proto = new RogueTournSettleScRsp

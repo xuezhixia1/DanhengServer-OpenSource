@@ -12,12 +12,18 @@ public static class ConfigManager
     public static ConfigContainer Config { get; private set; } = new();
     public static HotfixContainer Hotfix { get; private set; } = new();
 
+    /// <summary>
+    /// 加载 <c>Config</c> 数据。
+    /// </summary>
     public static void LoadConfig()
     {
         LoadConfigData();
         LoadHotfixData();
     }
 
+    /// <summary>
+    /// 加载 <c>ConfigData</c> 数据。
+    /// </summary>
     private static void LoadConfigData()
     {
         var file = new FileInfo(ConfigFilePath);
@@ -53,6 +59,9 @@ public static class ConfigManager
         SaveData(Config, ConfigFilePath);
     }
 
+    /// <summary>
+    /// 加载 <c>HotfixData</c> 数据。
+    /// </summary>
     private static void LoadHotfixData()
     {
         var file = new FileInfo(HotfixFilePath);
@@ -90,6 +99,9 @@ public static class ConfigManager
         SaveData(Hotfix, HotfixFilePath);
     }
 
+    /// <summary>
+    /// 保存 <c>Data</c> 数据。
+    /// </summary>
     private static void SaveData(object data, string path)
     {
         var json = JsonConvert.SerializeObject(data, Formatting.Indented);
@@ -98,6 +110,9 @@ public static class ConfigManager
         writer.Write(json);
     }
 
+    /// <summary>
+    /// 初始化 <c>Directories</c>。
+    /// </summary>
     public static void InitDirectories()
     {
         foreach (var property in Config.Path.GetType().GetProperties())

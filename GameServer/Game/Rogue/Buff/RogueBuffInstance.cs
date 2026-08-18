@@ -18,6 +18,9 @@ public class RogueBuffInstance(int buffId, int buffLevel)
 
     public int EnhanceCost => 100 + ((int)BuffExcel.RogueBuffCategory - 1) * 30;
 
+    /// <summary>
+    /// 处理 <c>StartBattle</c> 事件。
+    /// </summary>
     public void OnStartBattle(BattleInstance battle)
     {
         if (BuffExcel is RogueBuffExcel { BattleEventBuffType: RogueBuffAeonTypeEnum.BattleEventBuff })
@@ -33,6 +36,9 @@ public class RogueBuffInstance(int buffId, int buffLevel)
         });
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public RogueBuff ToProto()
     {
         return new RogueBuff
@@ -42,6 +48,9 @@ public class RogueBuffInstance(int buffId, int buffLevel)
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>CommonProto</c>。
+    /// </summary>
     public RogueCommonBuff ToCommonProto()
     {
         return new RogueCommonBuff
@@ -51,6 +60,9 @@ public class RogueBuffInstance(int buffId, int buffLevel)
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>ResultProto</c>。
+    /// </summary>
     public RogueCommonActionResult ToResultProto(RogueCommonActionResultSourceType source)
     {
         return new RogueCommonActionResult
@@ -67,6 +79,9 @@ public class RogueBuffInstance(int buffId, int buffLevel)
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>RemoveResultProto</c>。
+    /// </summary>
     public RogueCommonActionResult ToRemoveResultProto(RogueCommonActionResultSourceType source)
     {
         return new RogueCommonActionResult
@@ -83,6 +98,9 @@ public class RogueBuffInstance(int buffId, int buffLevel)
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>EnhanceProto</c>。
+    /// </summary>
     public RogueBuffEnhanceInfo ToEnhanceProto()
     {
         return new RogueBuffEnhanceInfo
@@ -105,6 +123,9 @@ public class RogueBuffInstance(int buffId, int buffLevel)
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>ChessEnhanceProto</c>。
+    /// </summary>
     public ChessRogueBuffEnhanceInfo ToChessEnhanceProto()
     {
         return new ChessRogueBuffEnhanceInfo

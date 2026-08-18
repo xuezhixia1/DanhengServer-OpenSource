@@ -12,6 +12,9 @@ public static class I18NManager
     public static object Language { get; set; } = new LanguageEN();
     public static Dictionary<string, Dictionary<ProgramLanguageTypeEnum, object>> PluginLanguages { get; } = [];
 
+    /// <summary>
+    /// 加载 <c>Language</c> 数据。
+    /// </summary>
     public static void LoadLanguage()
     {
         var languageStr = "EggLink.DanhengServer.Internationalization.Message.Language" +
@@ -30,6 +33,9 @@ public static class I18NManager
         Logger.Info(Translate("Server.ServerInfo.LoadedItem", Translate("Word.Language")));
     }
 
+    /// <summary>
+    /// 加载 <c>PluginLanguage</c> 数据。
+    /// </summary>
     public static void LoadPluginLanguage(Dictionary<string, List<Type>> pluginAssemblies)
     {
         foreach (var (pluginName, types) in pluginAssemblies)
@@ -51,6 +57,9 @@ public static class I18NManager
         }
     }
 
+    /// <summary>
+    /// 翻译指定的国际化文本。
+    /// </summary>
     public static string Translate(string key, params string[] args)
     {
         var pluginLangs = PluginLanguages.Values;
@@ -67,6 +76,9 @@ public static class I18NManager
         return args.Aggregate(result, (current, arg) => current.Replace("{" + index++ + "}", arg));
     }
 
+    /// <summary>
+    /// 翻译 <c>AsCertainLang</c>。
+    /// </summary>
     public static string TranslateAsCertainLang(string langStr, string key, params string[] args)
     {
         var languageStr = "EggLink.DanhengServer.Internationalization.Message.Language" +
@@ -85,6 +97,9 @@ public static class I18NManager
     }
 
 
+    /// <summary>
+    /// 获取 <c>NestedPropertyValue</c>。
+    /// </summary>
     public static string? GetNestedPropertyValue(object? obj, string propertyName)
     {
         foreach (var part in propertyName.Split('.'))

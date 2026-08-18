@@ -24,12 +24,18 @@ public class ChessRogueDiceInstance(ChessRogueInstance instance, ChessRogueNousD
 
     public ChessRogueDiceModifierInstance? Modifier { get; set; }
 
+    /// <summary>
+    /// 随机抽取 <c>Dice</c>。
+    /// </summary>
     public void RollDice()
     {
         CurSurfaceId = DiceData.Surfaces.ToList().RandomElement().Value;
         DiceStatus = ChessRogueDiceStatus.ChessRogueDiceRolled;
     }
 
+    /// <summary>
+    /// 确认 <c>Dice</c>。
+    /// </summary>
     public async ValueTask ConfirmDice()
     {
         DiceStatus = ChessRogueDiceStatus.ChessRogueDiceConfirmed;
@@ -48,6 +54,9 @@ public class ChessRogueDiceInstance(ChessRogueInstance instance, ChessRogueNousD
     }
 
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public ChessRogueDiceInfo ToProto()
     {
         var index = DiceData.Surfaces.ToList().FindIndex(x => x.Value == CurSurfaceId) + 1;

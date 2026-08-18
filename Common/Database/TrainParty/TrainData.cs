@@ -17,6 +17,9 @@ public class TrainAreaInfo
     public List<int> StepList { get; set; } = [];
     public Dictionary<int, int> DynamicInfo { get; set; } = [];
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public TrainPartyArea ToProto()
     {
         var info = new TrainPartyArea

@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Gacha;
 [Opcode(CmdIds.DoGachaCsReq)]
 public class HandlerDoGachaCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>DoGachaCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = DoGachaCsReq.Parser.ParseFrom(data);

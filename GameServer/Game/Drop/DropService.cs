@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Game.Drop;
 
 public class DropService
 {
+    /// <summary>
+    /// 计算 <c>DropsFromProp</c>。
+    /// </summary>
     public static List<ItemData> CalculateDropsFromProp(int chestId)
     {
         var items = new List<ItemData>();

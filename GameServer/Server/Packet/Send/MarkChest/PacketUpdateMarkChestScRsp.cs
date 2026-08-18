@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.MarkChest;
 
 public class PacketUpdateMarkChestScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>UpdateMarkChestScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketUpdateMarkChestScRsp(uint funcId, PlayerInstance player) : base(CmdIds.UpdateMarkChestScRsp)
     {
         var proto = new UpdateMarkChestScRsp

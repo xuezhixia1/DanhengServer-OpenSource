@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Mission;
 [Opcode(CmdIds.UpdateTrackMainMissionIdCsReq)]
 public class HandlerUpdateTrackMainMissionIdCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>UpdateTrackMainMissionIdCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = UpdateTrackMainMissionIdCsReq.Parser.ParseFrom(data);

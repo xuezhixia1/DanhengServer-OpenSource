@@ -30,6 +30,9 @@ public class EntryPoint
     public static readonly Listener Listener = new();
     public static readonly CommandManager CommandManager = new();
 
+    /// <summary>
+    /// 启动服务并完成各模块初始化。
+    /// </summary>
     public static async Task Main(string[] args)
     {
         IConsole.InitConsole();
@@ -429,11 +432,17 @@ public class EntryPoint
         IConsole.ListenConsole();
     }
 
+    /// <summary>
+    /// 获取 <c>Config</c>。
+    /// </summary>
     public static ConfigContainer GetConfig()
     {
         return ConfigManager.Config;
     }
 
+    /// <summary>
+    /// 执行 <c>Cleanup</c>。
+    /// </summary>
     private static void PerformCleanup()
     {
         PluginManager.UnloadPlugins();
@@ -443,6 +452,9 @@ public class EntryPoint
         DatabaseHelper.SaveDatabase();
     }
 
+    /// <summary>
+    /// 生成 <c>LogMap</c>。
+    /// </summary>
     private static void GenerateLogMap()
     {
         // get opcode from CmdIds

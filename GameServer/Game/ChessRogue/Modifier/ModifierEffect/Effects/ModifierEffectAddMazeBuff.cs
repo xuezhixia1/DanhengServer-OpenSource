@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Game.ChessRogue.Modifier.ModifierEffe
 [ModifierEffect(ModifierEffectTypeEnum.AddMazeBuff)]
 public class ModifierEffectAddMazeBuff : ModifierEffectHandler
 {
+    /// <summary>
+    /// 处理 <c>Confirmed</c> 事件。
+    /// </summary>
     public override async ValueTask OnConfirmed(ChessRogueDiceModifierInstance modifierInstance,
         ChessRogueInstance chessRogueInstance)
     {
@@ -14,6 +17,9 @@ public class ModifierEffectAddMazeBuff : ModifierEffectHandler
         await ValueTask.CompletedTask;
     }
 
+    /// <summary>
+    /// 选择 <c>ModifierCell</c>。
+    /// </summary>
     public override async ValueTask SelectModifierCell(ChessRogueDiceModifierInstance modifierInstance,
         ChessRogueInstance chessRogueInstance,
         int selectCellId)
@@ -21,6 +27,9 @@ public class ModifierEffectAddMazeBuff : ModifierEffectHandler
         await ValueTask.CompletedTask;
     }
 
+    /// <summary>
+    /// 选择 <c>Cell</c>。
+    /// </summary>
     public override async ValueTask SelectCell(ChessRogueDiceModifierInstance modifierInstance,
         ChessRogueInstance chessRogueInstance,
         int selectCellId)
@@ -28,6 +37,9 @@ public class ModifierEffectAddMazeBuff : ModifierEffectHandler
         await ValueTask.CompletedTask;
     }
 
+    /// <summary>
+    /// 在 <c>Battle</c> 前执行准备处理。
+    /// </summary>
     public override void BeforeBattle(ChessRogueDiceModifierInstance modifierInstance, BattleInstance battle,
         ChessRogueInstance instance)
     {
@@ -51,6 +63,9 @@ public class ModifierEffectAddMazeBuff : ModifierEffectHandler
         battle.Buffs.Add(buff);
     }
 
+    /// <summary>
+    /// 在 <c>Battle</c> 后执行收尾处理。
+    /// </summary>
     public override async ValueTask AfterBattle(ChessRogueDiceModifierInstance modifierInstance, BattleInstance battle)
     {
         await ValueTask.CompletedTask;

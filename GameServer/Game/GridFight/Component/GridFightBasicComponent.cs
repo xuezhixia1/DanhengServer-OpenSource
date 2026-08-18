@@ -28,6 +28,9 @@ public class GridFightBasicComponent(GridFightInstance inst) : BaseGridFightComp
 
     #region Data Management
 
+    /// <summary>
+    /// 更新 <c>GoldNum</c>。
+    /// </summary>
     public async ValueTask<Retcode> UpdateGoldNum(int changeNum, bool sendPacket = true, GridFightSrc src = GridFightSrc.KGridFightSrcNone)
     {
         if (changeNum < 0 && -changeNum > Data.CurGold)
@@ -45,6 +48,9 @@ public class GridFightBasicComponent(GridFightInstance inst) : BaseGridFightComp
         return Retcode.RetSucc;
     }
 
+    /// <summary>
+    /// 更新 <c>LineupHp</c>。
+    /// </summary>
     public async ValueTask<Retcode> UpdateLineupHp(int changeNum, bool sendPacket = true, GridFightSrc src = GridFightSrc.KGridFightSrcBattleEnd)
     {
         Data.CurHp = (uint)Math.Min(Math.Max(Data.CurHp + changeNum, 0), MaxHp);
@@ -57,6 +63,9 @@ public class GridFightBasicComponent(GridFightInstance inst) : BaseGridFightComp
         return Retcode.RetSucc;
     }
 
+    /// <summary>
+    /// 购买 <c>LevelExp</c>。
+    /// </summary>
     public async ValueTask<Retcode> BuyLevelExp(bool sendPacket = true)
     {
         if (!GameData.GridFightPlayerLevelData.TryGetValue(Data.CurLevel, out var levelConf) || levelConf.LevelUpExp == 0)
@@ -69,6 +78,9 @@ public class GridFightBasicComponent(GridFightInstance inst) : BaseGridFightComp
         return await AddLevelExp(4, sendPacket);
     }
 
+    /// <summary>
+    /// 添加 <c>LevelExp</c>。
+    /// </summary>
     public async ValueTask<Retcode> AddLevelExp(uint exp, bool sendPacket = true)
     {
         var upperLevels = GameData.GridFightPlayerLevelData.Values.Where(x => x.PlayerLevel >= Data.CurLevel)
@@ -111,6 +123,9 @@ public class GridFightBasicComponent(GridFightInstance inst) : BaseGridFightComp
         return Retcode.RetSucc;
     }
 
+    /// <summary>
+    /// 升级 <c>Level</c>。
+    /// </summary>
     public async ValueTask<Retcode> UpgradeLevel(uint level, bool sendPacket = true)
     {
         if (!GameData.GridFightPlayerLevelData.TryGetValue(level + Data.CurLevel, out var levelConf))
@@ -145,6 +160,9 @@ public class GridFightBasicComponent(GridFightInstance inst) : BaseGridFightComp
 
     #region Information
 
+    /// <summary>
+    /// 获取 <c>FieldCount</c>。
+    /// </summary>
     public uint GetFieldCount()
     {
         return 4 + Data.OffFieldAvatarNum;
@@ -154,6 +172,9 @@ public class GridFightBasicComponent(GridFightInstance inst) : BaseGridFightComp
 
     #region Serialization
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public override GridFightGameInfo ToProto()
     {
         var roleComp = Inst.GetComponent<GridFightRoleComponent>();
@@ -194,6 +215,9 @@ public class GridFightBasicComponent(GridFightInstance inst) : BaseGridFightComp
 
 public static class GridFightBasicComponentExtensions
 {
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public static RoleTrackEquipmentInfo ToProto(this GridFightEquipmentTrackInfoPb equip, GridFightRoleComponent role, GridFightItemsComponent items)
     {
         var info = new RoleTrackEquipmentInfo

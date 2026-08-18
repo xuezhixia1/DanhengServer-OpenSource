@@ -19,11 +19,17 @@ public class AvatarDemoConfigExcel : ExcelResource
 
     [JsonIgnore] public Dictionary<int, StageMonsterInfo> StageMonsters1 { get; set; } = new();
 
+    /// <summary>
+    /// 获取当前资源的唯一标识。
+    /// </summary>
     public override int GetId()
     {
         return StageID;
     }
 
+    /// <summary>
+    /// 在当前资源加载后登记或补充派生数据。
+    /// </summary>
     public override void Loaded()
     {
         // Cache challenge monsters

@@ -8,6 +8,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Fight;
 
 public class PacketFightGeneralScNotify : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>FightGeneralScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketFightGeneralScNotify(MarbleNetWorkMsgEnum msgType, MarbleNetWorkMsgEnum syncType,
         MarbleGameRoomInstance game) : base(CmdIds.FightGeneralScNotify)
     {
@@ -30,6 +33,9 @@ public class PacketFightGeneralScNotify : BasePacket
         SetData(proto);
     }
 
+    /// <summary>
+    /// 构造 <c>FightGeneralScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketFightGeneralScNotify(MarbleNetWorkMsgEnum msgType, MarbleNetWorkMsgEnum syncType,
         FightMarbleSealInfo sealInfo) : base(CmdIds.FightGeneralScNotify)
     {
@@ -52,6 +58,9 @@ public class PacketFightGeneralScNotify : BasePacket
         SetData(proto);
     }
 
+    /// <summary>
+    /// 构造 <c>FightGeneralScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketFightGeneralScNotify(MarbleNetWorkMsgEnum msgType, List<MarbleGameBaseSyncData> sync) : base(
         CmdIds.FightGeneralScNotify)
     {

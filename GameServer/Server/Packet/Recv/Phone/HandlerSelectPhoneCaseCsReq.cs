@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Phone;
 [Opcode(CmdIds.SelectPhoneCaseCsReq)]
 public class HandlerSelectPhoneCaseCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>SelectPhoneCaseCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = SelectPhoneCaseCsReq.Parser.ParseFrom(data);

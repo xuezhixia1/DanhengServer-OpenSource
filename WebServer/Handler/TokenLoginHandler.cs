@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.WebServer.Handler;
 
 public class TokenLoginHandler
 {
+    /// <summary>
+    /// 执行当前处理器的核心处理流程。
+    /// </summary>
     public JsonResult Handle(string uid, string token)
     {
         var account = AccountData.GetAccountByUid(int.Parse(uid));

@@ -20,11 +20,17 @@ public class DatabaseHelper
     public static bool LoadAccount;
     public static bool LoadAllData;
 
+    /// <summary>
+    /// 初始化 <c>DatabaseHelper</c> 实例。
+    /// </summary>
     public DatabaseHelper()
     {
         Instance = this;
     }
 
+    /// <summary>
+    /// 初始化 <c>ialize</c>。
+    /// </summary>
     public void Initialize()
     {
         logger.Info(I18NManager.Translate("Server.ServerInfo.LoadingItem", I18NManager.Translate("Word.Database")));
@@ -121,6 +127,9 @@ public class DatabaseHelper
         LoadAllData = true;
     }
 
+    /// <summary>
+    /// 初始化 <c>Table</c>。
+    /// </summary>
     public static void InitializeTable<T>(int uid) where T : BaseDatabaseDataHelper, new()
     {
         var list = sqlSugarScope?.Queryable<T>()
@@ -141,6 +150,9 @@ public class DatabaseHelper
         }
     }
 
+    /// <summary>
+    /// 升级 <c>Database</c>。
+    /// </summary>
     public void UpgradeDatabase()
     {
         logger.Info("Upgrading database...");
@@ -148,6 +160,9 @@ public class DatabaseHelper
         foreach (var instance in GetAllInstance<MissionData>()!) instance.MoveFromOld();
     }
 
+    /// <summary>
+    /// 移动到或迁移 <c>FromSqlite</c>。
+    /// </summary>
     public void MoveFromSqlite()
     {
         logger.Info("Moving from sqlite...");
@@ -175,6 +190,9 @@ public class DatabaseHelper
         Environment.Exit(0);
     }
 
+    /// <summary>
+    /// 移动到或迁移 <c>SqliteTable</c>。
+    /// </summary>
     public static void MoveSqliteTable<T>(SqlSugarScope scope) where T : class, new()
     {
         try
@@ -188,6 +206,9 @@ public class DatabaseHelper
         }
     }
 
+    /// <summary>
+    /// 初始化 <c>Sqlite</c>。
+    /// </summary>
     public static void InitializeSqlite()
     {
         var baseType = typeof(BaseDatabaseDataHelper);
@@ -197,6 +218,9 @@ public class DatabaseHelper
             typeof(DatabaseHelper).GetMethod("InitializeSqliteTable")?.MakeGenericMethod(type).Invoke(null, null);
     }
 
+    /// <summary>
+    /// 初始化 <c>Mysql</c>。
+    /// </summary>
     public static void InitializeMysql()
     {
         sqlSugarScope?.DbMaintenance.CreateDatabase();
@@ -204,6 +228,9 @@ public class DatabaseHelper
     }
 
     // ReSharper disable once UnusedMember.Global
+    /// <summary>
+    /// 初始化 <c>SqliteTable</c>。
+    /// </summary>
     public static void InitializeSqliteTable<T>() where T : class, new()
     {
         try
@@ -216,6 +243,9 @@ public class DatabaseHelper
         }
     }
 
+    /// <summary>
+    /// 获取 <c>Instance</c>。
+    /// </summary>
     public T? GetInstance<T>(int uid) where T : class, new()
     {
         try
@@ -234,6 +264,9 @@ public class DatabaseHelper
         }
     }
 
+    /// <summary>
+    /// 获取 <c>InstanceOrCreateNew</c>。
+    /// </summary>
     public T GetInstanceOrCreateNew<T>(int uid) where T : BaseDatabaseDataHelper, new()
     {
         var instance = GetInstance<T>(uid);
@@ -267,6 +300,9 @@ public class DatabaseHelper
         return instance;
     }
 
+    /// <summary>
+    /// 获取 <c>AllInstance</c>。
+    /// </summary>
     public static List<T>? GetAllInstance<T>() where T : class, new()
     {
         try
@@ -282,6 +318,9 @@ public class DatabaseHelper
         }
     }
 
+    /// <summary>
+    /// 获取 <c>AllInstanceFromMap</c>。
+    /// </summary>
     public static List<T>? GetAllInstanceFromMap<T>() where T : class, new()
     {
         try
@@ -296,6 +335,9 @@ public class DatabaseHelper
         }
     }
 
+    /// <summary>
+    /// 保存 <c>Instance</c> 数据。
+    /// </summary>
     public static void SaveInstance<T>(T instance) where T : class, new()
     {
         sqlSugarScope?.Insertable(instance).ExecuteCommand();
@@ -303,12 +345,18 @@ public class DatabaseHelper
             .Add((instance as BaseDatabaseDataHelper)!); // add to the map
     }
 
+    /// <summary>
+    /// 计算 <c>SaveDatabase</c>。
+    /// </summary>
     public void CalcSaveDatabase() // per 5 min
     {
         if (LastSaveTick + TimeSpan.TicksPerMinute * 5 > DateTime.UtcNow.Ticks) return;
         SaveDatabase();
     }
 
+    /// <summary>
+    /// 保存 <c>Database</c> 数据。
+    /// </summary>
     public void SaveDatabase() // per 5 min
     {
         try
@@ -344,6 +392,9 @@ public class DatabaseHelper
         LastSaveTick = DateTime.UtcNow.Ticks;
     }
 
+    /// <summary>
+    /// 保存 <c>DatabaseType</c> 数据。
+    /// </summary>
     public static void SaveDatabaseType<T>(T instance) where T : class, new()
     {
         try
@@ -356,6 +407,9 @@ public class DatabaseHelper
         }
     }
 
+    /// <summary>
+    /// 删除 <c>Instance</c>。
+    /// </summary>
     public void DeleteInstance<T>(T instance) where T : class, new()
     {
         sqlSugarScope?.Deleteable(instance).ExecuteCommand();

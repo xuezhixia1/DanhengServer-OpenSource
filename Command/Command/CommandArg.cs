@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.Command.Command;
 
 public class CommandArg
 {
+    /// <summary>
+    /// 初始化 <c>CommandArg</c> 实例。
+    /// </summary>
     public CommandArg(string raw, ICommandSender sender, Connection? con = null)
     {
         Raw = raw;
@@ -51,6 +54,9 @@ public class CommandArg
     public Connection? Target { get; set; }
     public ICommandSender Sender { get; }
 
+    /// <summary>
+    /// 获取 <c>Int</c>。
+    /// </summary>
     public int GetInt(int index)
     {
         if (BasicArgs.Count <= index) return 0;
@@ -58,11 +64,17 @@ public class CommandArg
         return res;
     }
 
+    /// <summary>
+    /// 发送 <c>Msg</c>。
+    /// </summary>
     public async ValueTask SendMsg(string msg)
     {
         await Sender.SendMsg(msg);
     }
 
+    /// <summary>
+    /// 返回当前对象的字符串表示。
+    /// </summary>
     public override string ToString()
     {
         return $"BasicArg: {BasicArgs.ToArrayString()}. CharacterArg: {CharacterArgs.ToJsonString()}.";

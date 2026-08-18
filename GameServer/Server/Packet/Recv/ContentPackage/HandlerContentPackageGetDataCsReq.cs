@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.ContentPackage;
 [Opcode(CmdIds.ContentPackageGetDataCsReq)]
 public class HandlerContentPackageGetDataCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>ContentPackageGetDataCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = ContentPackageGetDataCsReq.Parser.ParseFrom(data);

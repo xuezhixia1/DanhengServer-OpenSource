@@ -52,11 +52,17 @@ public abstract class BaseRogueInstance(PlayerInstance player, RogueSubModeEnum 
 
     #region Buffs
 
+    /// <summary>
+    /// 随机抽取 <c>Buff</c>。
+    /// </summary>
     public virtual async ValueTask RollBuff(int amount)
     {
         await RollBuff(amount, 100005);
     }
 
+    /// <summary>
+    /// 随机抽取 <c>Buff</c>。
+    /// </summary>
     public virtual async ValueTask RollBuff(int amount, int buffGroupId, int buffHintType = 1, bool isReforge = false)
     {
         var buffGroup = GameData.RogueBuffGroupData[buffGroupId];
@@ -85,6 +91,9 @@ public abstract class BaseRogueInstance(PlayerInstance player, RogueSubModeEnum 
         }
     }
 
+    /// <summary>
+    /// 添加 <c>Buff</c>。
+    /// </summary>
     public virtual async ValueTask<RogueCommonActionResult?> AddBuff(int buffId, int level = 1,
         RogueCommonActionResultSourceType source = RogueCommonActionResultSourceType.Dialogue,
         RogueCommonActionResultDisplayType displayType = RogueCommonActionResultDisplayType.Single,
@@ -108,6 +117,9 @@ public abstract class BaseRogueInstance(PlayerInstance player, RogueSubModeEnum 
         return result;
     }
 
+    /// <summary>
+    /// 移除 <c>Buff</c>。
+    /// </summary>
     public virtual async ValueTask<RogueCommonActionResult?> RemoveBuff(int buffId,
         RogueCommonActionResultSourceType source = RogueCommonActionResultSourceType.Dialogue,
         RogueCommonActionResultDisplayType displayType = RogueCommonActionResultDisplayType.Single,
@@ -126,6 +138,9 @@ public abstract class BaseRogueInstance(PlayerInstance player, RogueSubModeEnum 
         return result;
     }
 
+    /// <summary>
+    /// 添加 <c>BuffList</c>。
+    /// </summary>
     public virtual async ValueTask AddBuffList(List<BaseRogueBuffExcel> excel)
     {
         List<RogueCommonActionResult> resultList = [];
@@ -143,6 +158,9 @@ public abstract class BaseRogueInstance(PlayerInstance player, RogueSubModeEnum 
         await UpdateMenu();
     }
 
+    /// <summary>
+    /// 移除 <c>BuffList</c>。
+    /// </summary>
     public virtual async ValueTask RemoveBuffList(List<int> buffIds)
     {
         List<RogueCommonActionResult> resultList = [];
@@ -160,6 +178,9 @@ public abstract class BaseRogueInstance(PlayerInstance player, RogueSubModeEnum 
         await UpdateMenu();
     }
 
+    /// <summary>
+    /// 强化 <c>Buff</c>。
+    /// </summary>
     public virtual async ValueTask EnhanceBuff(int buffId,
         RogueCommonActionResultSourceType source = RogueCommonActionResultSourceType.Dialogue)
     {
@@ -177,6 +198,9 @@ public abstract class BaseRogueInstance(PlayerInstance player, RogueSubModeEnum 
         }
     }
 
+    /// <summary>
+    /// 强化 <c>Buffs</c>。
+    /// </summary>
     public virtual async ValueTask EnhanceBuffs(List<int> buffIds,
         RogueCommonActionResultSourceType source = RogueCommonActionResultSourceType.Dialogue)
     {
@@ -198,12 +222,18 @@ public abstract class BaseRogueInstance(PlayerInstance player, RogueSubModeEnum 
             res, RogueCommonActionResultDisplayType.Multi));
     }
 
+    /// <summary>
+    /// 获取 <c>RogueBuffInGroup</c>。
+    /// </summary>
     public virtual List<RogueBuffInstance> GetRogueBuffInGroup(int groupId)
     {
         var group = GameData.RogueBuffGroupData[groupId];
         return RogueBuffs.FindAll(x => group.BuffList.Contains(x.BuffExcel));
     }
 
+    /// <summary>
+    /// 处理 <c>BuffSelect</c>。
+    /// </summary>
     public virtual async ValueTask HandleBuffSelect(int buffId, int location)
     {
         if (RogueActions.Count == 0) return;
@@ -237,6 +267,9 @@ public abstract class BaseRogueInstance(PlayerInstance player, RogueSubModeEnum 
         await Player.SendPacket(new PacketHandleRogueCommonPendingActionScRsp(action.QueuePosition, location, true));
     }
 
+    /// <summary>
+    /// 处理 <c>BuffReforgeSelect</c>。
+    /// </summary>
     public virtual async ValueTask HandleBuffReforgeSelect(int buffId, int location)
     {
         if (RogueActions.Count == 0) return;
@@ -271,6 +304,9 @@ public abstract class BaseRogueInstance(PlayerInstance player, RogueSubModeEnum 
             new PacketHandleRogueCommonPendingActionScRsp(action.QueuePosition, location, reforgeBuff: true));
     }
 
+    /// <summary>
+    /// 处理 <c>RerollBuff</c>。
+    /// </summary>
     public virtual async ValueTask HandleRerollBuff(int location)
     {
         if (RogueActions.Count == 0) return;
@@ -284,6 +320,9 @@ public abstract class BaseRogueInstance(PlayerInstance player, RogueSubModeEnum 
         }
     }
 
+    /// <summary>
+    /// 处理 <c>MazeBuffModifier</c>。
+    /// </summary>
     public virtual void HandleMazeBuffModifier(AdventureModifierConfig config, MazeBuff buff)
     {
         var task = config.OnBeforeBattle;
@@ -316,6 +355,9 @@ public abstract class BaseRogueInstance(PlayerInstance player, RogueSubModeEnum 
 
     #region Money
 
+    /// <summary>
+    /// 消耗 <c>Money</c>。
+    /// </summary>
     public async ValueTask CostMoney(int amount, int displayType = 0)
     {
         CurMoney -= amount;
@@ -336,6 +378,9 @@ public abstract class BaseRogueInstance(PlayerInstance player, RogueSubModeEnum 
             }, RogueCommonActionResultDisplayType.Single));
     }
 
+    /// <summary>
+    /// 增加 <c>Money</c>。
+    /// </summary>
     public async ValueTask GainMoney(int amount, int displayType = 1)
     {
         CurMoney += amount;
@@ -365,6 +410,9 @@ public abstract class BaseRogueInstance(PlayerInstance player, RogueSubModeEnum 
 
     #region Miracles
 
+    /// <summary>
+    /// 随机抽取 <c>Miracle</c>。
+    /// </summary>
     public virtual async ValueTask RollMiracle(int amount, int groupId = 10002)
     {
         GameData.RogueMiracleGroupData.TryGetValue(groupId, out var group);
@@ -391,6 +439,9 @@ public abstract class BaseRogueInstance(PlayerInstance player, RogueSubModeEnum 
         await UpdateMenu();
     }
 
+    /// <summary>
+    /// 处理 <c>MiracleSelect</c>。
+    /// </summary>
     public virtual async ValueTask HandleMiracleSelect(uint miracleId, int location)
     {
         if (RogueActions.Count == 0) return;
@@ -409,6 +460,9 @@ public abstract class BaseRogueInstance(PlayerInstance player, RogueSubModeEnum 
             new PacketHandleRogueCommonPendingActionScRsp(action.QueuePosition, location, selectMiracle: true));
     }
 
+    /// <summary>
+    /// 添加 <c>Miracle</c>。
+    /// </summary>
     public virtual async ValueTask AddMiracle(int miracleId, RogueCommonActionResultSourceType source = RogueCommonActionResultSourceType.Select)
     {
         if (RogueMiracles.ContainsKey(miracleId)) return;
@@ -423,6 +477,9 @@ public abstract class BaseRogueInstance(PlayerInstance player, RogueSubModeEnum 
             RogueCommonActionResultDisplayType.Single));
     }
 
+    /// <summary>
+    /// 添加 <c>MiracleList</c>。
+    /// </summary>
     public virtual async ValueTask AddMiracleList(List<int> miracleIds, RogueCommonActionResultSourceType source = RogueCommonActionResultSourceType.Select)
     {
         List<RogueCommonActionResult> res = [];
@@ -448,6 +505,9 @@ public abstract class BaseRogueInstance(PlayerInstance player, RogueSubModeEnum 
 
     #region Actions
 
+    /// <summary>
+    /// 处理 <c>BonusSelect</c>。
+    /// </summary>
     public virtual async ValueTask HandleBonusSelect(int bonusId, int location)
     {
         if (RogueActions.Count == 0) return;
@@ -465,6 +525,9 @@ public abstract class BaseRogueInstance(PlayerInstance player, RogueSubModeEnum 
             new PacketHandleRogueCommonPendingActionScRsp(action.QueuePosition, location, selectBonus: true));
     }
 
+    /// <summary>
+    /// 更新 <c>Menu</c>。
+    /// </summary>
     public virtual async ValueTask UpdateMenu(int position = 0)
     {
         if (RogueActions.Count > 0)
@@ -490,6 +553,9 @@ public abstract class BaseRogueInstance(PlayerInstance player, RogueSubModeEnum 
 
     #region Handlers
 
+    /// <summary>
+    /// 处理 <c>BattleStart</c> 事件。
+    /// </summary>
     public virtual void OnBattleStart(BattleInstance battle)
     {
         foreach (var miracle in RogueMiracles.Values) miracle.OnStartBattle(battle);
@@ -499,8 +565,14 @@ public abstract class BaseRogueInstance(PlayerInstance player, RogueSubModeEnum 
         battle.OnBattleEnd += OnBattleEnd;
     }
 
+    /// <summary>
+    /// 处理 <c>BattleEnd</c> 事件。
+    /// </summary>
     public abstract ValueTask OnBattleEnd(BattleInstance battle, PVEBattleResultCsReq req);
 
+    /// <summary>
+    /// 处理 <c>PropDestruct</c> 事件。
+    /// </summary>
     public virtual async ValueTask OnPropDestruct(EntityProp prop)
     {
         if (!prop.Excel.IsHpRecover && !prop.Excel.IsMpRecover)
@@ -514,12 +586,18 @@ public abstract class BaseRogueInstance(PlayerInstance player, RogueSubModeEnum 
 
     #region Events
 
+    /// <summary>
+    /// 触发 <c>Event</c>。
+    /// </summary>
     public async ValueTask TriggerEvent(RogueEventInstance? rogueEvent, int eventId)
     {
         if (EventManager == null) return;
         await EventManager.TriggerEvent(rogueEvent, eventId);
     }
 
+    /// <summary>
+    /// 生成 <c>Event</c>。
+    /// </summary>
     public async ValueTask<RogueEventInstance> GenerateEvent(RogueNpc npc)
     {
         RogueDialogueEventConfig? dialogue = null;
@@ -575,6 +653,9 @@ public abstract class BaseRogueInstance(PlayerInstance player, RogueSubModeEnum 
         return instance;
     }
 
+    /// <summary>
+    /// 处理 <c>SelectOption</c>。
+    /// </summary>
     public async ValueTask HandleSelectOption(int eventUniqueId, int optionId)
     {
         var entity = Player.SceneInstance!.Entities.Values.FirstOrDefault(x =>
@@ -585,6 +666,9 @@ public abstract class BaseRogueInstance(PlayerInstance player, RogueSubModeEnum 
         await EventManager.SelectOption(npc.RogueEvent!, optionId);
     }
 
+    /// <summary>
+    /// 处理 <c>FinishDialogueGroup</c>。
+    /// </summary>
     public async ValueTask HandleFinishDialogueGroup(int eventUniqueId)
     {
         var entity = Player.SceneInstance!.Entities.Values.FirstOrDefault(x =>
@@ -594,6 +678,9 @@ public abstract class BaseRogueInstance(PlayerInstance player, RogueSubModeEnum 
         await EventManager!.FinishEvent(npc.RogueEvent!);
     }
 
+    /// <summary>
+    /// 处理 <c>NpcDisappear</c>。
+    /// </summary>
     public async ValueTask HandleNpcDisappear(int entityId)
     {
         Player.SceneInstance!.Entities.TryGetValue(entityId, out var entity);
@@ -606,6 +693,9 @@ public abstract class BaseRogueInstance(PlayerInstance player, RogueSubModeEnum 
 
     #region Serialization
 
+    /// <summary>
+    /// 将当前对象转换为 <c>EnhanceInfo</c>。
+    /// </summary>
     public RogueBuffEnhanceInfoList ToEnhanceInfo()
     {
         var proto = new RogueBuffEnhanceInfoList();
@@ -615,6 +705,9 @@ public abstract class BaseRogueInstance(PlayerInstance player, RogueSubModeEnum 
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>ChessEnhanceInfo</c>。
+    /// </summary>
     public ChessRogueBuffEnhanceList ToChessEnhanceInfo()
     {
         var proto = new ChessRogueBuffEnhanceList();

@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.TalkEvent;
 [Opcode(CmdIds.GetFirstTalkByPerformanceNpcCsReq)]
 public class HandlerGetFirstTalkByPerformanceNpcCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>GetFirstTalkByPerformanceNpcCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = GetFirstTalkByPerformanceNpcCsReq.Parser.ParseFrom(data);

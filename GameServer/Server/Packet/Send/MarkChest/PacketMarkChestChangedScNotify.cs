@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.MarkChest;
 
 public class PacketMarkChestChangedScNotify : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>MarkChestChangedScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketMarkChestChangedScNotify(PlayerInstance player) : base(CmdIds.MarkChestChangedScNotify)
     {
         var proto = new MarkChestChangedScNotify

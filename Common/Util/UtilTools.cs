@@ -5,6 +5,9 @@ namespace EggLink.DanhengServer.Util;
 
 public static class UtilTools
 {
+    /// <summary>
+    /// 获取 <c>CurrentLanguage</c>。
+    /// </summary>
     public static string GetCurrentLanguage()
     {
         var uiCulture = CultureInfo.CurrentUICulture;
@@ -17,6 +20,9 @@ public static class UtilTools
         };
     }
 
+    /// <summary>
+    /// 检查 <c>And</c> 是否满足要求。
+    /// </summary>
     public static bool CheckAnd(List<Func<bool>> actions, bool defaultValue = true)
     {
         if (actions.Count == 0) return defaultValue;
@@ -35,6 +41,9 @@ public static class UtilTools
         return true;
     }
 
+    /// <summary>
+    /// 检查 <c>Or</c> 是否满足要求。
+    /// </summary>
     public static bool CheckOr(List<Func<bool>> actions, bool defaultValue = false)
     {
         if (actions.Count == 0) return defaultValue;
@@ -52,6 +61,9 @@ public static class UtilTools
         return false;
     }
 
+    /// <summary>
+    /// 比较 <c>NumberByOperationEnum</c>。
+    /// </summary>
     public static bool CompareNumberByOperationEnum(int left, int right, CompareTypeEnum operation)
     {
         return operation switch

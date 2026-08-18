@@ -17,6 +17,9 @@ public class QuestInfo
     public int Progress { get; set; }
     public long FinishTime { get; set; }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public Quest ToProto()
     {
         return new Quest

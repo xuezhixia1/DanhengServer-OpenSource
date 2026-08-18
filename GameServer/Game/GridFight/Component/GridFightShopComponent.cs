@@ -15,12 +15,18 @@ public class GridFightShopComponent(GridFightInstance inst) : BaseGridFightCompo
         FreeRefreshCount = 1
     };
 
+    /// <summary>
+    /// 获取 <c>GoodsPrice</c>。
+    /// </summary>
     public static uint GetGoodsPrice(uint rarity, uint tier)
     {
         return GameData.GridFightShopPriceData.GetValueOrDefault(rarity)
             ?.BuyGoldList[(int)(tier - 1)] ?? 1;
     }
 
+    /// <summary>
+    /// 锁定 <c>Goods</c>。
+    /// </summary>
     public async ValueTask LockGoods(bool locked, bool sendPacket = true)
     {
         var curLevel = Inst.GetComponent<GridFightBasicComponent>().Data.CurLevel;
@@ -32,6 +38,9 @@ public class GridFightShopComponent(GridFightInstance inst) : BaseGridFightCompo
         }
     }
 
+    /// <summary>
+    /// 购买 <c>Goods</c>。
+    /// </summary>
     public async ValueTask<Retcode> BuyGoods(List<uint> indexes, bool sendPacket = true)
     {
         var avatarComp = Inst.GetComponent<GridFightRoleComponent>();
@@ -87,6 +96,9 @@ public class GridFightShopComponent(GridFightInstance inst) : BaseGridFightCompo
         return Retcode.RetSucc;
     }
 
+    /// <summary>
+    /// 添加 <c>Goods</c>。
+    /// </summary>
     public void AddGoods(uint num, uint curLevel)
     {
         var rules = GameData.GridFightPlayerLevelData.GetValueOrDefault(curLevel)?.RarityWeights ??
@@ -129,6 +141,9 @@ public class GridFightShopComponent(GridFightInstance inst) : BaseGridFightCompo
         }
     }
 
+    /// <summary>
+    /// 刷新 <c>Shop</c>。
+    /// </summary>
     public async ValueTask<Retcode> RefreshShop(bool isEnterSection, bool sendPacket = true)
     {
         if (!isEnterSection)
@@ -172,6 +187,9 @@ public class GridFightShopComponent(GridFightInstance inst) : BaseGridFightCompo
         return Retcode.RetSucc;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public override GridFightGameInfo ToProto()
     {
         var rarity = 1u;
@@ -202,6 +220,9 @@ public class GridFightShopComponent(GridFightInstance inst) : BaseGridFightCompo
 
 public static class GridFightShopInfoPbExtensions
 {
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public static GridFightShopGoodsInfo ToProto(this GridFightShopItemPb info)
     {
         var proto = new GridFightShopGoodsInfo
@@ -226,6 +247,9 @@ public static class GridFightShopInfoPbExtensions
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>SyncInfo</c>。
+    /// </summary>
     public static GridFightShopSyncInfo ToSyncInfo(this GridFightShopInfoPb info, uint level)
     {
         var rarity = 1u;

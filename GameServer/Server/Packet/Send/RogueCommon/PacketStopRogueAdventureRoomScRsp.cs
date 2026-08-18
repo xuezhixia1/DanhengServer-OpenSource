@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.RogueCommon;
 
 public class PacketStopRogueAdventureRoomScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>StopRogueAdventureRoomScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketStopRogueAdventureRoomScRsp(RogueMagicAdventureInstance instance) : base(
         CmdIds.StopRogueAdventureRoomScRsp)
     {
@@ -17,6 +20,9 @@ public class PacketStopRogueAdventureRoomScRsp : BasePacket
         SetData(proto);
     }
 
+    /// <summary>
+    /// 构造 <c>StopRogueAdventureRoomScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketStopRogueAdventureRoomScRsp(Retcode ret) : base(
         CmdIds.StopRogueAdventureRoomScRsp)
     {

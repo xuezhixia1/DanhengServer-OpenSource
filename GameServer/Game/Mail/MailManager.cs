@@ -12,22 +12,34 @@ public class MailManager(PlayerInstance player) : BasePlayerManager(player)
 {
     public MailData MailData { get; } = DatabaseHelper.Instance!.GetInstanceOrCreateNew<MailData>(player.Uid);
 
+    /// <summary>
+    /// 获取 <c>MailList</c>。
+    /// </summary>
     public List<MailInfo> GetMailList()
     {
         return MailData.MailList;
     }
 
+    /// <summary>
+    /// 获取 <c>Mail</c>。
+    /// </summary>
     public MailInfo? GetMail(int mailId)
     {
         return MailData.MailList.Find(x => x.MailID == mailId);
     }
 
+    /// <summary>
+    /// 删除 <c>Mail</c>。
+    /// </summary>
     public void DeleteMail(int mailId)
     {
         var index = MailData.MailList.FindIndex(x => x.MailID == mailId);
         MailData.MailList.RemoveAt(index);
     }
 
+    /// <summary>
+    /// 发送 <c>Mail</c>。
+    /// </summary>
     public async ValueTask SendMail(string sender, string title, string content, int templateId, int expiredDay = 30)
     {
         var mail = new MailInfo
@@ -46,6 +58,9 @@ public class MailManager(PlayerInstance player) : BasePlayerManager(player)
         await Player.SendPacket(new PacketNewMailScNotify(mail.MailID));
     }
 
+    /// <summary>
+    /// 发送 <c>Mail</c>。
+    /// </summary>
     public async ValueTask SendMail(string sender, string title, string content, int templateId,
         List<ItemData> attachments, int expiredDay = 30)
     {
@@ -69,6 +84,9 @@ public class MailManager(PlayerInstance player) : BasePlayerManager(player)
         await Player.SendPacket(new PacketNewMailScNotify(mail.MailID));
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>MailProto</c>。
+    /// </summary>
     public List<ClientMail> ToMailProto()
     {
         var list = new List<ClientMail>();
@@ -78,6 +96,9 @@ public class MailManager(PlayerInstance player) : BasePlayerManager(player)
         return list;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>NoticeMailProto</c>。
+    /// </summary>
     public List<ClientMail> ToNoticeMailProto()
     {
         var list = new List<ClientMail>();

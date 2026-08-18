@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Player;
 
 public class PacketPlayerLoginScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>PlayerLoginScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketPlayerLoginScRsp(Connection connection) : base(CmdIds.PlayerLoginScRsp)
     {
         var rsp = new PlayerLoginScRsp

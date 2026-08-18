@@ -8,6 +8,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Item;
 [Opcode(CmdIds.ComposeSelectedRelicCsReq)]
 public class HandlerComposeSelectedRelicCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>ComposeSelectedRelicCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = ComposeSelectedRelicCsReq.Parser.ParseFrom(data);

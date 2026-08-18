@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Chat;
 
 public class PacketGetChatFriendHistoryScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>GetChatFriendHistoryScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketGetChatFriendHistoryScRsp(Dictionary<int, FriendChatHistory> history)
         : base(CmdIds.GetChatFriendHistoryScRsp)
     {

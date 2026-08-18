@@ -11,21 +11,33 @@ public class BasePacket(ushort cmdId)
     public ushort CmdId { get; set; } = cmdId;
     public byte[] Data { get; set; } = [];
 
+    /// <summary>
+    /// 设置 <c>Data</c>。
+    /// </summary>
     public void SetData(byte[] data)
     {
         Data = data;
     }
 
+    /// <summary>
+    /// 设置 <c>Data</c>。
+    /// </summary>
     public void SetData(IMessage message)
     {
         Data = message.ToByteArray();
     }
 
+    /// <summary>
+    /// 设置 <c>Data</c>。
+    /// </summary>
     public void SetData(string base64)
     {
         SetData(Convert.FromBase64String(base64));
     }
 
+    /// <summary>
+    /// 构建 <c>Packet</c>。
+    /// </summary>
     public byte[] BuildPacket()
     {
         using MemoryStream? ms = new();

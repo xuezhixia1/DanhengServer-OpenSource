@@ -18,6 +18,9 @@ public class ChallengeData : BaseDatabaseDataHelper
     [SugarColumn(IsJson = true)]
     public Dictionary<int, ChallengePeakBossLevelData> PeakBossLevelDatas { get; set; } = new();
 
+    /// <summary>
+    /// 删除指定数据。
+    /// </summary>
     public void Delete(int challengeId)
     {
         History.Remove(challengeId);
@@ -54,11 +57,17 @@ public class ChallengeHistoryData(int uid, int challengeId)
     public int Stars { get; set; }
     public int Score { get; set; }
 
+    /// <summary>
+    /// 设置 <c>Stars</c>。
+    /// </summary>
     public void SetStars(int stars)
     {
         Stars = Math.Max(Stars, stars);
     }
 
+    /// <summary>
+    /// 获取 <c>TotalStars</c>。
+    /// </summary>
     public int GetTotalStars()
     {
         var total = 0;
@@ -66,6 +75,9 @@ public class ChallengeHistoryData(int uid, int challengeId)
         return total;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public Proto.Challenge ToProto()
     {
         var proto = new Proto.Challenge
@@ -105,16 +117,25 @@ public class ChallengeGroupReward(int uid, int groupId)
     public int GroupId { get; set; } = groupId;
     public long TakenStars { get; set; }
 
+    /// <summary>
+    /// 判断是否包含 <c>TakenReward</c>。
+    /// </summary>
     public bool HasTakenReward(int starCount)
     {
         return (TakenStars & (1L << starCount)) != 0;
     }
 
+    /// <summary>
+    /// 设置 <c>TakenReward</c>。
+    /// </summary>
     public void SetTakenReward(int starCount)
     {
         TakenStars |= 1L << starCount;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public ChallengeGroup ToProto()
     {
         var proto = new ChallengeGroup

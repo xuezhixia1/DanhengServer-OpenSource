@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Player;
 
 public class PacketServerAnnounceNotify : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>ServerAnnounceNotify</c> 协议包并写入数据。
+    /// </summary>
     public PacketServerAnnounceNotify() : base(CmdIds.ServerAnnounceNotify)
     {
         var proto = new ServerAnnounceNotify();

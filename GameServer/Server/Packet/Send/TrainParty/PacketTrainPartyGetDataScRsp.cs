@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.TrainParty;
 
 public class PacketTrainPartyGetDataScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>TrainPartyGetDataScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketTrainPartyGetDataScRsp(PlayerInstance player) : base(CmdIds.TrainPartyGetDataScRsp)
     {
         var proto = new TrainPartyGetDataScRsp

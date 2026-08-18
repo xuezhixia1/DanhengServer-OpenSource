@@ -11,6 +11,9 @@ namespace EggLink.DanhengServer.GameServer.Game.Rogue.Scene.Entity;
 public class RogueProp(SceneInstance scene, MazePropExcel excel, GroupInfo group, PropInfo prop)
     : EntityProp(scene, excel, group, prop)
 {
+    /// <summary>
+    /// 初始化 <c>RogueProp</c> 实例。
+    /// </summary>
     public RogueProp(EntityProp prop) : this(prop.Scene, prop.Excel, prop.Group, prop.PropInfo)
     {
     }
@@ -30,6 +33,9 @@ public class RogueProp(SceneInstance scene, MazePropExcel excel, GroupInfo group
     public bool IsMagicRogue { get; set; } = false;
     public RogueMagicRoomTypeEnum MagicRoomType { get; set; } = RogueMagicRoomTypeEnum.Unknown;
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public override SceneEntityInfo ToProto()
     {
         var proto = base.ToProto();

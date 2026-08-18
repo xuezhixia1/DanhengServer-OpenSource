@@ -12,6 +12,9 @@ namespace EggLink.DanhengServer.Data;
 
 public static class CompressionHelper
 {
+    /// <summary>
+    /// 压缩指定数据。
+    /// </summary>
     public static byte[] Compress(byte[] data)
     {
         ArgumentNullException.ThrowIfNull(data);
@@ -45,6 +48,9 @@ public static class CompressionHelper
         }
     }
 
+    /// <summary>
+    /// 解压指定数据。
+    /// </summary>
     public static byte[] Decompress(byte[] data)
     {
         ArgumentNullException.ThrowIfNull(data);
@@ -79,6 +85,9 @@ public class ResourceCacheData
 
 public class IgnoreJsonIgnoreContractResolver : DefaultContractResolver
 {
+    /// <summary>
+    /// 创建 <c>Property</c>。
+    /// </summary>
     protected override JsonProperty CreateProperty(MemberInfo member, MemberSerialization memberSerialization)
     {
         var property = base.CreateProperty(member, memberSerialization);
@@ -104,6 +113,9 @@ public class ResourceCache
     public static string CachePath { get; } = ConfigManager.Config.Path.ConfigPath + "/Resource.cache";
     public static bool IsComplete { get; set; } = true; // Custom in errors to ignore some error
 
+    /// <summary>
+    /// 保存 <c>Cache</c> 数据。
+    /// </summary>
     public static Task SaveCache()
     {
         return Task.Run(() =>
@@ -129,6 +141,9 @@ public class ResourceCache
         });
     }
 
+    /// <summary>
+    /// 加载 <c>Cache</c> 数据。
+    /// </summary>
     public static bool LoadCache()
     {
         var buffer = new byte[new FileInfo(CachePath).Length];
@@ -168,6 +183,9 @@ public class ResourceCache
         return true;
     }
 
+    /// <summary>
+    /// 清空 <c>GameData</c>。
+    /// </summary>
     public static void ClearGameData()
     {
         var properties = typeof(GameData).GetProperties(BindingFlags.Public | BindingFlags.Static);

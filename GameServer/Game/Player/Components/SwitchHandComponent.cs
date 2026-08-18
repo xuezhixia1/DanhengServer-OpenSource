@@ -9,6 +9,9 @@ public class SwitchHandComponent(PlayerInstance player) : BasePlayerComponent(pl
 {
     public int RunningHandConfigId { get; set; } = 0;
 
+    /// <summary>
+    /// 获取 <c>HandInfos</c>。
+    /// </summary>
     public List<SwitchHandInfo> GetHandInfos()
     {
         List<SwitchHandInfo> infos = [];
@@ -22,6 +25,9 @@ public class SwitchHandComponent(PlayerInstance player) : BasePlayerComponent(pl
         return infos;
     }
 
+    /// <summary>
+    /// 获取 <c>HandInfo</c>。
+    /// </summary>
     public (Retcode, SwitchHandInfo?) GetHandInfo(int configId)
     {
         var excel = GameData.MazePuzzleSwitchHandData.GetValueOrDefault(configId);
@@ -48,6 +54,9 @@ public class SwitchHandComponent(PlayerInstance player) : BasePlayerComponent(pl
         return (Retcode.RetSucc, info);
     }
 
+    /// <summary>
+    /// 更新 <c>HandInfo</c>。
+    /// </summary>
     public (Retcode, SwitchHandInfo?) UpdateHandInfo(HandInfo info)
     {
         var dbInfo = GetHandInfo((int)info.ConfigId).Item2;

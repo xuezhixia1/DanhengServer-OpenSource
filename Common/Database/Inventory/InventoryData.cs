@@ -40,6 +40,9 @@ public class ItemData
 
     public int EquipAvatar { get; set; }
 
+    /// <summary>
+    /// 计算 <c>TotalExpGained</c>。
+    /// </summary>
     public int CalcTotalExpGained()
     {
         if (Level <= 0) return Exp;
@@ -58,6 +61,9 @@ public class ItemData
 
     #region Action
 
+    /// <summary>
+    /// 添加 <c>RandomRelicMainAffix</c>。
+    /// </summary>
     public void AddRandomRelicMainAffix()
     {
         GameData.RelicConfigData.TryGetValue(ItemId, out var config);
@@ -69,6 +75,9 @@ public class ItemData
         MainAffix = affixList.RandomElement();
     }
 
+    /// <summary>
+    /// 添加 <c>RelicSubAffix</c>。
+    /// </summary>
     public void AddRelicSubAffix(List<(int, int)> subAffixes)
     {
         GameData.RelicConfigData.TryGetValue(ItemId, out var config);
@@ -83,6 +92,9 @@ public class ItemData
         }
     }
 
+    /// <summary>
+    /// 添加 <c>RandomRelicSubAffix</c>。
+    /// </summary>
     public void AddRandomRelicSubAffix(int count = 1)
     {
         if (count <= 0 || MainAffix == 0) return;
@@ -105,6 +117,9 @@ public class ItemData
         }
     }
 
+    /// <summary>
+    /// 增加 <c>RandomRelicSubAffix</c>。
+    /// </summary>
     public void IncreaseRandomRelicSubAffix(int times = 1)
     {
         if (times <= 0) return;
@@ -129,6 +144,9 @@ public class ItemData
      * r4 2-3
      * r5 3-4
      */
+    /// <summary>
+    /// 初始化 <c>RandomRelicSubAffixesByRarity</c>。
+    /// </summary>
     public void InitRandomRelicSubAffixesByRarity(ItemRarityEnum rarity = ItemRarityEnum.Unknown)
     {
         if (rarity == ItemRarityEnum.Unknown)
@@ -157,6 +175,9 @@ public class ItemData
         AddRandomRelicSubAffix(initSubAffixesCount);
     }
 
+    /// <summary>
+    /// 计算 <c>RelicSubAffixCount</c> 的幸运结果。
+    /// </summary>
     public int LuckyRelicSubAffixCount()
     {
         return Random.Shared.Next(100) < 20 ? 1 : 0;
@@ -166,6 +187,9 @@ public class ItemData
 
     #region Serialization
 
+    /// <summary>
+    /// 将当前对象转换为 <c>MaterialProto</c>。
+    /// </summary>
     public Material ToMaterialProto()
     {
         return new Material
@@ -175,6 +199,9 @@ public class ItemData
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>RelicProto</c>。
+    /// </summary>
     public Relic ToRelicProto()
     {
         Relic relic = new()
@@ -197,6 +224,9 @@ public class ItemData
         return relic;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>EquipmentProto</c>。
+    /// </summary>
     public Equipment ToEquipmentProto()
     {
         return new Equipment
@@ -212,6 +242,9 @@ public class ItemData
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>ChallengeEquipmentProto</c>。
+    /// </summary>
     public ChallengeBossEquipmentInfo ToChallengeEquipmentProto()
     {
         return new ChallengeBossEquipmentInfo
@@ -224,6 +257,9 @@ public class ItemData
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>ChallengeRelicProto</c>。
+    /// </summary>
     public ChallengeBossRelicInfo ToChallengeRelicProto()
     {
         var proto = new ChallengeBossRelicInfo
@@ -241,6 +277,9 @@ public class ItemData
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public Item ToProto()
     {
         return new Item
@@ -255,6 +294,9 @@ public class ItemData
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>PileProto</c>。
+    /// </summary>
     public PileItem ToPileProto()
     {
         return new PileItem
@@ -264,6 +306,9 @@ public class ItemData
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>DisplayEquipmentProto</c>。
+    /// </summary>
     public DisplayEquipmentInfo ToDisplayEquipmentProto()
     {
         return new DisplayEquipmentInfo
@@ -276,6 +321,9 @@ public class ItemData
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>DisplayRelicProto</c>。
+    /// </summary>
     public DisplayRelicInfo ToDisplayRelicProto()
     {
         DisplayRelicInfo relic = new()
@@ -293,6 +341,9 @@ public class ItemData
         return relic;
     }
 
+    /// <summary>
+    /// 创建当前对象的独立副本。
+    /// </summary>
     public ItemData Clone()
     {
         return new ItemData
@@ -319,10 +370,16 @@ public class ItemData
 
 public class ItemSubAffix
 {
+    /// <summary>
+    /// 初始化 <c>ItemSubAffix</c> 实例。
+    /// </summary>
     public ItemSubAffix()
     {
     }
 
+    /// <summary>
+    /// 初始化 <c>ItemSubAffix</c> 实例。
+    /// </summary>
     public ItemSubAffix(RelicSubAffixConfigExcel excel, int count)
     {
         Id = excel.AffixID;
@@ -334,12 +391,18 @@ public class ItemSubAffix
     public int Count { get; set; }
     public int Step { get; set; }
 
+    /// <summary>
+    /// 增加 <c>Step</c>。
+    /// </summary>
     public void IncreaseStep(int stepNum)
     {
         Count++;
         Step += Extensions.RandomInt(0, stepNum + 1);
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public RelicAffix ToProto()
     {
         return new RelicAffix
@@ -350,6 +413,9 @@ public class ItemSubAffix
         };
     }
 
+    /// <summary>
+    /// 创建当前对象的独立副本。
+    /// </summary>
     public ItemSubAffix Clone()
     {
         return new ItemSubAffix

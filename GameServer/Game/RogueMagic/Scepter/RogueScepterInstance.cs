@@ -9,6 +9,9 @@ public class RogueScepterInstance(RogueMagicScepterExcel excel)
     public RogueMagicScepterExcel Excel { get; set; } = excel;
     public Dictionary<int, List<RogueMagicUnitInstance>> DressedUnits { get; set; } = [];
 
+    /// <summary>
+    /// 添加 <c>Unit</c>。
+    /// </summary>
     public void AddUnit(int slot, RogueMagicUnitInstance unit)
     {
         DressedUnits.TryAdd(slot, []);
@@ -16,11 +19,17 @@ public class RogueScepterInstance(RogueMagicScepterExcel excel)
         DressedUnits[slot].Add(unit);
     }
 
+    /// <summary>
+    /// 移除 <c>Unit</c>。
+    /// </summary>
     public void RemoveUnit(int slot)
     {
         DressedUnits.Remove(slot);
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public RogueMagicGameScepterInfo ToProto()
     {
         var proto = new RogueMagicGameScepterInfo
@@ -49,6 +58,9 @@ public class RogueScepterInstance(RogueMagicScepterExcel excel)
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>GetInfo</c>。
+    /// </summary>
     public RogueCommonActionResult ToGetInfo(RogueCommonActionResultSourceType source)
     {
         return new RogueCommonActionResult
@@ -61,6 +73,9 @@ public class RogueScepterInstance(RogueMagicScepterExcel excel)
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>DressInfo</c>。
+    /// </summary>
     public RogueCommonActionResult ToDressInfo(RogueCommonActionResultSourceType source)
     {
         return new RogueCommonActionResult
@@ -73,6 +88,9 @@ public class RogueScepterInstance(RogueMagicScepterExcel excel)
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>BattleScepterInfo</c>。
+    /// </summary>
     public BattleRogueMagicScepter ToBattleScepterInfo()
     {
         var proto = new BattleRogueMagicScepter
@@ -102,6 +120,9 @@ public class RogueScepterInstance(RogueMagicScepterExcel excel)
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>BasicInfo</c>。
+    /// </summary>
     public RogueMagicScepter ToBasicInfo()
     {
         var proto = new RogueMagicScepter
@@ -113,6 +134,9 @@ public class RogueScepterInstance(RogueMagicScepterExcel excel)
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>GetInfo</c>。
+    /// </summary>
     public RogueCommonGetScepter ToGetInfo()
     {
         var proto = new RogueCommonGetScepter
@@ -123,6 +147,9 @@ public class RogueScepterInstance(RogueMagicScepterExcel excel)
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>DressInfo</c>。
+    /// </summary>
     public RogueCommonDressScepter ToDressInfo()
     {
         var proto = new RogueCommonDressScepter

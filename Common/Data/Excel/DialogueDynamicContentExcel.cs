@@ -15,11 +15,17 @@ public class DialogueDynamicContentExcel : ExcelResource
 
     public List<int> DynamicParamList { get; set; } = [];
 
+    /// <summary>
+    /// 获取当前资源的唯一标识。
+    /// </summary>
     public override int GetId()
     {
         return DynamicContentID;
     }
 
+    /// <summary>
+    /// 在当前资源加载后登记或补充派生数据。
+    /// </summary>
     public override void Loaded()
     {
         if (GameData.DialogueDynamicContentData.TryGetValue(DynamicContentID, out var value))

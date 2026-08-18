@@ -30,16 +30,25 @@ public class RogueManager(PlayerInstance player) : BasePlayerManager(player)
         return (beginTime.ToUnixSec(), endTime.ToUnixSec());
     }
 
+    /// <summary>
+    /// 获取 <c>RogueScore</c>。
+    /// </summary>
     public int GetRogueScore()
     {
         return 0;
         // TODO: Implement
     }
 
+    /// <summary>
+    /// 添加 <c>RogueScore</c>。
+    /// </summary>
     public void AddRogueScore(int score)
     {
     }
 
+    /// <summary>
+    /// 获取 <c>CurrentManager</c>。
+    /// </summary>
     public static RogueManagerExcel? GetCurrentManager()
     {
         foreach (var manager in GameData.RogueManagerData.Values)
@@ -52,6 +61,9 @@ public class RogueManager(PlayerInstance player) : BasePlayerManager(player)
 
     #region Actions
 
+    /// <summary>
+    /// 启动 <c>Rogue</c>。
+    /// </summary>
     public async ValueTask StartRogue(int areaId, int aeonId, List<int> disableAeonId, List<int> baseAvatarIds)
     {
         if (GetRogueInstance() != null) return;
@@ -77,6 +89,9 @@ public class RogueManager(PlayerInstance player) : BasePlayerManager(player)
         await Player.SendPacket(new PacketStartRogueScRsp(Player));
     }
 
+    /// <summary>
+    /// 获取 <c>RogueInstance</c>。
+    /// </summary>
     public BaseRogueInstance? GetRogueInstance()
     {
         if (RogueInstance != null)
@@ -95,6 +110,9 @@ public class RogueManager(PlayerInstance player) : BasePlayerManager(player)
 
     #region Serialization
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public RogueInfo ToProto()
     {
         var proto = new RogueInfo
@@ -107,6 +125,9 @@ public class RogueManager(PlayerInstance player) : BasePlayerManager(player)
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>GetProto</c>。
+    /// </summary>
     public RogueGetInfo ToGetProto()
     {
         return new RogueGetInfo
@@ -119,6 +140,9 @@ public class RogueManager(PlayerInstance player) : BasePlayerManager(player)
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>RewardProto</c>。
+    /// </summary>
     public RogueScoreRewardInfo ToRewardProto()
     {
         var time = GetCurrentRogueTime();
@@ -134,6 +158,9 @@ public class RogueManager(PlayerInstance player) : BasePlayerManager(player)
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>AeonInfo</c>。
+    /// </summary>
     public static RogueAeonInfo ToAeonInfo()
     {
         var proto = new RogueAeonInfo
@@ -148,6 +175,9 @@ public class RogueManager(PlayerInstance player) : BasePlayerManager(player)
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>SeasonProto</c>。
+    /// </summary>
     public static RogueSeasonInfo ToSeasonProto()
     {
         var manager = GetCurrentManager();
@@ -161,6 +191,9 @@ public class RogueManager(PlayerInstance player) : BasePlayerManager(player)
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>AreaProto</c>。
+    /// </summary>
     public static RogueAreaInfo ToAreaProto()
     {
         var manager = GetCurrentManager();
@@ -179,6 +212,9 @@ public class RogueManager(PlayerInstance player) : BasePlayerManager(player)
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>VirtualItemProto</c>。
+    /// </summary>
     public static RogueGetVirtualItemInfo ToVirtualItemProto()
     {
         return new RogueGetVirtualItemInfo
@@ -187,6 +223,9 @@ public class RogueManager(PlayerInstance player) : BasePlayerManager(player)
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>TalentProto</c>。
+    /// </summary>
     public static RogueTalentInfoList ToTalentProto()
     {
         var proto = new RogueTalentInfoList();

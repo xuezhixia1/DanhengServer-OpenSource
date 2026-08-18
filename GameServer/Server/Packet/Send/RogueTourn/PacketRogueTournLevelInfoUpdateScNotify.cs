@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.RogueTourn;
 
 public class PacketRogueTournLevelInfoUpdateScNotify : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>RogueTournLevelInfoUpdateScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketRogueTournLevelInfoUpdateScNotify(RogueTournInstance instance, List<RogueTournLevelInstance> levels) :
         base(CmdIds.RogueTournLevelInfoUpdateScNotify)
     {

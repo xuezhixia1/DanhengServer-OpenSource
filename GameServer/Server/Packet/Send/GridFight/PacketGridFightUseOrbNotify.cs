@@ -5,6 +5,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.GridFight;
 
 public class PacketGridFightUseOrbNotify : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>GridFightUseOrbNotify</c> 协议包并写入数据。
+    /// </summary>
     public PacketGridFightUseOrbNotify(uint uniqueId, List<GridFightDropItemInfo> drops) : base(CmdIds.GridFightUseOrbNotify)
     {
         var proto = new GridFightUseOrbNotify

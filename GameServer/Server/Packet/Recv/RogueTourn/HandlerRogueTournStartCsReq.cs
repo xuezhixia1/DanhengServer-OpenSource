@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.RogueTourn;
 [Opcode(CmdIds.RogueTournStartCsReq)]
 public class HandlerRogueTournStartCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>RogueTournStartCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = RogueTournStartCsReq.Parser.ParseFrom(data);

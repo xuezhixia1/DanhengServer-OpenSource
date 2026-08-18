@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Mail;
 [Opcode(CmdIds.MarkReadMailCsReq)]
 public class HandlerMarkReadMailCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>MarkReadMailCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = MarkReadMailCsReq.Parser.ParseFrom(data);

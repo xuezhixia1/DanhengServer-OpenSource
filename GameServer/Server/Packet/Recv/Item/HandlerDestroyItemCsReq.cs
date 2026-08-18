@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Item;
 [Opcode(CmdIds.DestroyItemCsReq)]
 public class HandlerDestroyItemCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>DestroyItemCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = DestroyItemCsReq.Parser.ParseFrom(data);

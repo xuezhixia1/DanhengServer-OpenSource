@@ -9,6 +9,9 @@ public class RogueMiracleSelectMenu(BaseRogueInstance instance)
 
     public List<uint> Results { get; set; } = [];
 
+    /// <summary>
+    /// 随机抽取 <c>Miracle</c>。
+    /// </summary>
     public void RollMiracle(List<int> pools)
     {
         Pools = pools;
@@ -24,6 +27,9 @@ public class RogueMiracleSelectMenu(BaseRogueInstance instance)
         }
     }
 
+    /// <summary>
+    /// 获取 <c>ActionInstance</c>。
+    /// </summary>
     public RogueActionInstance GetActionInstance()
     {
         instance.CurActionQueuePosition += 3;
@@ -34,6 +40,9 @@ public class RogueMiracleSelectMenu(BaseRogueInstance instance)
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public RogueMiracleSelectInfo ToProto()
     {
         var info = new RogueMiracleSelectInfo();

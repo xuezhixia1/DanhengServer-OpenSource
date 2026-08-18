@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Player;
 
 public class PacketGetVideoVersionKeyScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>GetVideoVersionKeyScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketGetVideoVersionKeyScRsp() : base(CmdIds.GetVideoVersionKeyScRsp)
     {
         var proto = new GetVideoVersionKeyScRsp

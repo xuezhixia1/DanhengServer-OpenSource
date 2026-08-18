@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Mission;
 
 public class PacketGetMissionStatusScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>GetMissionStatusScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketGetMissionStatusScRsp(GetMissionStatusCsReq req, PlayerInstance player) : base(
         CmdIds.GetMissionStatusScRsp)
     {

@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Friend;
 [Opcode(CmdIds.SetFriendMarkCsReq)]
 public class HandlerSetFriendMarkCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>SetFriendMarkCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = SetFriendMarkCsReq.Parser.ParseFrom(data);

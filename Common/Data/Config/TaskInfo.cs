@@ -24,6 +24,9 @@ public class TaskInfo
 
     [JsonIgnore] public TaskTypeEnum TaskType { get; set; } = TaskTypeEnum.None;
 
+    /// <summary>
+    /// 在当前资源加载后登记或补充派生数据。
+    /// </summary>
     public void Loaded()
     {
         foreach (var task in OnAttack) task.Loaded();
@@ -52,11 +55,17 @@ public class TaskInfo
         else if (Type.Contains("AdventureFireProjectile")) TaskType = TaskTypeEnum.AdventureFireProjectile;
     }
 
+    /// <summary>
+    /// 获取 <c>ID</c>。
+    /// </summary>
     public int GetID()
     {
         return ID > 0 ? ID : SummonUnitID;
     }
 
+    /// <summary>
+    /// 获取 <c>AttackInfo</c>。
+    /// </summary>
     public List<TaskInfo> GetAttackInfo()
     {
         var attackInfo = new List<TaskInfo>();
@@ -76,6 +85,9 @@ public class LifeTimeInfo
     public bool IsDynamic { get; set; } = false;
     public FixedValueInfo<double> FixedValue { get; set; } = new();
 
+    /// <summary>
+    /// 获取 <c>LifeTime</c>。
+    /// </summary>
     public int GetLifeTime()
     {
         if (IsDynamic) return 20; // find a better way to get the value

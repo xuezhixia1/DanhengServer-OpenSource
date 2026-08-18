@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.PlayerBoard;
 
 public class PacketSetHeadIconScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>SetHeadIconScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketSetHeadIconScRsp(PlayerInstance player) : base(CmdIds.SetHeadIconScRsp)
     {
         var proto = new SetHeadIconScRsp

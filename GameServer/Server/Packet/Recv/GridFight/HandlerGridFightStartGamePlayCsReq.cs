@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.GridFight;
 [Opcode(CmdIds.GridFightStartGamePlayCsReq)]
 public class HandlerGridFightStartGamePlayCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>GridFightStartGamePlayCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = GridFightStartGamePlayCsReq.Parser.ParseFrom(data);

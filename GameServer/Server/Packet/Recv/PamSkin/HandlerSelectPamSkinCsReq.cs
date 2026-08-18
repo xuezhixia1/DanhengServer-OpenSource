@@ -8,6 +8,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.PamSkin;
 [Opcode(CmdIds.SelectPamSkinCsReq)]
 public class HandlerSelectPamSkinCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>SelectPamSkinCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = SelectPamSkinCsReq.Parser.ParseFrom(data);

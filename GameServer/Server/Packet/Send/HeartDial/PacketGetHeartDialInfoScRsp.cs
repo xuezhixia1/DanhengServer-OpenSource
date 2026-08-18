@@ -8,6 +8,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.HeartDial;
 
 public class PacketGetHeartDialInfoScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>GetHeartDialInfoScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketGetHeartDialInfoScRsp(PlayerInstance player) : base(CmdIds.GetHeartDialInfoScRsp)
     {
         var proto = new GetHeartDialInfoScRsp

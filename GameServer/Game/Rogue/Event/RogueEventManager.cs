@@ -13,12 +13,18 @@ public class RogueEventManager(PlayerInstance player, BaseRogueInstance rogueIns
     public BaseRogueInstance Rogue { get; set; } = rogueInstance;
     public List<RogueEventInstance> RunningEvent { get; set; } = [];
 
+    /// <summary>
+    /// 处理 <c>NextRoom</c> 事件。
+    /// </summary>
     public async ValueTask OnNextRoom()
     {
         RunningEvent.Clear(); // Clear all running events
         await Player.SendPacket(new PacketSyncRogueCommonDialogueDataScNotify([]));
     }
 
+    /// <summary>
+    /// 添加 <c>Event</c>。
+    /// </summary>
     public async ValueTask AddEvent(RogueEventInstance eventInstance)
     {
         RunningEvent.Add(eventInstance);
@@ -94,32 +100,50 @@ public class RogueEventManager(PlayerInstance player, BaseRogueInstance rogueIns
         await Player.SendPacket(new PacketSyncRogueCommonDialogueDataScNotify(RunningEvent));
     }
 
+    /// <summary>
+    /// 移除 <c>Event</c>。
+    /// </summary>
     public void RemoveEvent(RogueEventInstance eventInstance)
     {
         RunningEvent.Remove(eventInstance);
     }
 
+    /// <summary>
+    /// 完成 <c>Event</c>。
+    /// </summary>
     public async ValueTask FinishEvent(RogueEventInstance eventInstance)
     {
         await eventInstance.Finish();
     }
 
+    /// <summary>
+    /// 使指定 NPC 从当前场景消失。
+    /// </summary>
     public async ValueTask NpcDisappear(RogueEventInstance eventInstance)
     {
         RunningEvent.Remove(eventInstance);
         await Player.SceneInstance!.RemoveEntity(eventInstance.EventEntity);
     }
 
+    /// <summary>
+    /// 查找 <c>Event</c>。
+    /// </summary>
     public RogueEventInstance? FindEvent(int optionId)
     {
         return RunningEvent.FirstOrDefault(eventInstance => eventInstance.Options.Exists(x => x.OptionId == optionId));
     }
 
+    /// <summary>
+    /// 触发 <c>Event</c>。
+    /// </summary>
     public async ValueTask TriggerEvent(RogueEventInstance? eventInstance, int eventId)
     {
         await ValueTask.CompletedTask;
     }
 
+    /// <summary>
+    /// 选择 <c>Option</c>。
+    /// </summary>
     public async ValueTask SelectOption(RogueEventInstance eventInstance, int optionId)
     {
         eventInstance.SelectedOptionId = optionId;

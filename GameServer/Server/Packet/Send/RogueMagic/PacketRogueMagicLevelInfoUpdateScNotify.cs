@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.RogueMagic;
 
 public class PacketRogueMagicLevelInfoUpdateScNotify : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>RogueMagicLevelInfoUpdateScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketRogueMagicLevelInfoUpdateScNotify(RogueMagicInstance instance, List<RogueMagicLevelInstance> levels,
         List<int>? updateRoomIndexList = null) : base(CmdIds.RogueMagicLevelInfoUpdateScNotify)
     {

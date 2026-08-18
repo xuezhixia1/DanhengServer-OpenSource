@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Player;
 
 public class PacketPlayerGetTokenScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>PlayerGetTokenScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketPlayerGetTokenScRsp(Connection connection) : base(CmdIds.PlayerGetTokenScRsp)
     {
         var rsp = new PlayerGetTokenScRsp
@@ -24,6 +27,9 @@ public class PacketPlayerGetTokenScRsp : BasePacket
         SetData(rsp);
     }
 
+    /// <summary>
+    /// 构造 <c>PlayerGetTokenScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketPlayerGetTokenScRsp(uint uid, Retcode ret, BlackInfo? black = null, string msg = "") : base(
         CmdIds.PlayerGetTokenScRsp)
     {

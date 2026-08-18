@@ -6,11 +6,17 @@ namespace EggLink.DanhengServer.WebServer;
 
 public class WebProgram
 {
+    /// <summary>
+    /// 启动服务并完成各模块初始化。
+    /// </summary>
     public static void Main(string[] args, int port, string address)
     {
         BuildWebHost(args, port, address).Start();
     }
 
+    /// <summary>
+    /// 构建 <c>WebHost</c>。
+    /// </summary>
     public static IWebHost BuildWebHost(string[] args, int port, string address)
     {
         var b = WebHost.CreateDefaultBuilder(args)
@@ -36,6 +42,9 @@ public class WebProgram
 
 public class Startup
 {
+    /// <summary>
+    /// 配置 <c>Services</c>。
+    /// </summary>
     public void ConfigureServices(IServiceCollection services)
     {
         services.AddCors(options =>
@@ -52,6 +61,9 @@ public class Startup
         services.AddControllers();
     }
 
+    /// <summary>
+    /// 配置 Web 请求管线、中间件与控制器路由。
+    /// </summary>
     public void Configure(IApplicationBuilder app, IWebHostEnvironment env)
     {
         if (env.IsDevelopment()) app.UseDeveloperExceptionPage();

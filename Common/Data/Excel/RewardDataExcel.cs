@@ -18,16 +18,25 @@ public class RewardDataExcel : ExcelResource
     public int ItemID_6 { get; set; }
     public int Count_6 { get; set; }
 
+    /// <summary>
+    /// 获取当前资源的唯一标识。
+    /// </summary>
     public override int GetId()
     {
         return RewardID;
     }
 
+    /// <summary>
+    /// 在当前资源加载后登记或补充派生数据。
+    /// </summary>
     public override void Loaded()
     {
         GameData.RewardDataData[RewardID] = this;
     }
 
+    /// <summary>
+    /// 获取 <c>Items</c>。
+    /// </summary>
     public List<(int, int)> GetItems()
     {
         var items = new List<(int, int)>();

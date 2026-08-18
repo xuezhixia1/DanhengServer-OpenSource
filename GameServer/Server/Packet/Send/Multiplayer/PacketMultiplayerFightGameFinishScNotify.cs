@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Multiplayer;
 
 public class PacketMultiplayerFightGameFinishScNotify : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>MultiplayerFightGameFinishScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketMultiplayerFightGameFinishScNotify(BaseMultiPlayerGameRoomInstance room) : base(
         CmdIds.MultiplayerFightGameFinishScNotify)
     {

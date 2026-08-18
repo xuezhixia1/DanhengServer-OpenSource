@@ -20,6 +20,9 @@ public class OfferingTypeData
     public int Level { get; set; }
     public List<int> TakenReward { get; set; } = [];
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public OfferingInfo ToProto()
     {
         var totalExp = CurExp + Enumerable.Range(1, Level)

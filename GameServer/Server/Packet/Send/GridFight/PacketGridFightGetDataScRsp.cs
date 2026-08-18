@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.GridFight;
 
 public class PacketGridFightGetDataScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>GridFightGetDataScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketGridFightGetDataScRsp(PlayerInstance player) : base(CmdIds.GridFightGetDataScRsp)
     {
         var proto = new GridFightGetDataScRsp

@@ -9,6 +9,9 @@ namespace EggLink.DanhengServer.GameServer.Game.Mission.FinishType.Handler;
 [MissionFinishType(MissionFinishTypeEnum.MessageSectionFinish)]
 public class MissionHandlerMessageSectionFinish : MissionFinishTypeHandler
 {
+    /// <summary>
+    /// 处理 <c>MissionFinishType</c>。
+    /// </summary>
     public override async ValueTask HandleMissionFinishType(PlayerInstance player, SubMissionInfo info, object? arg)
     {
         var data = player.MessageManager!.GetMessageSectionData(info.ParamInt1);
@@ -18,6 +21,9 @@ public class MissionHandlerMessageSectionFinish : MissionFinishTypeHandler
             await player.MissionManager!.FinishSubMission(info.ID);
     }
 
+    /// <summary>
+    /// 处理 <c>QuestFinishType</c>。
+    /// </summary>
     public override async ValueTask HandleQuestFinishType(PlayerInstance player, QuestDataExcel quest,
         FinishWayExcel excel, object? arg)
     {

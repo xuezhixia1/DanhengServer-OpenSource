@@ -40,6 +40,9 @@ public class EntityMonster(
 
     public List<string> Modifiers { get; set; } = [];
 
+    /// <summary>
+    /// 添加 <c>Modifier</c>。
+    /// </summary>
     public async ValueTask AddModifier(string modifierName)
     {
         if (Modifiers.Contains(modifierName)) return;
@@ -54,6 +57,9 @@ public class EntityMonster(
         Modifiers.Add(modifierName);
     }
 
+    /// <summary>
+    /// 移除 <c>Modifier</c>。
+    /// </summary>
     public async ValueTask RemoveModifier(string modifierName)
     {
         if (!Modifiers.Contains(modifierName)) return;
@@ -68,6 +74,9 @@ public class EntityMonster(
         Modifiers.Remove(modifierName);
     }
 
+    /// <summary>
+    /// 添加 <c>Buff</c>。
+    /// </summary>
     public override async ValueTask AddBuff(SceneBuff buff)
     {
         if (!GameData.MazeBuffData.TryGetValue(buff.BuffId * 10 + buff.BuffLevel, out var buffExcel)) return;
@@ -79,6 +88,9 @@ public class EntityMonster(
         await Scene.Player.SendPacket(new PacketSyncEntityBuffChangeListScNotify(this, buff));
     }
 
+    /// <summary>
+    /// 应用 <c>Buff</c>。
+    /// </summary>
     public override async ValueTask ApplyBuff(BattleInstance instance)
     {
         if (TempBuff != null)
@@ -100,6 +112,9 @@ public class EntityMonster(
         BuffList.Clear();
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public override SceneEntityInfo ToProto()
     {
         var proto = new SceneEntityInfo
@@ -134,6 +149,9 @@ public class EntityMonster(
         return proto;
     }
 
+    /// <summary>
+    /// 移除 <c>Buff</c>。
+    /// </summary>
     public async ValueTask RemoveBuff(int buffId)
     {
         if (!GameData.MazeBuffData.TryGetValue(buffId * 10 + 1, out var buffExcel)) return;
@@ -147,12 +165,18 @@ public class EntityMonster(
         await RemoveModifier(buffExcel.ModifierName);
     }
 
+    /// <summary>
+    /// 获取 <c>StageId</c>。
+    /// </summary>
     public int GetStageId()
     {
         if (CustomStageId > 0) return CustomStageId;
         return Info.EventID;
     }
 
+    /// <summary>
+    /// 处理当前怪物被击败后的状态更新。
+    /// </summary>
     public async ValueTask<List<ItemData>> Kill(bool sendPacket = true)
     {
         IsAlive = false;

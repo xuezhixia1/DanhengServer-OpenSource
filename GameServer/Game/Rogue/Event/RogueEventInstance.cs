@@ -9,6 +9,9 @@ namespace EggLink.DanhengServer.GameServer.Game.Rogue.Event;
 
 public class RogueEventInstance(int eventId, RogueNpc npc, List<RogueEventOption> optionIds, int uniqueId)
 {
+    /// <summary>
+    /// 初始化 <c>RogueEventInstance</c> 实例。
+    /// </summary>
     public RogueEventInstance(RogueDialogueEventConfig conf, RogueNpc npc, int uniqueId) : this((int)conf.NpcId, npc, [],
         uniqueId) // check in RogueInstance.cs
     {
@@ -47,12 +50,18 @@ public class RogueEventInstance(int eventId, RogueNpc npc, List<RogueEventOption
 
     #endregion
 
+    /// <summary>
+    /// 完成当前流程并更新相关状态。
+    /// </summary>
     public async ValueTask Finish()
     {
         Finished = true;
         await EventEntity.FinishDialogue();
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public RogueCommonDialogueDataInfo ToProto()
     {
         var proto = new RogueCommonDialogueDataInfo
@@ -66,6 +75,9 @@ public class RogueEventInstance(int eventId, RogueNpc npc, List<RogueEventOption
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>DialogueInfo</c>。
+    /// </summary>
     public RogueCommonDialogueInfo ToDialogueInfo()
     {
         var proto = new RogueCommonDialogueInfo
@@ -91,6 +103,9 @@ public class RogueEventOption(RogueEventInstance eventInstance)
     public bool? OverrideSelected { get; set; } = null;
     public List<RogueEventResultInfo> Results { get; set; } = [];
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public RogueCommonDialogueOptionInfo ToProto()
     {
         return new RogueCommonDialogueOptionInfo
@@ -112,6 +127,9 @@ public class RogueEventResultInfo
 {
     public int BattleEventId { get; set; }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public RogueCommonDialogueOptionResultInfo ToProto()
     {
         return new RogueCommonDialogueOptionResultInfo

@@ -11,6 +11,9 @@ public class LobbyPlayerInstance(PlayerInstance player, LobbyCharacterType chara
     public LobbyCharacterStatus CharacterStatus { get; set; } = LobbyCharacterStatus.Idle;
     public LobbyRoomInstance LobbyRoom { get; set; } = lobby;
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public LobbyBasicInfo ToProto()
     {
         return new LobbyBasicInfo

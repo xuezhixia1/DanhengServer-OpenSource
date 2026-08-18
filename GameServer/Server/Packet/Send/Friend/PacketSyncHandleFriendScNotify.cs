@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Friend;
 
 public class PacketSyncHandleFriendScNotify : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>SyncHandleFriendScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketSyncHandleFriendScNotify(uint uid, bool isAccept, PlayerData playerData) : base(
         CmdIds.SyncHandleFriendScNotify)
     {

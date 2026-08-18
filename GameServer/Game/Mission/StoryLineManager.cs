@@ -15,6 +15,9 @@ public class StoryLineManager(PlayerInstance player) : BasePlayerManager(player)
     public StoryLineData StoryLineData { get; set; } =
         DatabaseHelper.Instance!.GetInstanceOrCreateNew<StoryLineData>(player.Uid);
 
+    /// <summary>
+    /// 检查 <c>IfEnterStoryLine</c> 是否满足要求。
+    /// </summary>
     public async ValueTask CheckIfEnterStoryLine()
     {
         if (StoryLineData.CurStoryLineId != 0) return;
@@ -27,6 +30,9 @@ public class StoryLineManager(PlayerInstance player) : BasePlayerManager(player)
             }
     }
 
+    /// <summary>
+    /// 初始化 <c>StoryLine</c>。
+    /// </summary>
     public async ValueTask InitStoryLine(int storyLineId, int entryId = 0, int anchorGroupId = 0, int anchorId = 0)
     {
         if (StoryLineData.CurStoryLineId != 0) await FinishStoryLine(entryId, anchorGroupId, anchorId, false);
@@ -80,6 +86,9 @@ public class StoryLineManager(PlayerInstance player) : BasePlayerManager(player)
         StoryLineData.RunningStoryLines[storyExcel.StoryLineID] = record;
     }
 
+    /// <summary>
+    /// 进入 <c>StoryLine</c>。
+    /// </summary>
     public async ValueTask EnterStoryLine(int storyLineId, bool tp = true)
     {
         if (StoryLineData.CurStoryLineId == storyLineId) return; // already in this story line
@@ -120,6 +129,9 @@ public class StoryLineManager(PlayerInstance player) : BasePlayerManager(player)
             new PacketChangeStoryLineFinishScNotify(StoryLineData.CurStoryLineId, ChangeStoryLineAction.Client));
     }
 
+    /// <summary>
+    /// 离开 <c>StoryLine</c>。
+    /// </summary>
     public async ValueTask LeaveStoryLine(bool tp)
     {
         if (StoryLineData.CurStoryLineId == 0) return;
@@ -163,6 +175,9 @@ public class StoryLineManager(PlayerInstance player) : BasePlayerManager(player)
         await Player.SendPacket(new PacketChangeStoryLineFinishScNotify(0, ChangeStoryLineAction.None));
     }
 
+    /// <summary>
+    /// 检查 <c>IfFinishStoryLine</c> 是否满足要求。
+    /// </summary>
     public async ValueTask
         CheckIfFinishStoryLine() // seems like a story line end with another ChangeStoryLine finish action that Params[0] = 0
     {
@@ -174,6 +189,9 @@ public class StoryLineManager(PlayerInstance player) : BasePlayerManager(player)
             await FinishStoryLine();
     }
 
+    /// <summary>
+    /// 完成 <c>StoryLine</c>。
+    /// </summary>
     public async ValueTask FinishStoryLine(int entryId = 0, int anchorGroupId = 0, int anchorId = 0, bool tp = true)
     {
         if (StoryLineData.CurStoryLineId == 0) return;
@@ -218,6 +236,9 @@ public class StoryLineManager(PlayerInstance player) : BasePlayerManager(player)
         }
     }
 
+    /// <summary>
+    /// 处理 <c>Login</c> 事件。
+    /// </summary>
     public async ValueTask OnLogin()
     {
         await Player.SendPacket(new PacketStoryLineInfoScNotify(Player));

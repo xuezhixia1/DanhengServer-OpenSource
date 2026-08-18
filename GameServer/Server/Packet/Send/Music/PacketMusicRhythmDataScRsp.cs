@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Music;
 
 public class PacketMusicRhythmDataScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>MusicRhythmDataScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketMusicRhythmDataScRsp() : base(CmdIds.MusicRhythmDataScRsp)
     {
         var proto = new MusicRhythmDataScRsp

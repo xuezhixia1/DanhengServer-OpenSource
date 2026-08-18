@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Raid;
 
 public class PacketGetSaveRaidScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>GetSaveRaidScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketGetSaveRaidScRsp(PlayerInstance player, int raidId, int worldLevel) : base(CmdIds.GetSaveRaidScRsp)
     {
         var proto = new GetSaveRaidScRsp();

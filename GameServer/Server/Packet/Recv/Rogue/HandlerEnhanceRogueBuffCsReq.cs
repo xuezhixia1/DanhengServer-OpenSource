@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Rogue;
 [Opcode(CmdIds.EnhanceRogueBuffCsReq)]
 public class HandlerEnhanceRogueBuffCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>EnhanceRogueBuffCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = EnhanceRogueBuffCsReq.Parser.ParseFrom(data);

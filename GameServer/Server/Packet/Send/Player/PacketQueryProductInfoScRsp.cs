@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Player;
 
 public class PacketQueryProductInfoScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>QueryProductInfoScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketQueryProductInfoScRsp() : base(CmdIds.QueryProductInfoScRsp)
     {
         var proto = new QueryProductInfoScRsp

@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.ChessRogue;
 
 public class PacketChessRogueStartScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>ChessRogueStartScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketChessRogueStartScRsp(PlayerInstance player) : base(CmdIds.ChessRogueStartScRsp)
     {
         var proto = new ChessRogueStartScRsp

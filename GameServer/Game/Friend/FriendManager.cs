@@ -17,6 +17,9 @@ public class FriendManager(PlayerInstance player) : BasePlayerManager(player)
     public FriendData FriendData { get; set; } =
         DatabaseHelper.Instance!.GetInstanceOrCreateNew<FriendData>(player.Uid);
 
+    /// <summary>
+    /// 添加 <c>Friend</c>。
+    /// </summary>
     public async ValueTask<Retcode> AddFriend(int targetUid)
     {
         if (targetUid == Player.Uid) return Retcode.RetSucc; // Cannot add self
@@ -40,6 +43,9 @@ public class FriendManager(PlayerInstance player) : BasePlayerManager(player)
         return Retcode.RetSucc;
     }
 
+    /// <summary>
+    /// 确认 <c>AddFriend</c>。
+    /// </summary>
     public async ValueTask<PlayerData?> ConfirmAddFriend(int targetUid)
     {
         if (targetUid == Player.Uid) return null; // Cannot add self
@@ -65,6 +71,9 @@ public class FriendManager(PlayerInstance player) : BasePlayerManager(player)
         return targetData;
     }
 
+    /// <summary>
+    /// 拒绝 <c>AddFriend</c>。
+    /// </summary>
     public async ValueTask RefuseAddFriend(int targetUid)
     {
         var target = DatabaseHelper.Instance!.GetInstance<FriendData>(targetUid);
@@ -80,6 +89,9 @@ public class FriendManager(PlayerInstance player) : BasePlayerManager(player)
         DatabaseHelper.ToSaveUidList.Add(targetUid);
     }
 
+    /// <summary>
+    /// 添加 <c>BlackList</c>。
+    /// </summary>
     public async ValueTask<PlayerData?> AddBlackList(int targetUid)
     {
         var blackInfo = GetFriendPlayerData([targetUid]).First();
@@ -99,6 +111,9 @@ public class FriendManager(PlayerInstance player) : BasePlayerManager(player)
         return blackInfo;
     }
 
+    /// <summary>
+    /// 移除 <c>BlackList</c>。
+    /// </summary>
     public void RemoveBlackList(int targetUid)
     {
         var target = DatabaseHelper.Instance!.GetInstance<FriendData>(targetUid);
@@ -106,6 +121,9 @@ public class FriendManager(PlayerInstance player) : BasePlayerManager(player)
         FriendData.BlackList.Remove(targetUid);
     }
 
+    /// <summary>
+    /// 移除 <c>Friend</c>。
+    /// </summary>
     public async ValueTask<int?> RemoveFriend(int targetUid)
     {
         var target = DatabaseHelper.Instance!.GetInstance<FriendData>(targetUid);
@@ -122,6 +140,9 @@ public class FriendManager(PlayerInstance player) : BasePlayerManager(player)
         return targetUid;
     }
 
+    /// <summary>
+    /// 发送 <c>Message</c>。
+    /// </summary>
     public async ValueTask SendMessage(int sendUid, int recvUid, string? message = null, int? extraId = null)
     {
         var data = new FriendChatData
@@ -179,6 +200,9 @@ public class FriendManager(PlayerInstance player) : BasePlayerManager(player)
         }
     }
 
+    /// <summary>
+    /// 发送 <c>InviteMessage</c>。
+    /// </summary>
     public async ValueTask SendInviteMessage(int sendUid, int recvUid, LobbyInviteInfo info)
     {
         var proto = new PacketRevcMsgScNotify((uint)recvUid, (uint)sendUid, info);
@@ -189,6 +213,9 @@ public class FriendManager(PlayerInstance player) : BasePlayerManager(player)
         if (recvPlayer != null) await recvPlayer.FriendManager!.ReceiveInviteMessage(sendUid, recvUid, info);
     }
 
+    /// <summary>
+    /// 接收 <c>Message</c>。
+    /// </summary>
     public async ValueTask ReceiveMessage(int sendUid, int recvUid, string? message = null, int? extraId = null)
     {
         var data = new FriendChatData
@@ -217,6 +244,9 @@ public class FriendManager(PlayerInstance player) : BasePlayerManager(player)
         await Player.SendPacket(proto);
     }
 
+    /// <summary>
+    /// 接收 <c>InviteMessage</c>。
+    /// </summary>
     public async ValueTask ReceiveInviteMessage(int sendUid, int recvUid, LobbyInviteInfo info)
     {
         var proto = new PacketRevcMsgScNotify((uint)recvUid, (uint)sendUid, info);
@@ -224,6 +254,9 @@ public class FriendManager(PlayerInstance player) : BasePlayerManager(player)
         await Player.SendPacket(proto);
     }
 
+    /// <summary>
+    /// 获取 <c>FriendDetailData</c>。
+    /// </summary>
     public FriendDetailData? GetFriendDetailData(int uid)
     {
         if (uid == ConfigManager.Config.ServerOption.ServerProfile.Uid)
@@ -234,6 +267,9 @@ public class FriendManager(PlayerInstance player) : BasePlayerManager(player)
         return friend;
     }
 
+    /// <summary>
+    /// 获取 <c>HistoryInfo</c>。
+    /// </summary>
     public List<ChatMessageData> GetHistoryInfo(int uid)
     {
         if (!FriendData.ChatHistory.TryGetValue(uid, out var history)) return [];
@@ -255,6 +291,9 @@ public class FriendManager(PlayerInstance player) : BasePlayerManager(player)
         return info;
     }
 
+    /// <summary>
+    /// 获取 <c>FriendPlayerData</c>。
+    /// </summary>
     public List<PlayerData> GetFriendPlayerData(List<int>? uids = null)
     {
         var list = new List<PlayerData>();
@@ -282,6 +321,9 @@ public class FriendManager(PlayerInstance player) : BasePlayerManager(player)
         return list;
     }
 
+    /// <summary>
+    /// 获取 <c>BlackList</c>。
+    /// </summary>
     public List<PlayerData> GetBlackList()
     {
         List<PlayerData> list = [];
@@ -296,6 +338,9 @@ public class FriendManager(PlayerInstance player) : BasePlayerManager(player)
         return list;
     }
 
+    /// <summary>
+    /// 获取 <c>SendApplyList</c>。
+    /// </summary>
     public List<PlayerData> GetSendApplyList()
     {
         List<PlayerData> list = [];
@@ -310,6 +355,9 @@ public class FriendManager(PlayerInstance player) : BasePlayerManager(player)
         return list;
     }
 
+    /// <summary>
+    /// 获取 <c>ReceiveApplyList</c>。
+    /// </summary>
     public List<PlayerData> GetReceiveApplyList()
     {
         List<PlayerData> list = [];
@@ -324,6 +372,9 @@ public class FriendManager(PlayerInstance player) : BasePlayerManager(player)
         return list;
     }
 
+    /// <summary>
+    /// 获取 <c>RandomFriend</c>。
+    /// </summary>
     public List<PlayerData> GetRandomFriend()
     {
         var list = new List<PlayerData>();
@@ -341,18 +392,27 @@ public class FriendManager(PlayerInstance player) : BasePlayerManager(player)
         return list.Take(20).ToList();
     }
 
+    /// <summary>
+    /// 设置 <c>FriendName</c> 备注。
+    /// </summary>
     public void RemarkFriendName(int uid, string remarkName)
     {
         if (!FriendData.FriendDetailList.TryGetValue(uid, out var friend)) return;
         friend.RemarkName = remarkName;
     }
 
+    /// <summary>
+    /// 标记 <c>Friend</c>。
+    /// </summary>
     public void MarkFriend(int uid, bool isMark)
     {
         if (!FriendData.FriendDetailList.TryGetValue(uid, out var friend)) return;
         friend.IsMark = isMark;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public GetFriendListInfoScRsp ToProto()
     {
         var proto = new GetFriendListInfoScRsp();
@@ -383,6 +443,9 @@ public class FriendManager(PlayerInstance player) : BasePlayerManager(player)
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>ApplyListProto</c>。
+    /// </summary>
     public GetFriendApplyListInfoScRsp ToApplyListProto()
     {
         GetFriendApplyListInfoScRsp proto = new();

@@ -13,11 +13,17 @@ public class RogueMiracleExcel : ExcelResource
 
     [JsonIgnore] public string? Name { get; set; }
 
+    /// <summary>
+    /// 获取当前资源的唯一标识。
+    /// </summary>
     public override int GetId()
     {
         return MiracleID;
     }
 
+    /// <summary>
+    /// 在全部同类资源加载完成后执行收尾处理。
+    /// </summary>
     public override void AfterAllDone()
     {
         if (MiracleDisplayID != 0)

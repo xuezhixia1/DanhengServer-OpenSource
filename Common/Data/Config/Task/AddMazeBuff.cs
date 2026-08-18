@@ -13,6 +13,9 @@ public class AddMazeBuff : TaskConfigInfo
     public DynamicFloat Level { get; set; } = new();
     public Dictionary<string, DynamicFloat> DynamicValues { get; set; } = [];
 
+    /// <summary>
+    /// 加载 <c>FromJsonObject</c> 数据。
+    /// </summary>
     public new static TaskConfigInfo LoadFromJsonObject(JObject obj)
     {
         var info = new AddMazeBuff

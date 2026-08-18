@@ -19,6 +19,9 @@ public partial class PlayerInstance
 {
     #region Scene Actions
 
+    /// <summary>
+    /// 处理 <c>Move</c> 事件。
+    /// </summary>
     public async ValueTask OnMove()
     {
         if (SceneInstance != null)
@@ -33,6 +36,9 @@ public partial class PlayerInstance
         }
     }
 
+    /// <summary>
+    /// 处理玩家与场景物件的交互。
+    /// </summary>
     public async ValueTask<EntityProp?> InteractProp(int propEntityId, int interactId)
     {
         if (SceneInstance == null) return null;
@@ -216,6 +222,9 @@ public partial class PlayerInstance
         return prop;
     }
 
+    /// <summary>
+    /// 设置 <c>PropTimeline</c>。
+    /// </summary>
     public async ValueTask SetPropTimeline(int propEntityId, PropTimelineInfo info)
     {
         if (SceneInstance == null) return;
@@ -248,6 +257,9 @@ public partial class PlayerInstance
         await MissionManager!.HandleFinishType(MissionFinishTypeEnum.TimeLineSetStateCnt);
     }
 
+    /// <summary>
+    /// 获取 <c>ScenePropTimelineData</c>。
+    /// </summary>
     public ScenePropTimelineData? GetScenePropTimelineData(int floorId, int groupId, int propId)
     {
         SceneData!.PropTimelineData.TryGetValue(floorId, out var floorData);
@@ -258,6 +270,9 @@ public partial class PlayerInstance
         return data;
     }
 
+    /// <summary>
+    /// 进入 <c>Scene</c>。
+    /// </summary>
     public async ValueTask<bool> EnterScene(int entryId, int teleportId, bool sendPacket, int storyLineId = 0,
         bool mapTp = false)
     {
@@ -307,6 +322,9 @@ public partial class PlayerInstance
                beforeStoryLineId != storyLineId; // return true if entryId changed or story line changed
     }
 
+    /// <summary>
+    /// 进入 <c>SceneByEntranceId</c>。
+    /// </summary>
     public async ValueTask EnterSceneByEntranceId(int entranceId, int anchorGroupId, int anchorId, bool sendPacket)
     {
         GameData.MapEntranceData.TryGetValue(entranceId, out var entrance);
@@ -329,18 +347,27 @@ public partial class PlayerInstance
             anchor.ToRotationProto(), sendPacket);
     }
 
+    /// <summary>
+    /// 移动到或迁移 <c>To</c>。
+    /// </summary>
     public async ValueTask MoveTo(Position position)
     {
         Data.Pos = position;
         await SendPacket(new PacketSceneEntityMoveScNotify(this));
     }
 
+    /// <summary>
+    /// 移动到或迁移 <c>To</c>。
+    /// </summary>
     public void MoveTo(EntityMotion motion)
     {
         Data.Pos = motion.Motion.Pos.ToPosition();
         Data.Rot = motion.Motion.Rot.ToPosition();
     }
 
+    /// <summary>
+    /// 移动到或迁移 <c>To</c>。
+    /// </summary>
     public async ValueTask MoveTo(Position pos, Position rot)
     {
         Data.Pos = pos;
@@ -348,6 +375,9 @@ public partial class PlayerInstance
         await SendPacket(new PacketSceneEntityMoveScNotify(this));
     }
 
+    /// <summary>
+    /// 加载 <c>Scene</c> 数据。
+    /// </summary>
     public async ValueTask LoadScene(int planeId, int floorId, int entryId, Position pos, Position rot, bool sendPacket,
         bool mapTp = false)
     {
@@ -414,6 +444,9 @@ public partial class PlayerInstance
         }
     }
 
+    /// <summary>
+    /// 获取 <c>ScenePropData</c>。
+    /// </summary>
     public ScenePropData? GetScenePropData(int floorId, int groupId, int propId)
     {
         if (SceneData != null)
@@ -427,6 +460,9 @@ public partial class PlayerInstance
         return null;
     }
 
+    /// <summary>
+    /// 设置 <c>ScenePropData</c>。
+    /// </summary>
     public void SetScenePropData(int floorId, int groupId, int propId, PropStateEnum state)
     {
         if (SceneData != null)
@@ -460,6 +496,9 @@ public partial class PlayerInstance
         }
     }
 
+    /// <summary>
+    /// 进入 <c>Section</c>。
+    /// </summary>
     public void EnterSection(int sectionId)
     {
         if (SceneInstance != null)
@@ -477,6 +516,9 @@ public partial class PlayerInstance
         }
     }
 
+    /// <summary>
+    /// 设置 <c>CustomSaveData</c>。
+    /// </summary>
     public void SetCustomSaveData(int entryId, int groupId, string data)
     {
         if (SceneData != null)
@@ -491,6 +533,9 @@ public partial class PlayerInstance
         }
     }
 
+    /// <summary>
+    /// 强制结束玩家当前的战斗。
+    /// </summary>
     public async ValueTask ForceQuitBattle()
     {
         if (BattleInstance != null)

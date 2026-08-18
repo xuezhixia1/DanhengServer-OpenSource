@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Recommend;
 [Opcode(CmdIds.GetBigDataRecommendCsReq)]
 public class HandlerGetBigDataRecommendCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>GetBigDataRecommendCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = GetBigDataRecommendCsReq.Parser.ParseFrom(data);

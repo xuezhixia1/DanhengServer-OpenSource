@@ -11,16 +11,25 @@ public class MT19937
     private readonly ulong[] mt = new ulong[N];
     private int mti = N + 1;
 
+    /// <summary>
+    /// 初始化 <c>MT19937</c> 实例。
+    /// </summary>
     public MT19937()
     {
         Seed(5489UL); // MT19937 default seed
     }
 
+    /// <summary>
+    /// 初始化 <c>MT19937</c> 实例。
+    /// </summary>
     public MT19937(ulong seed)
     {
         Seed(seed);
     }
 
+    /// <summary>
+    /// 使用指定种子初始化随机数生成器。
+    /// </summary>
     public void Seed(ulong seed)
     {
         mt[0] = seed;
@@ -28,6 +37,9 @@ public class MT19937
             mt[mti] = 6364136223846793005UL * (mt[mti - 1] ^ (mt[mti - 1] >> 62)) + (ulong)mti;
     }
 
+    /// <summary>
+    /// 生成下一个无符号 64 位随机数。
+    /// </summary>
     public ulong NextUInt64()
     {
         ulong x;
@@ -66,6 +78,9 @@ public class MT19937
         return x;
     }
 
+    /// <summary>
+    /// 生成下一个非负 63 位随机整数。
+    /// </summary>
     public long NextInt63()
     {
         return (long)(NextUInt64() & 0x7FFFFFFFFFFFFFFFUL);

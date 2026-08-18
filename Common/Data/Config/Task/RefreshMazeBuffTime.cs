@@ -8,6 +8,9 @@ public class RefreshMazeBuffTime : TaskConfigInfo
     public int ID { get; set; }
     public DynamicFloat LifeTime { get; set; } = new();
 
+    /// <summary>
+    /// 加载 <c>FromJsonObject</c> 数据。
+    /// </summary>
     public new static TaskConfigInfo LoadFromJsonObject(JObject obj)
     {
         var info = new RefreshMazeBuffTime

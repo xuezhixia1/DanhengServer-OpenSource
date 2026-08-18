@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.RogueCommon;
 
 public class PacketRogueWorkbenchGetInfoScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>RogueWorkbenchGetInfoScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketRogueWorkbenchGetInfoScRsp(Retcode ret, RogueWorkbenchProp? prop) : base(
         CmdIds.RogueWorkbenchGetInfoScRsp)
     {

@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.RogueCommon;
 
 public class PacketSyncRogueCommonActionResultScNotify : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>SyncRogueCommonActionResultScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketSyncRogueCommonActionResultScNotify(RogueSubModeEnum rogueSubmode, RogueCommonActionResult result,
         RogueCommonActionResultDisplayType displayType = RogueCommonActionResultDisplayType.None) : base(
         CmdIds.SyncRogueCommonActionResultScNotify)
@@ -21,6 +24,9 @@ public class PacketSyncRogueCommonActionResultScNotify : BasePacket
         SetData(proto);
     }
 
+    /// <summary>
+    /// 构造 <c>SyncRogueCommonActionResultScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketSyncRogueCommonActionResultScNotify(RogueSubModeEnum rogueSubmode,
         List<RogueCommonActionResult> results,
         RogueCommonActionResultDisplayType displayType = RogueCommonActionResultDisplayType.None) : base(

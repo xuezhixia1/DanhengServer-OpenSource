@@ -8,6 +8,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.HeartDial;
 [Opcode(CmdIds.ChangeScriptEmotionCsReq)]
 public class HandlerChangeScriptEmotionCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>ChangeScriptEmotionCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = ChangeScriptEmotionCsReq.Parser.ParseFrom(data);

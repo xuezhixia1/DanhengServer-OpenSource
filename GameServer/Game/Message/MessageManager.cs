@@ -16,6 +16,9 @@ public class MessageManager(PlayerInstance player) : BasePlayerManager(player)
 
     #region Get
 
+    /// <summary>
+    /// 获取 <c>MessageSectionData</c>。
+    /// </summary>
     public MessageSectionData? GetMessageSectionData(int sectionId)
     {
         GameData.MessageSectionConfigData.TryGetValue(sectionId, out var sectionConfig);
@@ -25,6 +28,9 @@ public class MessageManager(PlayerInstance player) : BasePlayerManager(player)
         return group.Sections.FirstOrDefault(m => m.SectionId == sectionId);
     }
 
+    /// <summary>
+    /// 获取 <c>MessageGroup</c>。
+    /// </summary>
     public List<MessageGroup> GetMessageGroup(int contactId)
     {
         GameData.MessageContactsConfigData.TryGetValue(contactId, out var contactConfig);
@@ -74,6 +80,9 @@ public class MessageManager(PlayerInstance player) : BasePlayerManager(player)
 
     #region Action
 
+    /// <summary>
+    /// 添加 <c>MessageSection</c>。
+    /// </summary>
     public async ValueTask AddMessageSection(int sectionId)
     {
         GameData.MessageSectionConfigData.TryGetValue(sectionId, out var sectionConfig);
@@ -87,6 +96,9 @@ public class MessageManager(PlayerInstance player) : BasePlayerManager(player)
         foreach (var item in sectionConfig.StartMessageItemIDList) await AddMessageItem(item);
     }
 
+    /// <summary>
+    /// 添加 <c>MessageItem</c>。
+    /// </summary>
     public async ValueTask AddMessageItem(int itemId, bool sendPacket = true)
     {
         GameData.MessageItemConfigData.TryGetValue(itemId, out var itemConfig);
@@ -140,6 +152,9 @@ public class MessageManager(PlayerInstance player) : BasePlayerManager(player)
         }
     }
 
+    /// <summary>
+    /// 完成 <c>Section</c>。
+    /// </summary>
     public async ValueTask FinishSection(int sectionId, bool sendPacket = true)
     {
         GameData.MessageSectionConfigData.TryGetValue(sectionId, out var sectionConfig);
@@ -164,6 +179,9 @@ public class MessageManager(PlayerInstance player) : BasePlayerManager(player)
         await Player.MissionManager!.HandleFinishType(MissionFinishTypeEnum.MessageSectionFinish);
     }
 
+    /// <summary>
+    /// 完成 <c>MessageItem</c>。
+    /// </summary>
     public async ValueTask FinishMessageItem(int itemId, bool sendPacket = true)
     {
         GameData.MessageItemConfigData.TryGetValue(itemId, out var itemConfig);

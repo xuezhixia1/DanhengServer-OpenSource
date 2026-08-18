@@ -13,6 +13,9 @@ namespace EggLink.DanhengServer.GameServer.Game.Raid;
 
 public class RaidManager : BasePlayerManager
 {
+    /// <summary>
+    /// 初始化 <c>RaidManager</c> 实例。
+    /// </summary>
     public RaidManager(PlayerInstance player) : base(player)
     {
         RaidData = DatabaseHelper.Instance!.GetInstanceOrCreateNew<RaidData>(player.Uid);
@@ -22,6 +25,9 @@ public class RaidManager : BasePlayerManager
 
     #region Information
 
+    /// <summary>
+    /// 获取 <c>RaidStatus</c>。
+    /// </summary>
     public RaidStatus GetRaidStatus(int raidId, int worldLevel = 0)
     {
         if (!RaidData.RaidRecordDatas.TryGetValue(raidId, out var dict)) return RaidStatus.None;
@@ -33,6 +39,9 @@ public class RaidManager : BasePlayerManager
 
     #region Player Handler
 
+    /// <summary>
+    /// 处理 <c>Login</c> 事件。
+    /// </summary>
     public async ValueTask OnLogin()
     {
         // try resume
@@ -61,6 +70,9 @@ public class RaidManager : BasePlayerManager
 
     #region Player Action
 
+    /// <summary>
+    /// 进入 <c>Raid</c>。
+    /// </summary>
     public async ValueTask<RaidRecord?> EnterRaid(int raidId, int worldLevel, List<int>? avatarList = null,
         bool enterSaved = false)
     {
@@ -181,6 +193,9 @@ public class RaidManager : BasePlayerManager
         return record;
     }
 
+    /// <summary>
+    /// 检查 <c>IfLeaveRaid</c> 是否满足要求。
+    /// </summary>
     public async ValueTask CheckIfLeaveRaid()
     {
         if (RaidData.CurRaidId == 0) return;
@@ -202,6 +217,9 @@ public class RaidManager : BasePlayerManager
         }
     }
 
+    /// <summary>
+    /// 完成 <c>Raid</c>。
+    /// </summary>
     public async ValueTask FinishRaid()
     {
         if (RaidData.CurRaidId == 0) return;
@@ -215,6 +233,9 @@ public class RaidManager : BasePlayerManager
         await Player.SendPacket(new PacketRaidInfoNotify(record));
     }
 
+    /// <summary>
+    /// 离开 <c>Raid</c>。
+    /// </summary>
     public async ValueTask LeaveRaid(bool save)
     {
         if (RaidData.CurRaidId == 0) return;
@@ -264,6 +285,9 @@ public class RaidManager : BasePlayerManager
         RaidData.CurRaidWorldLevel = 0;
     }
 
+    /// <summary>
+    /// 清空 <c>Raid</c>。
+    /// </summary>
     public async ValueTask ClearRaid(int raidId, int worldLevel)
     {
         if (!RaidData.RaidRecordDatas.TryGetValue(raidId, out var dict)) return;

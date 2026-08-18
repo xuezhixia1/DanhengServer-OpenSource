@@ -11,6 +11,9 @@ public class RogueMagicManager(PlayerInstance player) : BasePlayerManager(player
     public RogueMagicInstance? RogueMagicInstance { get; set; }
 
 
+    /// <summary>
+    /// 启动 <c>RogueMagic</c>。
+    /// </summary>
     public async ValueTask<(Retcode, RogueMagicInstance?)> StartRogueMagic(List<int> avatars, int area, int styleType,
         List<int> difficulty)
     {
@@ -43,6 +46,9 @@ public class RogueMagicManager(PlayerInstance player) : BasePlayerManager(player
 
     #region Serialization
 
+    /// <summary>
+    /// 将当前对象转换为 <c>GetInfo</c>。
+    /// </summary>
     public RogueMagicGetInfo ToGetInfo()
     {
         var proto = new RogueMagicGetInfo
@@ -57,6 +63,9 @@ public class RogueMagicManager(PlayerInstance player) : BasePlayerManager(player
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>StoryInfo</c>。
+    /// </summary>
     public RogueMagicStoryInfo ToStoryInfo()
     {
         var proto = new RogueMagicStoryInfo
@@ -67,6 +76,9 @@ public class RogueMagicManager(PlayerInstance player) : BasePlayerManager(player
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>TalentInfo</c>。
+    /// </summary>
     public RogueMagicTalentInfo ToTalentInfo()
     {
         var proto = new RogueMagicTalentInfo
@@ -87,6 +99,9 @@ public class RogueMagicManager(PlayerInstance player) : BasePlayerManager(player
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>AreaInfoList</c>。
+    /// </summary>
     public List<RogueMagicAreaInfo> ToAreaInfoList()
     {
         return (from area in GameData.RogueMagicAreaData.Values
@@ -94,6 +109,9 @@ public class RogueMagicManager(PlayerInstance player) : BasePlayerManager(player
                 { AreaId = (uint)area.AreaID, Completed = true, IsUnlocked = true, IsTakenReward = true }).ToList();
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>DifficultyInfoList</c>。
+    /// </summary>
     public List<RogueMagicDifficultyInfo> ToDifficultyInfoList()
     {
         return (from difficulty in GameData.RogueMagicDifficultyCompData.Values

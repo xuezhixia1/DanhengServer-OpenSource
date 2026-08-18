@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Scene;
 
 public class PacketGetEnteredSceneScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>GetEnteredSceneScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketGetEnteredSceneScRsp() : base(CmdIds.GetEnteredSceneScRsp)
     {
         var proto = new GetEnteredSceneScRsp();

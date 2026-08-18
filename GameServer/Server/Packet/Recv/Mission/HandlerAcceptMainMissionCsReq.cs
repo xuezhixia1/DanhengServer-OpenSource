@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Mission;
 [Opcode(CmdIds.AcceptMainMissionCsReq)]
 public class HandlerAcceptMainMissionCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>AcceptMainMissionCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = AcceptMainMissionCsReq.Parser.ParseFrom(data);

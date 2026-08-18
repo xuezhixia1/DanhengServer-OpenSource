@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.RechargeGift;
 
 public class PacketGetRechargeGiftInfoScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>GetRechargeGiftInfoScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketGetRechargeGiftInfoScRsp() : base(CmdIds.GetRechargeGiftInfoScRsp)
     {
         var proto = new GetRechargeGiftInfoScRsp

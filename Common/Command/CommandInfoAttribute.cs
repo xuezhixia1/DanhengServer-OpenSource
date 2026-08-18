@@ -9,6 +9,9 @@ public class CommandInfoAttribute(
     string permission = "")
     : Attribute
 {
+    /// <summary>
+    /// 初始化 <c>CommandInfoAttribute</c> 实例。
+    /// </summary>
     public CommandInfoAttribute(string name, string description, string usage, string[] alias, string keyword = "",
         string permission = "") : this(name, description, usage, keyword, permission)
     {
@@ -26,6 +29,9 @@ public class CommandInfoAttribute(
 [AttributeUsage(AttributeTargets.Method)]
 public class CommandMethodAttribute(CommandCondition conditions) : Attribute
 {
+    /// <summary>
+    /// 初始化 <c>CommandMethodAttribute</c> 实例。
+    /// </summary>
     public CommandMethodAttribute(string condition) : this(new CommandCondition())
     {
         var index = 0;

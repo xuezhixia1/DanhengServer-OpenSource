@@ -2,10 +2,16 @@ namespace EggLink.DanhengServer.WebServer.Objects;
 
 public class NewLoginResJson
 {
+    /// <summary>
+    /// 初始化 <c>NewLoginResJson</c> 实例。
+    /// </summary>
     public NewLoginResJson()
     {
     }
 
+    /// <summary>
+    /// 初始化 <c>NewLoginResJson</c> 实例。
+    /// </summary>
     public NewLoginResJson(string aid, string email, string token)
     {
         data = new VerifyData(aid, email, token);
@@ -17,6 +23,9 @@ public class NewLoginResJson
 
     public class VerifyData
     {
+        /// <summary>
+        /// 初始化 <c>VerifyData</c> 实例。
+        /// </summary>
         public VerifyData(string aid, string email, string token)
         {
             user_info.aid = aid;

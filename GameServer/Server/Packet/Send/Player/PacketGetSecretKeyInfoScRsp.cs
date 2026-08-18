@@ -5,6 +5,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Player;
 
 public class PacketGetSecretKeyInfoScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>GetSecretKeyInfoScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketGetSecretKeyInfoScRsp() : base(CmdIds.GetSecretKeyInfoScRsp)
     {
         var proto = new GetSecretKeyInfoScRsp();

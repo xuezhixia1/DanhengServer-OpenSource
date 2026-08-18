@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Mail;
 
 public class PacketGetMailScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>GetMailScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketGetMailScRsp(PlayerInstance player) : base(CmdIds.GetMailScRsp)
     {
         var list = player.MailManager!.ToMailProto();

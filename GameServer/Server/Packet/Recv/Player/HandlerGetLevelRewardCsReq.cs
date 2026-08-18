@@ -8,6 +8,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Player;
 [Opcode(CmdIds.GetLevelRewardCsReq)]
 public class HandlerGetLevelRewardCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>GetLevelRewardCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = GetLevelRewardCsReq.Parser.ParseFrom(data);

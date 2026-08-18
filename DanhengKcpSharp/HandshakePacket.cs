@@ -5,6 +5,9 @@ namespace EggLink.DanhengServer.Kcp;
 
 public class HandshakePacket : BasePacket
 {
+    /// <summary>
+    /// 初始化 <c>HandshakePacket</c> 实例。
+    /// </summary>
     public HandshakePacket(byte[] data) : base(CmdIds.ClientDownloadDataScNotify)
     {
         var downloadData = new ClientDownloadData
@@ -21,6 +24,9 @@ public class HandshakePacket : BasePacket
         SetData(notify);
     }
 
+    /// <summary>
+    /// 初始化 <c>HandshakePacket</c> 实例。
+    /// </summary>
     public HandshakePacket(string base64) : base(CmdIds.ClientDownloadDataScNotify)
     {
         SetData(Convert.FromBase64String(base64));

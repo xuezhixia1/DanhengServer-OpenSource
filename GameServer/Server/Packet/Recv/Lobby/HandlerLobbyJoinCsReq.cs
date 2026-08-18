@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Lobby;
 [Opcode(CmdIds.LobbyJoinCsReq)]
 public class HandlerLobbyJoinCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>LobbyJoinCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = LobbyJoinCsReq.Parser.ParseFrom(data);

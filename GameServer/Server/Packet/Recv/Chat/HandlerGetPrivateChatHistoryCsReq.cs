@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Chat;
 [Opcode(CmdIds.GetPrivateChatHistoryCsReq)]
 public class HandlerGetPrivateChatHistoryCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>GetPrivateChatHistoryCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = GetPrivateChatHistoryCsReq.Parser.ParseFrom(data);

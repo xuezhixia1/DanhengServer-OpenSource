@@ -8,6 +8,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.RogueMagic;
 [Opcode(CmdIds.RogueMagicEnterLayerCsReq)]
 public class HandlerRogueMagicEnterLayerCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>RogueMagicEnterLayerCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = RogueMagicEnterLayerCsReq.Parser.ParseFrom(data);

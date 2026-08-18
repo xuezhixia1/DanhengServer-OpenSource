@@ -9,6 +9,9 @@ public class Logger(string moduleName)
     private static FileInfo? _debugLogFile;
     private static readonly object Lock = new();
 
+    /// <summary>
+    /// 按指定级别写入日志。
+    /// </summary>
     public void Log(string message, LoggerLevel level)
     {
         lock (Lock)
@@ -34,6 +37,9 @@ public class Logger(string moduleName)
         }
     }
 
+    /// <summary>
+    /// 写入信息级别日志。
+    /// </summary>
     public void Info(string message, Exception? e = null)
     {
         Log(message, LoggerLevel.INFO);
@@ -44,6 +50,9 @@ public class Logger(string moduleName)
         }
     }
 
+    /// <summary>
+    /// 写入警告级别日志。
+    /// </summary>
     public void Warn(string message, Exception? e = null)
     {
         Log(message, LoggerLevel.WARN);
@@ -54,6 +63,9 @@ public class Logger(string moduleName)
         }
     }
 
+    /// <summary>
+    /// 写入错误级别日志。
+    /// </summary>
     public void Error(string message, Exception? e = null)
     {
         Log(message, LoggerLevel.ERROR);
@@ -64,6 +76,9 @@ public class Logger(string moduleName)
         }
     }
 
+    /// <summary>
+    /// 写入致命错误日志。
+    /// </summary>
     public void Fatal(string message, Exception? e = null)
     {
         Log(message, LoggerLevel.FATAL);
@@ -74,6 +89,9 @@ public class Logger(string moduleName)
         }
     }
 
+    /// <summary>
+    /// 写入调试级别日志。
+    /// </summary>
     public void Debug(string message, Exception? e = null)
     {
         Log(message, LoggerLevel.DEBUG);
@@ -84,16 +102,25 @@ public class Logger(string moduleName)
         }
     }
 
+    /// <summary>
+    /// 设置 <c>LogFile</c>。
+    /// </summary>
     public static void SetLogFile(FileInfo file)
     {
         _logFile = file;
     }
 
+    /// <summary>
+    /// 设置 <c>DebugLogFile</c>。
+    /// </summary>
     public static void SetDebugLogFile(FileInfo file)
     {
         _debugLogFile = file;
     }
 
+    /// <summary>
+    /// 写入 <c>ToFile</c>。
+    /// </summary>
     public static void WriteToFile(string message)
     {
         try
@@ -107,6 +134,9 @@ public class Logger(string moduleName)
         }
     }
 
+    /// <summary>
+    /// 写入 <c>ToDebugFile</c>。
+    /// </summary>
     public static void WriteToDebugFile(string message)
     {
         try
@@ -120,6 +150,9 @@ public class Logger(string moduleName)
         }
     }
 
+    /// <summary>
+    /// 获取 <c>ByClassName</c>。
+    /// </summary>
     public static Logger GetByClassName()
     {
         return new Logger(new StackTrace().GetFrame(1)?.GetMethod()?.ReflectedType?.Name ?? "");

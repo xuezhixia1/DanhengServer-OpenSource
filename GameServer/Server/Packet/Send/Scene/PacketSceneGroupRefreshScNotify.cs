@@ -9,6 +9,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Scene;
 
 public class PacketSceneGroupRefreshScNotify : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>SceneGroupRefreshScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketSceneGroupRefreshScNotify(PlayerInstance player, List<BaseGameEntity>? addEntity = null,
         List<BaseGameEntity>? removeEntity = null)
         : base(CmdIds.SceneGroupRefreshScNotify)
@@ -61,12 +64,18 @@ public class PacketSceneGroupRefreshScNotify : BasePacket
         SetData(proto);
     }
 
+    /// <summary>
+    /// 构造 <c>SceneGroupRefreshScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketSceneGroupRefreshScNotify(PlayerInstance player, BaseGameEntity? addEntity = null,
         BaseGameEntity? removeEntity = null) :
         this(player, addEntity == null ? [] : [addEntity], removeEntity == null ? [] : [removeEntity])
     {
     }
 
+    /// <summary>
+    /// 构造 <c>SceneGroupRefreshScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketSceneGroupRefreshScNotify(SceneInstance scene, List<GroupPropertyRefreshData> refreshDataList) : base(
         CmdIds.SceneGroupRefreshScNotify)
     {

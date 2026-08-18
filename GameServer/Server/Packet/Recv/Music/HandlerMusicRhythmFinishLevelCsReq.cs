@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Music;
 [Opcode(CmdIds.MusicRhythmFinishLevelCsReq)]
 public class HandlerMusicRhythmFinishLevelCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>MusicRhythmFinishLevelCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var curLevel = connection.Player!.Data.CurMusicLevel;

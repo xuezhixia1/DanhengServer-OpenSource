@@ -9,6 +9,9 @@ public class MissionTaskTrigger(PlayerInstance player)
 {
     public PlayerInstance Player { get; } = player;
 
+    /// <summary>
+    /// 触发 <c>MissionTask</c>。
+    /// </summary>
     public void TriggerMissionTask(int missionId)
     {
         GameData.SubMissionInfoData.TryGetValue(missionId, out var subMission);
@@ -16,6 +19,9 @@ public class MissionTaskTrigger(PlayerInstance player)
             TriggerMissionTask(subMission.SubMissionTaskInfo ?? new LevelGraphConfigInfo(), subMission);
     }
 
+    /// <summary>
+    /// 触发 <c>MissionTask</c>。
+    /// </summary>
     public void TriggerMissionTask(LevelGraphConfigInfo subMissionTaskInfo, SubMissionData subMission)
     {
         foreach (var task in subMissionTaskInfo.OnInitSequece)

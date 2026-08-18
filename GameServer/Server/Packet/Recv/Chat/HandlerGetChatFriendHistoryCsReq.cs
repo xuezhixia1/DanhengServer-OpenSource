@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Chat;
 [Opcode(CmdIds.GetChatFriendHistoryCsReq)]
 public class HandlerGetChatFriendHistoryCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>GetChatFriendHistoryCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var history = connection.Player!.FriendManager!.FriendData.ChatHistory;

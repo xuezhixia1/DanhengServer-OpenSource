@@ -8,6 +8,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.SwitchHand;
 [Opcode(CmdIds.SwitchHandCoinUpdateCsReq)]
 public class HandlerSwitchHandCoinUpdateCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>SwitchHandCoinUpdateCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = SwitchHandCoinUpdateCsReq.Parser.ParseFrom(data);

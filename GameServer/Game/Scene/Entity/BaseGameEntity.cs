@@ -10,16 +10,25 @@ public abstract class BaseGameEntity
 
     public List<SceneBuff> BuffList { get; set; } = [];
 
+    /// <summary>
+    /// 添加 <c>Buff</c>。
+    /// </summary>
     public virtual ValueTask AddBuff(SceneBuff buff)
     {
         return ValueTask.CompletedTask;
     }
 
+    /// <summary>
+    /// 应用 <c>Buff</c>。
+    /// </summary>
     public virtual ValueTask ApplyBuff(BattleInstance instance)
     {
         return ValueTask.CompletedTask;
     }
 
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public abstract SceneEntityInfo ToProto();
 }

@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Activity;
 
 public class PacketTakeTrialActivityRewardScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>TakeTrialActivityRewardScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketTakeTrialActivityRewardScRsp(uint stageId, List<ItemData> rewards) : base(
         CmdIds.TakeTrialActivityRewardScRsp)
     {

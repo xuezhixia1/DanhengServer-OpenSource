@@ -13,6 +13,9 @@ public class RogueTournManager(PlayerInstance player) : BasePlayerManager(player
 {
     public RogueTournInstance? RogueTournInstance { get; set; }
 
+    /// <summary>
+    /// 启动 <c>RogueTourn</c>。
+    /// </summary>
     public async ValueTask<(Retcode, RogueTournInstance?)> StartRogueTourn(List<int> avatars, int area)
     {
         RogueTournInstance = null;
@@ -44,6 +47,9 @@ public class RogueTournManager(PlayerInstance player) : BasePlayerManager(player
 
     #region Serialization
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public RogueTournInfo ToProto()
     {
         var maxDivision = GameData.RogueTournDivisionData.Values.MaxBy(x => x.DivisionLevel) ?? new RogueTournDivisionExcel();
@@ -72,6 +78,9 @@ public class RogueTournManager(PlayerInstance player) : BasePlayerManager(player
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>SeasonTalentProto</c>。
+    /// </summary>
     public RogueTournSeasonTalent ToSeasonTalentProto()
     {
         return new RogueTournSeasonTalent
@@ -90,6 +99,9 @@ public class RogueTournManager(PlayerInstance player) : BasePlayerManager(player
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>ExtraScoreProto</c>。
+    /// </summary>
     public ExtraScoreInfo ToExtraScoreProto()
     {
         return new ExtraScoreInfo
@@ -99,6 +111,9 @@ public class RogueTournManager(PlayerInstance player) : BasePlayerManager(player
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>PermanentTalentProto</c>。
+    /// </summary>
     public RogueTournPermanentTalentInfo ToPermanentTalentProto()
     {
         return new RogueTournPermanentTalentInfo
@@ -117,6 +132,9 @@ public class RogueTournManager(PlayerInstance player) : BasePlayerManager(player
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>SeasonProto</c>。
+    /// </summary>
     public RogueTournSeasonInfo ToSeasonProto()
     {
         return new RogueTournSeasonInfo
@@ -126,6 +144,9 @@ public class RogueTournManager(PlayerInstance player) : BasePlayerManager(player
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>AreaProtoList</c>。
+    /// </summary>
     public List<RogueTournAreaInfo> ToAreaProtoList()
     {
         return (from areaExcel in GameData.RogueTournAreaData
@@ -138,11 +159,17 @@ public class RogueTournManager(PlayerInstance player) : BasePlayerManager(player
             .ToList();
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>DifficultyProtoList</c>。
+    /// </summary>
     public List<RogueTournDifficultyInfo> ToDifficultyProtoList()
     {
         return [];
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>ExpProto</c>。
+    /// </summary>
     public RogueTournExpInfo ToExpProto()
     {
         return new RogueTournExpInfo
@@ -155,6 +182,9 @@ public class RogueTournManager(PlayerInstance player) : BasePlayerManager(player
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>HandbookProto</c>。
+    /// </summary>
     public RogueTournHandbookInfo ToHandbookProto()
     {
         var proto = new RogueTournHandbookInfo

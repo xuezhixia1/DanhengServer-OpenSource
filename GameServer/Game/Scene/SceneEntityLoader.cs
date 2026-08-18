@@ -13,6 +13,9 @@ public class SceneEntityLoader(SceneInstance scene)
     public SceneInstance Scene { get; set; } = scene;
     public List<int> LoadGroups { get; set; } = [];
 
+    /// <summary>
+    /// 加载 <c>Entity</c> 数据。
+    /// </summary>
     public virtual async ValueTask LoadEntity()
     {
         if (Scene.IsLoaded) return;
@@ -31,6 +34,9 @@ public class SceneEntityLoader(SceneInstance scene)
         Scene.IsLoaded = true;
     }
 
+    /// <summary>
+    /// 同步 <c>Entity</c>。
+    /// </summary>
     public virtual async ValueTask SyncEntity()
     {
         var refreshed = false;
@@ -115,6 +121,9 @@ public class SceneEntityLoader(SceneInstance scene)
             await Scene.Player.SendPacket(new PacketSceneGroupRefreshScNotify(Scene.Player, addList, removeList));
     }
 
+    /// <summary>
+    /// 加载 <c>Group</c> 数据。
+    /// </summary>
     public virtual async ValueTask<List<BaseGameEntity>?> LoadGroup(GroupInfo info, bool forceLoad = false)
     {
         if (!LoadGroups.Contains(info.Id)) return null; // check if group should be loaded in this dimension
@@ -215,6 +224,9 @@ public class SceneEntityLoader(SceneInstance scene)
         return entityList;
     }
 
+    /// <summary>
+    /// 加载 <c>Group</c> 数据。
+    /// </summary>
     public virtual async ValueTask<List<BaseGameEntity>?> LoadGroup(int groupId, bool sendPacket = true)
     {
         var group = Scene.FloorInfo?.Groups.TryGetValue(groupId, out var v1) == true ? v1 : null;
@@ -227,6 +239,9 @@ public class SceneEntityLoader(SceneInstance scene)
         return entities;
     }
 
+    /// <summary>
+    /// 卸载指定场景组及其实体。
+    /// </summary>
     public virtual async ValueTask UnloadGroup(int groupId)
     {
         var group = Scene.FloorInfo?.Groups.TryGetValue(groupId, out var v1) == true ? v1 : null;
@@ -249,6 +264,9 @@ public class SceneEntityLoader(SceneInstance scene)
             await Scene.Player.SendPacket(new PacketSceneGroupRefreshScNotify(Scene.Player, removeEntity: removeList));
     }
 
+    /// <summary>
+    /// 加载 <c>Npc</c> 数据。
+    /// </summary>
     public virtual async ValueTask<EntityNpc?> LoadNpc(NpcInfo info, GroupInfo group, bool sendPacket = false)
     {
         if (info.IsClientOnly || info.IsDelete) return null;
@@ -261,6 +279,9 @@ public class SceneEntityLoader(SceneInstance scene)
         return npc;
     }
 
+    /// <summary>
+    /// 加载 <c>Monster</c> 数据。
+    /// </summary>
     public virtual async ValueTask<EntityMonster?> LoadMonster(MonsterInfo info, GroupInfo group,
         bool sendPacket = false)
     {
@@ -275,6 +296,9 @@ public class SceneEntityLoader(SceneInstance scene)
         return entity;
     }
 
+    /// <summary>
+    /// 加载 <c>Prop</c> 数据。
+    /// </summary>
     public virtual async ValueTask<EntityProp?> LoadProp(PropInfo info, GroupInfo group, bool sendPacket = false)
     {
         if (info.IsClientOnly || info.IsDelete || !info.LoadOnInitial) return null;

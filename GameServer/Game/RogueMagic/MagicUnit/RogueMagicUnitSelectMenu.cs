@@ -16,6 +16,9 @@ public class RogueMagicUnitSelectMenu(BaseRogueInstance rogue) : BaseRogueSelect
     public int QueueAppend { get; set; } = 2;
     public List<RogueMagicUnitExcel> MagicUnitPool { get; set; } = [];
 
+    /// <summary>
+    /// 执行一次随机抽取。
+    /// </summary>
     public override void Roll()
     {
         if (MagicUnits.Count > 0) return; // already init
@@ -45,6 +48,9 @@ public class RogueMagicUnitSelectMenu(BaseRogueInstance rogue) : BaseRogueSelect
         MagicUnits = result;
     }
 
+    /// <summary>
+    /// 设置 <c>Pool</c>。
+    /// </summary>
     public void SetPool(List<RogueMagicUnitExcel> magicUnits, int count = 3)
     {
         MagicUnitPool.Clear();
@@ -52,6 +58,9 @@ public class RogueMagicUnitSelectMenu(BaseRogueInstance rogue) : BaseRogueSelect
         Count = count;
     }
 
+    /// <summary>
+    /// 重新随机抽取 <c>MagicUnit</c>。
+    /// </summary>
     public async ValueTask RerollMagicUnit()
     {
         if (RollFreeCount > 0)
@@ -68,6 +77,9 @@ public class RogueMagicUnitSelectMenu(BaseRogueInstance rogue) : BaseRogueSelect
         Roll();
     }
 
+    /// <summary>
+    /// 获取 <c>ActionInstance</c>。
+    /// </summary>
     public RogueActionInstance GetActionInstance()
     {
         rogue.CurActionQueuePosition += QueueAppend;
@@ -79,6 +91,9 @@ public class RogueMagicUnitSelectMenu(BaseRogueInstance rogue) : BaseRogueSelect
     }
 
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public RogueMagicUnitSelectInfo ToProto()
     {
         return new RogueMagicUnitSelectInfo

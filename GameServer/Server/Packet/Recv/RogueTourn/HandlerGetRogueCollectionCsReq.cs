@@ -5,6 +5,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.RogueTourn;
 [Opcode(CmdIds.GetRogueCollectionCsReq)]
 public class HandlerGetRogueCollectionCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>GetRogueCollectionCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         await connection.SendPacket(CmdIds.GetRogueCollectionScRsp);

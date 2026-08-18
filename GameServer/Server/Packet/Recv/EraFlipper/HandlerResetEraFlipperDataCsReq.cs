@@ -8,6 +8,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.EraFlipper;
 [Opcode(CmdIds.ResetEraFlipperDataCsReq)]
 public class HandlerResetEraFlipperDataCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>ResetEraFlipperDataCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = ResetEraFlipperDataCsReq.Parser.ParseFrom(data);

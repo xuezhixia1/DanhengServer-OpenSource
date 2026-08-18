@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Challenge;
 
 public class PacketChallengeBossPhaseSettleNotify : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>ChallengeBossPhaseSettleNotify</c> 协议包并写入数据。
+    /// </summary>
     public PacketChallengeBossPhaseSettleNotify(ChallengeBossInstance challenge, BattleTargetList? targetLists = null) :
         base(CmdIds
             .ChallengeBossPhaseSettleNotify)

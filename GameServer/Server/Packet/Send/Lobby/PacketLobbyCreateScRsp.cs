@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Lobby;
 
 public class PacketLobbyCreateScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>LobbyCreateScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketLobbyCreateScRsp(LobbyRoomInstance room) : base(CmdIds.LobbyCreateScRsp)
     {
         var proto = new LobbyCreateScRsp
@@ -19,6 +22,9 @@ public class PacketLobbyCreateScRsp : BasePacket
         SetData(proto);
     }
 
+    /// <summary>
+    /// 构造 <c>LobbyCreateScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketLobbyCreateScRsp(Retcode retCode) : base(CmdIds.LobbyCreateScRsp)
     {
         var proto = new LobbyCreateScRsp

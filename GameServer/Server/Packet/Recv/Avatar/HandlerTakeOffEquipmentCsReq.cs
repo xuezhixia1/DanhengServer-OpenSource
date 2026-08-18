@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Avatar;
 [Opcode(CmdIds.TakeOffEquipmentCsReq)]
 public class HandlerTakeOffEquipmentCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>TakeOffEquipmentCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = TakeOffEquipmentCsReq.Parser.ParseFrom(data);

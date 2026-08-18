@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.Command.Command.Cmd;
 [CommandInfo("help", "Game.Command.Help.Desc", "Game.Command.Help.Usage", ["h"])]
 public class CommandHelp : ICommand
 {
+    /// <summary>
+    /// 显示命令帮助信息。
+    /// </summary>
     [CommandDefault]
     public async ValueTask Help(CommandArg arg)
     {

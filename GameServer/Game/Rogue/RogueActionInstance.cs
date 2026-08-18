@@ -21,6 +21,9 @@ public class RogueActionInstance
 
     public bool IsReforge { get; set; }
 
+    /// <summary>
+    /// 设置 <c>Bonus</c>。
+    /// </summary>
     public void SetBonus()
     {
         RogueBonusSelectInfo = new RogueBonusSelectInfo
@@ -29,6 +32,9 @@ public class RogueActionInstance
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public RogueCommonPendingAction ToProto()
     {
         var action = new RogueAction();
@@ -57,6 +63,9 @@ public class RogueActionInstance
         };
     }
 
+    /// <summary>
+    /// 获取 <c>SelectMenu</c>。
+    /// </summary>
     public BaseRogueSelectMenu? GetSelectMenu()
     {
         //if (RogueBuffSelectMenu != null) return RogueBuffSelectMenu;

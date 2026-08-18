@@ -15,11 +15,17 @@ public class MonsterDropExcel : ExcelResource
 
     [JsonIgnore] public List<MonsterDropItem> DropItemList { get; set; } = [];
 
+    /// <summary>
+    /// 获取当前资源的唯一标识。
+    /// </summary>
     public override int GetId()
     {
         return MonsterTemplateID * 10 + WorldLevel;
     }
 
+    /// <summary>
+    /// 在全部同类资源加载完成后执行收尾处理。
+    /// </summary>
     public override void AfterAllDone()
     {
         foreach (var item in DisplayItemList)
@@ -46,6 +52,9 @@ public class MonsterDropExcel : ExcelResource
         GameData.MonsterDropData.Add(GetId(), this);
     }
 
+    /// <summary>
+    /// 计算 <c>Drop</c>。
+    /// </summary>
     public List<ItemData> CalculateDrop()
     {
         var result = new List<ItemData>();

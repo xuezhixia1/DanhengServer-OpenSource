@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Scene;
 [Opcode(CmdIds.SceneEntityMoveCsReq)]
 public class HandlerSceneEntityMoveCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>SceneEntityMoveCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = SceneEntityMoveCsReq.Parser.ParseFrom(data);

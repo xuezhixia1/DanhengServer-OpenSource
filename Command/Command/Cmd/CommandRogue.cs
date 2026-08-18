@@ -9,6 +9,9 @@ namespace EggLink.DanhengServer.Command.Command.Cmd;
 [CommandInfo("rogue", "Game.Command.Rogue.Desc", "Game.Command.Rogue.Usage", ["r"])]
 public class CommandRogue : ICommand
 {
+    /// <summary>
+    /// 获取 <c>Money</c>。
+    /// </summary>
     [CommandMethod("0 money")]
     public async ValueTask GetMoney(CommandArg arg)
     {
@@ -30,6 +33,9 @@ public class CommandRogue : ICommand
         await arg.SendMsg(I18NManager.Translate("Game.Command.Rogue.PlayerGainedMoney", count.ToString()));
     }
 
+    /// <summary>
+    /// 获取 <c>Buff</c>。
+    /// </summary>
     [CommandMethod("0 buff")]
     public async ValueTask GetBuff(CommandArg arg)
     {
@@ -81,6 +87,9 @@ public class CommandRogue : ICommand
     }
 
 
+    /// <summary>
+    /// 随机抽取 <c>Buff</c>。
+    /// </summary>
     [CommandMethod("0 roll")]
     public async ValueTask RollBuff(CommandArg arg)
     {
@@ -100,6 +109,9 @@ public class CommandRogue : ICommand
         await instance.RollBuff(1);
     }
 
+    /// <summary>
+    /// 获取 <c>Miracle</c>。
+    /// </summary>
     [CommandMethod("0 miracle")]
     public async ValueTask GetMiracle(CommandArg arg)
     {
@@ -131,6 +143,9 @@ public class CommandRogue : ICommand
             I18NManager.Translate("Word.Miracle"), miracle.Name ?? id.ToString()));
     }
 
+    /// <summary>
+    /// 获取 <c>Enhance</c>。
+    /// </summary>
     [CommandMethod("0 enhance")]
     public async ValueTask GetEnhance(CommandArg arg)
     {
@@ -169,6 +184,9 @@ public class CommandRogue : ICommand
         }
     }
 
+    /// <summary>
+    /// 将玩家移出异常或卡住的位置。
+    /// </summary>
     [CommandMethod("0 unstuck")]
     public async ValueTask Unstuck(CommandArg arg)
     {

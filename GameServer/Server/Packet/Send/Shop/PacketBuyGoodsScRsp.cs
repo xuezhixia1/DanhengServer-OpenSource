@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Shop;
 
 public class PacketBuyGoodsScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>BuyGoodsScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketBuyGoodsScRsp(BuyGoodsCsReq req, List<ItemData> items) : base(CmdIds.BuyGoodsScRsp)
     {
         var proto = new BuyGoodsScRsp

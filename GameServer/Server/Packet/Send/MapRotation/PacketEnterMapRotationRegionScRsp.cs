@@ -5,6 +5,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.MapRotation;
 
 public class PacketEnterMapRotationRegionScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>EnterMapRotationRegionScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketEnterMapRotationRegionScRsp(MotionInfo motion) : base(CmdIds.EnterMapRotationRegionScRsp)
     {
         var proto = new EnterMapRotationRegionScRsp

@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.BattleCollege;
 
 public class PacketBattleCollegeDataChangeScNotify : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>BattleCollegeDataChangeScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketBattleCollegeDataChangeScNotify(PlayerInstance player) : base(CmdIds.BattleCollegeDataChangeScNotify)
     {
         var proto = new BattleCollegeDataChangeScNotify();

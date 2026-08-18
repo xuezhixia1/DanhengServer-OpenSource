@@ -7,6 +7,9 @@ public class RemoveMazeBuff : TaskConfigInfo
     public TargetEvaluator TargetType { get; set; } = new();
     public int ID { get; set; }
 
+    /// <summary>
+    /// 加载 <c>FromJsonObject</c> 数据。
+    /// </summary>
     public new static TaskConfigInfo LoadFromJsonObject(JObject obj)
     {
         var info = new RemoveMazeBuff

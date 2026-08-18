@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Fight;
 
 public class PacketFightSessionStopScNotify : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>FightSessionStopScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketFightSessionStopScNotify(BaseMultiPlayerGameRoomInstance room) : base(CmdIds.FightSessionStopScNotify)
     {
         var proto = new FightSessionStopScNotify

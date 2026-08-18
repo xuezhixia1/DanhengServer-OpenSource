@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Game.Mission.FinishAction.Handler;
 [MissionFinishAction(FinishActionTypeEnum.addRecoverMissionItem)]
 public class MissionHandlerAddRecoverMissionItem : MissionFinishActionHandler
 {
+    /// <summary>
+    /// 执行当前处理器的核心处理流程。
+    /// </summary>
     public override async ValueTask OnHandle(List<int> @params, List<string> paramString, PlayerInstance player)
     {
         if (@params.Count < 2) return;

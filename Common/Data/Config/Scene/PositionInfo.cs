@@ -14,6 +14,9 @@ public class PositionInfo
     public float RotY { get; set; }
     public float RotZ { get; set; }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>PositionProto</c>。
+    /// </summary>
     public Position ToPositionProto()
     {
         return new Position
@@ -24,6 +27,9 @@ public class PositionInfo
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>RotationProto</c>。
+    /// </summary>
     public Position ToRotationProto()
     {
         return new Position

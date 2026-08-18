@@ -27,11 +27,17 @@ public class UpgradeAvatarSubRelicExcel : ExcelResource
     [JsonProperty("PINMGEKOAKM")]
     public List<UpgradeAvatarSubAffixInfo> SubAffixes { get; set; } = [];
 
+    /// <summary>
+    /// 获取当前资源的唯一标识。
+    /// </summary>
     public override int GetId()
     {
         return (int)SubType;
     }
 
+    /// <summary>
+    /// 在当前资源加载后登记或补充派生数据。
+    /// </summary>
     public override void Loaded()
     {
         GameData.UpgradeAvatarSubRelicData.TryAdd(SubType, []);

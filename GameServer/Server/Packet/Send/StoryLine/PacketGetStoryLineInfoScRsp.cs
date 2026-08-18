@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.StoryLine;
 
 public class PacketGetStoryLineInfoScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>GetStoryLineInfoScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketGetStoryLineInfoScRsp(PlayerInstance player) : base(CmdIds.GetStoryLineInfoScRsp)
     {
         var proto = new GetStoryLineInfoScRsp

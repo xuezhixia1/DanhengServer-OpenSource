@@ -8,6 +8,9 @@ namespace EggLink.DanhengServer.Command.Command.Cmd;
 [CommandInfo("unstuck", "Game.Command.Unstuck.Desc", "Game.Command.Unstuck.Usage")]
 public class CommandUnstuck : ICommand
 {
+    /// <summary>
+    /// 将玩家移出异常或卡住的位置。
+    /// </summary>
     [CommandDefault]
     public async ValueTask Unstuck(CommandArg arg)
     {
@@ -40,6 +43,9 @@ public class CommandUnstuck : ICommand
         }
     }
 
+    /// <summary>
+    /// 初始化 <c>Database</c>。
+    /// </summary>
     public T? InitializeDatabase<T>(int uid) where T : class, new()
     {
         var instance = DatabaseHelper.Instance?.GetInstance<T>(uid);

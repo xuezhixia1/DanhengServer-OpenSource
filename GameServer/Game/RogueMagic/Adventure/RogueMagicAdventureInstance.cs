@@ -19,6 +19,9 @@ public class RogueMagicAdventureInstance(RogueMagicAdventureRoomExcel excel)
     public int Score { get; set; } = 0;
     public List<RogueAdventureWolfGunTargetInstance> WolfGunTargets { get; set; } = [];
 
+    /// <summary>
+    /// 准备当前玩法实例所需的数据。
+    /// </summary>
     public void Prepare()
     {
         Status = RogueAdventureRoomStatus.Started;
@@ -58,6 +61,9 @@ public class RogueMagicAdventureInstance(RogueMagicAdventureRoomExcel excel)
         }
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public AdventureRoomInfo ToProto()
     {
         var proto = new AdventureRoomInfo
@@ -91,6 +97,9 @@ public class RogueAdventureWolfGunTargetInstance
     public bool IsRuanmei { get; set; }
     public bool IsNone { get; set; }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public RogueAdventureRoomGameplayWolfGunTarget ToProto()
     {
         var proto = new RogueAdventureRoomGameplayWolfGunTarget();

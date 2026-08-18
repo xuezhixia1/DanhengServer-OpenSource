@@ -8,6 +8,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Challenge;
 [Opcode(CmdIds.EnterChallengeNextPhaseCsReq)]
 public class HandlerEnterChallengeNextPhaseCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>EnterChallengeNextPhaseCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         if (connection.Player!.ChallengeManager?.ChallengeInstance is not ChallengeBossInstance boss)

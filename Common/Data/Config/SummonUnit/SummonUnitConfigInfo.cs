@@ -39,6 +39,9 @@ public class SummonUnitConfigInfo
     //public GOFKFHJBFHP DynamicValues { get; set; }
 
 
+    /// <summary>
+    /// 加载 <c>FromJsonObject</c> 数据。
+    /// </summary>
     public static SummonUnitConfigInfo LoadFromJsonObject(JObject obj)
     {
         SummonUnitConfigInfo info = new();

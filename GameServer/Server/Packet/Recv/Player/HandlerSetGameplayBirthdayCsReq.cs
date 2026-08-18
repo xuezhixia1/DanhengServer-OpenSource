@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Player;
 [Opcode(CmdIds.SetGameplayBirthdayCsReq)]
 public class HandlerSetGameplayBirthdayCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>SetGameplayBirthdayCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = SetGameplayBirthdayCsReq.Parser.ParseFrom(data);

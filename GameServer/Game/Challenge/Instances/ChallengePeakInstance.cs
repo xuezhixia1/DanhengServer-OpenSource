@@ -18,6 +18,9 @@ public class ChallengePeakInstance(PlayerInstance player, ChallengeDataPb data) 
 {
     #region Setter & Getter
 
+    /// <summary>
+    /// 获取 <c>StageMonsters</c>。
+    /// </summary>
     public override Dictionary<int, List<ChallengeConfigExcel.ChallengeMonsterInfo>> GetStageMonsters()
     {
         if (!Data.Peak.IsHard || Config.BossExcel == null) return Config.ChallengeMonsters;
@@ -66,6 +69,9 @@ public class ChallengePeakInstance(PlayerInstance player, ChallengeDataPb data) 
 
     #region Handlers
 
+    /// <summary>
+    /// 处理 <c>BattleStart</c> 事件。
+    /// </summary>
     public override void OnBattleStart(BattleInstance battle)
     {
         base.OnBattleStart(battle);
@@ -99,6 +105,9 @@ public class ChallengePeakInstance(PlayerInstance player, ChallengeDataPb data) 
         }
     }
 
+    /// <summary>
+    /// 处理 <c>BattleEnd</c> 事件。
+    /// </summary>
     public override async ValueTask OnBattleEnd(BattleInstance battle, PVEBattleResultCsReq req)
     {
         switch (req.EndStatus)
@@ -154,6 +163,9 @@ public class ChallengePeakInstance(PlayerInstance player, ChallengeDataPb data) 
         }
     }
 
+    /// <summary>
+    /// 计算 <c>Stars</c>。
+    /// </summary>
     public (uint, List<uint>) CalculateStars(PVEBattleResultCsReq req)
     {
         var targets = AllBattleTargets;

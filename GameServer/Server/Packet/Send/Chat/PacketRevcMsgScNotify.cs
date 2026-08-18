@@ -5,6 +5,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Chat;
 
 public class PacketRevcMsgScNotify : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>RevcMsgScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketRevcMsgScNotify(uint toUid, uint fromUid, string msg) : base(CmdIds.RevcMsgScNotify)
     {
         var proto = new RevcMsgScNotify
@@ -19,6 +22,9 @@ public class PacketRevcMsgScNotify : BasePacket
         SetData(proto);
     }
 
+    /// <summary>
+    /// 构造 <c>RevcMsgScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketRevcMsgScNotify(uint toUid, uint fromUid, uint extraId) : base(CmdIds.RevcMsgScNotify)
     {
         var proto = new RevcMsgScNotify
@@ -33,6 +39,9 @@ public class PacketRevcMsgScNotify : BasePacket
         SetData(proto);
     }
 
+    /// <summary>
+    /// 构造 <c>RevcMsgScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketRevcMsgScNotify(uint toUid, uint fromUid, LobbyInviteInfo info) : base(CmdIds.RevcMsgScNotify)
     {
         var proto = new RevcMsgScNotify

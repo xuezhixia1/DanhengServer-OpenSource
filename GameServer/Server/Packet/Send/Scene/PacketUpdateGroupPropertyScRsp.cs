@@ -5,6 +5,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Scene;
 
 public class PacketUpdateGroupPropertyScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>UpdateGroupPropertyScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketUpdateGroupPropertyScRsp(Retcode code) : base(CmdIds.UpdateGroupPropertyScRsp)
     {
         var proto = new UpdateGroupPropertyScRsp
@@ -15,6 +18,9 @@ public class PacketUpdateGroupPropertyScRsp : BasePacket
         SetData(proto);
     }
 
+    /// <summary>
+    /// 构造 <c>UpdateGroupPropertyScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketUpdateGroupPropertyScRsp(GroupPropertyRefreshData data, UpdateGroupPropertyCsReq req) : base(
         CmdIds.UpdateGroupPropertyScRsp)
     {

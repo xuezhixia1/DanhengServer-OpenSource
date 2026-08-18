@@ -9,6 +9,9 @@ namespace EggLink.DanhengServer.GameServer.Game.Mission.FinishType.Handler;
 [MissionFinishType(MissionFinishTypeEnum.RaidFinishCnt)]
 public class MissionHandlerRaidFinishCnt : MissionFinishTypeHandler
 {
+    /// <summary>
+    /// 处理 <c>MissionFinishType</c>。
+    /// </summary>
     public override async ValueTask HandleMissionFinishType(PlayerInstance player, SubMissionInfo info, object? arg)
     {
         var finishCount =
@@ -17,6 +20,9 @@ public class MissionHandlerRaidFinishCnt : MissionFinishTypeHandler
         if (finishCount >= info.Progress) await player.MissionManager!.FinishSubMission(info.ID);
     }
 
+    /// <summary>
+    /// 处理 <c>QuestFinishType</c>。
+    /// </summary>
     public override async ValueTask HandleQuestFinishType(PlayerInstance player, QuestDataExcel quest,
         FinishWayExcel excel, object? arg)
     {

@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.ChessRogue;
 [Opcode(CmdIds.ChessRogueNousEditDiceCsReq)]
 public class HandlerChessRogueNousEditDiceCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>ChessRogueNousEditDiceCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var player = connection.Player!;

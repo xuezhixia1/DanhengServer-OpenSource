@@ -23,6 +23,9 @@ public class RogueMagicInstance : BaseRogueInstance
 {
     #region Initializer
 
+    /// <summary>
+    /// 初始化 <c>RogueMagicInstance</c> 实例。
+    /// </summary>
     public RogueMagicInstance(PlayerInstance player, int areaId, List<int> difficultyIds, int styleType) : base(player,
         RogueSubModeEnum.MagicRogue, 0)
     {
@@ -67,6 +70,9 @@ public class RogueMagicInstance : BaseRogueInstance
 
     #region Adventure
 
+    /// <summary>
+    /// 处理 <c>StopWolfGunAdventure</c>。
+    /// </summary>
     public async ValueTask HandleStopWolfGunAdventure(List<int> targetIndex, RogueMagicAdventureInstance instance)
     {
         if (instance.WolfGunTargets.Count == 0) return;
@@ -133,6 +139,9 @@ public class RogueMagicInstance : BaseRogueInstance
 
     #region Scene
 
+    /// <summary>
+    /// 进入 <c>NextLayer</c>。
+    /// </summary>
     public async ValueTask EnterNextLayer(int roomIndex, RogueMagicRoomTypeEnum type)
     {
         var curIndex = CurLevel?.LevelIndex ?? 0;
@@ -144,6 +153,9 @@ public class RogueMagicInstance : BaseRogueInstance
         await EnterRoom(1, type);
     }
 
+    /// <summary>
+    /// 进入 <c>Room</c>。
+    /// </summary>
     public async ValueTask EnterRoom(int roomIndex, RogueMagicRoomTypeEnum type)
     {
         if (CurLevel == null) return;
@@ -185,6 +197,9 @@ public class RogueMagicInstance : BaseRogueInstance
         ]));
     }
 
+    /// <summary>
+    /// 退出 <c>Rogue</c>。
+    /// </summary>
     public async ValueTask QuitRogue()
     {
         Player.LineupManager?.SetExtraLineup(ExtraLineupType.LineupNone, []);
@@ -202,6 +217,9 @@ public class RogueMagicInstance : BaseRogueInstance
 
     #region Scepter
 
+    /// <summary>
+    /// 随机抽取 <c>Scepter</c>。
+    /// </summary>
     public async ValueTask RollScepter(int amount, int level)
     {
         var scepterExcels = GameData.RogueMagicScepterData.Values
@@ -218,6 +236,9 @@ public class RogueMagicInstance : BaseRogueInstance
         }
     }
 
+    /// <summary>
+    /// 处理 <c>ScepterSelect</c>。
+    /// </summary>
     public async ValueTask HandleScepterSelect(RogueMagicScepter selectScepter, int location)
     {
         if (RogueActions.Count == 0) return;
@@ -236,6 +257,9 @@ public class RogueMagicInstance : BaseRogueInstance
             new PacketHandleRogueCommonPendingActionScRsp(action.QueuePosition, location, selectScepter: true));
     }
 
+    /// <summary>
+    /// 添加 <c>Scepter</c>。
+    /// </summary>
     public async ValueTask AddScepter(RogueMagicScepterExcel excel,
         RogueCommonActionResultSourceType source = RogueCommonActionResultSourceType.Select)
     {
@@ -245,6 +269,9 @@ public class RogueMagicInstance : BaseRogueInstance
         await Player.SendPacket(new PacketSyncRogueCommonActionResultScNotify(RogueSubMode, scepter.ToGetInfo(source)));
     }
 
+    /// <summary>
+    /// 为目标装备 <c>Scepter</c>。
+    /// </summary>
     public async ValueTask DressScepter(int scepterId, int slot, int unitUniqueId)
     {
         var scepter = RogueScepters.GetValueOrDefault(scepterId);
@@ -264,6 +291,9 @@ public class RogueMagicInstance : BaseRogueInstance
 
     #region MagicUnit
 
+    /// <summary>
+    /// 随机抽取 <c>MagicUnit</c>。
+    /// </summary>
     public async ValueTask RollMagicUnit(int amount, int level, List<RogueMagicUnitCategoryEnum> categories)
     {
         var unitExcels = GameData.RogueMagicUnitData.Values.Where(x =>
@@ -281,6 +311,9 @@ public class RogueMagicInstance : BaseRogueInstance
         }
     }
 
+    /// <summary>
+    /// 处理 <c>MagicUnitSelect</c>。
+    /// </summary>
     public async ValueTask HandleMagicUnitSelect(RogueMagicGameUnit selectMagicUnit, int location)
     {
         if (RogueActions.Count == 0) return;
@@ -300,6 +333,9 @@ public class RogueMagicInstance : BaseRogueInstance
             new PacketHandleRogueCommonPendingActionScRsp(action.QueuePosition, location, selectMagicUnit: true));
     }
 
+    /// <summary>
+    /// 添加 <c>MagicUnit</c>。
+    /// </summary>
     public async ValueTask<RogueCommonActionResult> AddMagicUnit(RogueMagicUnitExcel excel,
         RogueCommonActionResultSourceType source = RogueCommonActionResultSourceType.Select,
         RogueCommonActionResultDisplayType display = RogueCommonActionResultDisplayType.None, bool sync = true,
@@ -322,6 +358,9 @@ public class RogueMagicInstance : BaseRogueInstance
         return res;
     }
 
+    /// <summary>
+    /// 移除 <c>MagicUnit</c>。
+    /// </summary>
     public async ValueTask<RogueCommonActionResult?> RemoveMagicUnit(int uniqueId,
         RogueCommonActionResultSourceType source = RogueCommonActionResultSourceType.Select,
         RogueCommonActionResultDisplayType display = RogueCommonActionResultDisplayType.None, bool sync = true)
@@ -336,6 +375,9 @@ public class RogueMagicInstance : BaseRogueInstance
         return res;
     }
 
+    /// <summary>
+    /// 处理 <c>AutoComposeUnit</c>。
+    /// </summary>
     public async ValueTask HandleAutoComposeUnit()
     {
         Dictionary<int, Dictionary<int, List<RogueMagicUnitInstance>>> unitMap = [];
@@ -394,6 +436,9 @@ public class RogueMagicInstance : BaseRogueInstance
         }
     }
 
+    /// <summary>
+    /// 添加 <c>MagicUnits</c>。
+    /// </summary>
     public async ValueTask AddMagicUnits(List<RogueMagicUnitExcel> excels,
         RogueCommonActionResultSourceType source = RogueCommonActionResultSourceType.Select,
         RogueCommonActionResultDisplayType display = RogueCommonActionResultDisplayType.Multi)
@@ -409,6 +454,9 @@ public class RogueMagicInstance : BaseRogueInstance
 
     #region Rewrite
 
+    /// <summary>
+    /// 添加 <c>Buff</c>。
+    /// </summary>
     public override async ValueTask<RogueCommonActionResult?> AddBuff(int buffId, int level = 1,
         RogueCommonActionResultSourceType source = RogueCommonActionResultSourceType.Dialogue,
         RogueCommonActionResultDisplayType displayType = RogueCommonActionResultDisplayType.Single,
@@ -420,6 +468,9 @@ public class RogueMagicInstance : BaseRogueInstance
         return null;
     }
 
+    /// <summary>
+    /// 随机抽取 <c>Buff</c>。
+    /// </summary>
     public override async ValueTask RollBuff(int amount, int buffGroupId, int buffHintType = 1, bool isReforge = false)
     {
         // this mode does not support buff
@@ -430,6 +481,9 @@ public class RogueMagicInstance : BaseRogueInstance
 
     #region Handlers
 
+    /// <summary>
+    /// 处理 <c>BattleStart</c> 事件。
+    /// </summary>
     public override void OnBattleStart(BattleInstance battle)
     {
         base.OnBattleStart(battle);
@@ -461,6 +515,9 @@ public class RogueMagicInstance : BaseRogueInstance
         };
     }
 
+    /// <summary>
+    /// 处理冒险玩法中命中怪物的结果。
+    /// </summary>
     public async ValueTask HitMonsterInAdventure(List<EntityMonster> monsters)
     {
         var inst = CurLevel?.CurRoom?.AdventureInstance;
@@ -474,6 +531,9 @@ public class RogueMagicInstance : BaseRogueInstance
         }
     }
 
+    /// <summary>
+    /// 处理 <c>BattleEnd</c> 事件。
+    /// </summary>
     public override async ValueTask OnBattleEnd(BattleInstance battle, PVEBattleResultCsReq req)
     {
         if (battle.BattleEndStatus != BattleEndStatus.BattleEndWin)
@@ -504,6 +564,9 @@ public class RogueMagicInstance : BaseRogueInstance
         }
     }
 
+    /// <summary>
+    /// 处理 <c>PropDestruct</c> 事件。
+    /// </summary>
     public override async ValueTask OnPropDestruct(EntityProp prop)
     {
         await base.OnPropDestruct(prop);
@@ -521,6 +584,9 @@ public class RogueMagicInstance : BaseRogueInstance
 
     #region Serialization
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public RogueMagicCurInfo ToProto()
     {
         var proto = new RogueMagicCurInfo
@@ -538,6 +604,9 @@ public class RogueMagicInstance : BaseRogueInstance
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>CurAreaInfo</c>。
+    /// </summary>
     public RogueTournCurAreaInfo ToCurAreaInfo()
     {
         var proto = new RogueTournCurAreaInfo
@@ -552,6 +621,9 @@ public class RogueMagicInstance : BaseRogueInstance
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>MagicItemInfo</c>。
+    /// </summary>
     public RogueMagicGameItemInfo ToMagicItemInfo()
     {
         var proto = new RogueMagicGameItemInfo
@@ -562,6 +634,9 @@ public class RogueMagicInstance : BaseRogueInstance
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>DifficultyInfo</c>。
+    /// </summary>
     public RogueMagicGameDifficultyInfo ToDifficultyInfo()
     {
         var proto = new RogueMagicGameDifficultyInfo
@@ -572,6 +647,9 @@ public class RogueMagicInstance : BaseRogueInstance
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>GameItemValueInfo</c>。
+    /// </summary>
     public RogueGameItemValue ToGameItemValueInfo()
     {
         return new RogueGameItemValue
@@ -580,6 +658,9 @@ public class RogueMagicInstance : BaseRogueInstance
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>LineupInfo</c>。
+    /// </summary>
     public RogueTournLineupInfo ToLineupInfo()
     {
         return new RogueTournLineupInfo
@@ -602,6 +683,9 @@ public class RogueMagicInstance : BaseRogueInstance
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>MiracleInfo</c>。
+    /// </summary>
     public ChessRogueMiracleInfo ToMiracleInfo()
     {
         var proto = new ChessRogueMiracleInfo
@@ -616,6 +700,9 @@ public class RogueMagicInstance : BaseRogueInstance
     }
 
 
+    /// <summary>
+    /// 将当前对象转换为 <c>LevelInfo</c>。
+    /// </summary>
     public RogueMagicGameLevelInfo ToLevelInfo()
     {
         var proto = new RogueMagicGameLevelInfo
@@ -631,6 +718,9 @@ public class RogueMagicInstance : BaseRogueInstance
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>CurSceneInfo</c>。
+    /// </summary>
     public RogueMagicCurSceneInfo ToCurSceneInfo()
     {
         return new RogueMagicCurSceneInfo

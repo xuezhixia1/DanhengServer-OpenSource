@@ -8,6 +8,9 @@ namespace EggLink.DanhengServer.Command.Command.Cmd;
 [CommandInfo("reload", "Game.Command.Reload.Desc", "Game.Command.Reload.Usage", permission: "egglink.manage")]
 public class CommandReload : ICommand
 {
+    /// <summary>
+    /// 重新加载 <c>Banner</c> 数据。
+    /// </summary>
     [CommandMethod("0 banner")]
     public async ValueTask ReloadBanner(CommandArg arg)
     {
@@ -18,6 +21,9 @@ public class CommandReload : ICommand
             I18NManager.Translate("Word.Banner")));
     }
 
+    /// <summary>
+    /// 重新加载 <c>Activity</c> 数据。
+    /// </summary>
     [CommandMethod("0 activity")]
     public async ValueTask ReloadActivity(CommandArg arg)
     {
@@ -28,6 +34,9 @@ public class CommandReload : ICommand
             I18NManager.Translate("Word.Activity")));
     }
 
+    /// <summary>
+    /// 重新加载 <c>VideoKey</c> 数据。
+    /// </summary>
     [CommandMethod("0 videokey")]
     public async ValueTask ReloadVideoKey(CommandArg arg)
     {
@@ -38,6 +47,9 @@ public class CommandReload : ICommand
             I18NManager.Translate("Word.VideoKeys")));
     }
 
+    /// <summary>
+    /// 重新加载 <c>Plugin</c> 数据。
+    /// </summary>
     [CommandMethod("0 plugin")]
     public async ValueTask ReloadPlugin(CommandArg arg)
     {

@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Friend;
 [Opcode(CmdIds.DeleteBlacklistCsReq)]
 public class HandlerDeleteBlacklistCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>DeleteBlacklistCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = DeleteBlacklistCsReq.Parser.ParseFrom(data);

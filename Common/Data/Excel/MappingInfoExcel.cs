@@ -22,11 +22,17 @@ public class MappingInfoExcel : ExcelResource
 
     [JsonIgnore] public List<MappingInfoItem> DropRelicItemList { get; set; } = [];
 
+    /// <summary>
+    /// 获取当前资源的唯一标识。
+    /// </summary>
     public override int GetId()
     {
         return ID * 10 + WorldLevel;
     }
 
+    /// <summary>
+    /// 在当前资源加载后登记或补充派生数据。
+    /// </summary>
     public override void Loaded()
     {
         GameData.MappingInfoData.Add(GetId(), this);
@@ -187,6 +193,9 @@ public class MappingInfoExcel : ExcelResource
         }
     }
 
+    /// <summary>
+    /// 生成 <c>RelicDrops</c>。
+    /// </summary>
     public List<ItemData> GenerateRelicDrops()
     {
         var relicsMap = new Dictionary<int, List<MappingInfoItem>>();
@@ -237,6 +246,9 @@ public class MappingInfoExcel : ExcelResource
         return drops;
     }
 
+    /// <summary>
+    /// 添加 <c>RelicToMap</c>。
+    /// </summary>
     private void AddRelicToMap(MappingInfoItem relic, int rarity, Dictionary<int, List<MappingInfoItem>> relicsMap)
     {
         if (relicsMap.TryGetValue(rarity, out var value))
@@ -245,6 +257,9 @@ public class MappingInfoExcel : ExcelResource
             relicsMap.Add(rarity, [relic]);
     }
 
+    /// <summary>
+    /// 获取 <c>RelicCountByWorldLevel</c>。
+    /// </summary>
     private int GetRelicCountByWorldLevel(int rarity)
     {
         return WorldLevel switch
@@ -301,6 +316,9 @@ public class MappingInfoExcel : ExcelResource
         };
     }
 
+    /// <summary>
+    /// 计算 <c>RelicDropped</c> 的幸运结果。
+    /// </summary>
     private int LuckyRelicDropped()
     {
         return Random.Shared.Next(100) < 25 ? 1 : 0;
@@ -309,10 +327,16 @@ public class MappingInfoExcel : ExcelResource
 
 public class MappingInfoItem
 {
+    /// <summary>
+    /// 初始化 <c>MappingInfoItem</c> 实例。
+    /// </summary>
     public MappingInfoItem()
     {
     }
 
+    /// <summary>
+    /// 初始化 <c>MappingInfoItem</c> 实例。
+    /// </summary>
     public MappingInfoItem(int itemId, int itemNum)
     {
         ItemID = itemId;

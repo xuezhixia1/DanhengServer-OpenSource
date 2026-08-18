@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.BattleCollege;
 [Opcode(CmdIds.StartBattleCollegeCsReq)]
 public class HandlerStartBattleCollegeCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>StartBattleCollegeCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = StartBattleCollegeCsReq.Parser.ParseFrom(data);

@@ -48,6 +48,9 @@ public class GroupInfo
     [JsonIgnore] public List<int> RelatedBattleId { get; set; } = [];
     [JsonIgnore] public List<int> RelatedMissionId { get; set; } = [];
 
+    /// <summary>
+    /// 加载当前组件所需的数据。
+    /// </summary>
     public void Load()
     {
         foreach (var prop in PropList) prop.Load(this);
@@ -98,6 +101,9 @@ public class LoadCondition
     [JsonConverter(typeof(StringEnumConverter))]
     public OperationEnum Operation { get; set; } = OperationEnum.And;
 
+    /// <summary>
+    /// 判断是否为 <c>True</c>。
+    /// </summary>
     public bool IsTrue(MissionData mission, bool defaultResult = true)
     {
         if (Conditions.Count == 0) return defaultResult;
@@ -158,6 +164,9 @@ public class SavedValueLoadCondition
     [JsonConverter(typeof(StringEnumConverter))]
     public OperationEnum Operation { get; set; } = OperationEnum.And;
 
+    /// <summary>
+    /// 判断是否为 <c>True</c>。
+    /// </summary>
     public bool IsTrue(Dictionary<string, int> savedValue, bool defaultResult = true)
     {
         if (Conditions.Count == 0) return defaultResult;

@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.ServerPrefs;
 [Opcode(CmdIds.UpdateServerPrefsDataCsReq)]
 public class HandlerUpdateServerPrefsDataCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>UpdateServerPrefsDataCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = UpdateServerPrefsDataCsReq.Parser.ParseFrom(data);

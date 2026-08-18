@@ -13,6 +13,9 @@ public class GridFightManager(PlayerInstance player) : BasePlayerManager(player)
 
     #region Game
 
+    /// <summary>
+    /// 启动 <c>GamePlay</c>。
+    /// </summary>
     public async ValueTask<(Retcode code, GridFightInstance? inst)> StartGamePlay(uint season, uint divisionId, bool isOverLock)
     {
         if (season != CurSeasonId)
@@ -32,6 +35,9 @@ public class GridFightManager(PlayerInstance player) : BasePlayerManager(player)
 
     #region Serialization
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public GridFightQueryInfo ToProto()
     {
         return new GridFightQueryInfo
@@ -41,6 +47,9 @@ public class GridFightManager(PlayerInstance player) : BasePlayerManager(player)
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>RewardInfo</c>。
+    /// </summary>
     public GridFightRewardInfo ToRewardInfo()
     {
         var time = RogueManager.GetCurrentRogueTime();
@@ -59,6 +68,9 @@ public class GridFightManager(PlayerInstance player) : BasePlayerManager(player)
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>GameInfo</c>。
+    /// </summary>
     public GridFightStaticGameInfo ToGameInfo()
     {
         return new GridFightStaticGameInfo
@@ -79,6 +91,9 @@ public class GridFightManager(PlayerInstance player) : BasePlayerManager(player)
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>FightGameValueInfo</c>。
+    /// </summary>
     public GridFightGameValueInfo ToFightGameValueInfo()
     {
         return new GridFightGameValueInfo

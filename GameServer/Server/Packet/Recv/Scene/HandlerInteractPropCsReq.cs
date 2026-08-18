@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Scene;
 [Opcode(CmdIds.InteractPropCsReq)]
 public class HandlerInteractPropCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>InteractPropCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = InteractPropCsReq.Parser.ParseFrom(data);

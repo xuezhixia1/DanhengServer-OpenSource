@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.Command.Command.Cmd;
 [CommandInfo("account", "Game.Command.Account.Desc", "Game.Command.Account.Usage", permission: "egglink.manage")]
 public class CommandAccount : ICommand
 {
+    /// <summary>
+    /// 创建 <c>Account</c>。
+    /// </summary>
     [CommandMethod("create")]
     public async ValueTask CreateAccount(CommandArg arg)
     {

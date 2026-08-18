@@ -5,6 +5,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Friend;
 
 public class PacketGetPlayerDetailInfoScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>GetPlayerDetailInfoScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketGetPlayerDetailInfoScRsp(PlayerDetailInfo info) : base(CmdIds.GetPlayerDetailInfoScRsp)
     {
         var proto = new GetPlayerDetailInfoScRsp
@@ -15,6 +18,9 @@ public class PacketGetPlayerDetailInfoScRsp : BasePacket
         SetData(proto);
     }
 
+    /// <summary>
+    /// 构造 <c>GetPlayerDetailInfoScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketGetPlayerDetailInfoScRsp() : base(CmdIds.GetPlayerDetailInfoScRsp)
     {
         var proto = new GetPlayerDetailInfoScRsp

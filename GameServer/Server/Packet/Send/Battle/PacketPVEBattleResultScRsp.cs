@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Battle;
 
 public class PacketPVEBattleResultScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>PVEBattleResultScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketPVEBattleResultScRsp() : base(CmdIds.PVEBattleResultScRsp)
     {
         var proto = new PVEBattleResultScRsp
@@ -17,6 +20,9 @@ public class PacketPVEBattleResultScRsp : BasePacket
         SetData(proto);
     }
 
+    /// <summary>
+    /// 构造 <c>PVEBattleResultScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketPVEBattleResultScRsp(PVEBattleResultCsReq req, PlayerInstance player, BattleInstance battle) : base(
         CmdIds.PVEBattleResultScRsp)
     {

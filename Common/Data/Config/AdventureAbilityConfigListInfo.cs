@@ -8,6 +8,9 @@ public class AdventureAbilityConfigListInfo
     public List<AdventureAbilityConfigInfo> AbilityList { get; set; } = [];
     public Dictionary<string, AdventureModifierConfig>? GlobalModifiers { get; set; } = [];
 
+    /// <summary>
+    /// 加载 <c>FromJsonObject</c> 数据。
+    /// </summary>
     public static AdventureAbilityConfigListInfo LoadFromJsonObject(JObject obj)
     {
         AdventureAbilityConfigListInfo info = new();

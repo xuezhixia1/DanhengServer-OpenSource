@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Friend;
 [Opcode(CmdIds.DeleteFriendCsReq)]
 public class HandlerDeleteFriendCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>DeleteFriendCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = DeleteFriendCsReq.Parser.ParseFrom(data);

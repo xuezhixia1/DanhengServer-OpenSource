@@ -128,6 +128,9 @@ public partial class PlayerInstance(PlayerData data)
 
     #region Initializers
 
+    /// <summary>
+    /// 初始化 <c>PlayerInstance</c> 实例。
+    /// </summary>
     public PlayerInstance(int uid) : this(new PlayerData { Uid = uid })
     {
         // new player
@@ -160,6 +163,9 @@ public partial class PlayerInstance(PlayerData data)
         Initialized = true;
     }
 
+    /// <summary>
+    /// 初始化 <c>ialPlayerManager</c>。
+    /// </summary>
     private async ValueTask InitialPlayerManager()
     {
         Uid = Data.Uid;
@@ -248,6 +254,9 @@ public partial class PlayerInstance(PlayerData data)
         await QuestManager!.AcceptQuestByCondition();
     }
 
+    /// <summary>
+    /// 初始化 <c>Database</c>。
+    /// </summary>
     public T InitializeDatabase<T>() where T : BaseDatabaseDataHelper, new()
     {
         var instance = DatabaseHelper.Instance?.GetInstanceOrCreateNew<T>(Uid);
@@ -258,11 +267,17 @@ public partial class PlayerInstance(PlayerData data)
 
     #region Network
 
+    /// <summary>
+    /// 处理 <c>GetToken</c> 事件。
+    /// </summary>
     public async ValueTask OnGetToken()
     {
         if (!Initialized) await InitialPlayerManager();
     }
 
+    /// <summary>
+    /// 处理 <c>Login</c> 事件。
+    /// </summary>
     public async ValueTask OnLogin()
     {
         await SendPacket(new PacketStaminaInfoScNotify(this));
@@ -326,11 +341,17 @@ public partial class PlayerInstance(PlayerData data)
         InvokeOnPlayerLogin(this);
     }
 
+    /// <summary>
+    /// 处理 <c>LogoutAsync</c> 事件。
+    /// </summary>
     public void OnLogoutAsync()
     {
         InvokeOnPlayerLogout(this);
     }
 
+    /// <summary>
+    /// 发送 <c>Packet</c>。
+    /// </summary>
     public async ValueTask SendPacket(BasePacket packet)
     {
         if (Connection?.IsOnline == true) await Connection.SendPacket(packet);
@@ -340,6 +361,9 @@ public partial class PlayerInstance(PlayerData data)
 
     #region Actions
 
+    /// <summary>
+    /// 设置 <c>PlayerHeadFrameId</c>。
+    /// </summary>
     public async ValueTask SetPlayerHeadFrameId(uint headFrameId, long expireTime)
     {
         Data.HeadFrame = new PlayerHeadFrameInfo
@@ -351,6 +375,9 @@ public partial class PlayerInstance(PlayerData data)
         await SendPacket(new PacketPlayerSyncScNotify([new PlayerBoardSync(this)]));
     }
 
+    /// <summary>
+    /// 修改 <c>AvatarPathType</c>。
+    /// </summary>
     public async ValueTask ChangeAvatarPathType(int baseAvatarId, MultiPathAvatarTypeEnum type)
     {
         FormalAvatarInfo avatar;
@@ -391,6 +418,9 @@ public partial class PlayerInstance(PlayerData data)
         }
     }
 
+    /// <summary>
+    /// 修改 <c>AvatarSkin</c>。
+    /// </summary>
     public async ValueTask ChangeAvatarSkin(int avatarId, int skinId)
     {
         PlayerUnlockData!.Skins.TryGetValue(avatarId, out var skins);
@@ -402,6 +432,9 @@ public partial class PlayerInstance(PlayerData data)
         }
     }
 
+    /// <summary>
+    /// 标记 <c>Avatar</c>。
+    /// </summary>
     public async ValueTask<FormalAvatarInfo> MarkAvatar(int avatarId, bool isMarked, bool sendPacket = true)
     {
         var avatar = AvatarManager!.GetFormalAvatar(avatarId)!;
@@ -410,17 +443,26 @@ public partial class PlayerInstance(PlayerData data)
         return avatar;
     }
 
+    /// <summary>
+    /// 添加 <c>Avatar</c>。
+    /// </summary>
     public async ValueTask AddAvatar(int avatarId, bool sync = true, bool notify = true)
     {
         await AvatarManager!.AddAvatar(avatarId, sync, notify);
     }
 
+    /// <summary>
+    /// 扣除玩家体力并更新恢复时间。
+    /// </summary>
     public async ValueTask SpendStamina(int staminaCost)
     {
         Data.Stamina -= staminaCost;
         await SendPacket(new PacketStaminaInfoScNotify(this));
     }
 
+    /// <summary>
+    /// 处理 <c>AddExp</c> 事件。
+    /// </summary>
     public void OnAddExp()
     {
         GameData.PlayerLevelConfigData.TryGetValue(Data.Level, out var config);
@@ -441,6 +483,9 @@ public partial class PlayerInstance(PlayerData data)
         OnLevelChange();
     }
 
+    /// <summary>
+    /// 处理 <c>LevelChange</c> 事件。
+    /// </summary>
     public void OnLevelChange()
     {
         if (!ConfigManager.Config.ServerOption.AutoUpgradeWorldLevel) return;
@@ -452,6 +497,9 @@ public partial class PlayerInstance(PlayerData data)
         if (Data.WorldLevel != worldLevel) Data.WorldLevel = worldLevel;
     }
 
+    /// <summary>
+    /// 处理 <c>StaminaRecover</c> 事件。
+    /// </summary>
     public async ValueTask OnStaminaRecover()
     {
         var sendPacket = false;
@@ -477,6 +525,9 @@ public partial class PlayerInstance(PlayerData data)
         if (sendPacket) await SendPacket(new PacketStaminaInfoScNotify(this));
     }
 
+    /// <summary>
+    /// 处理 <c>HeartBeat</c> 事件。
+    /// </summary>
     public async ValueTask OnHeartBeat()
     {
         await OnStaminaRecover();
@@ -494,6 +545,9 @@ public partial class PlayerInstance(PlayerData data)
         DatabaseHelper.ToSaveUidList.SafeAdd(Uid);
     }
 
+    /// <summary>
+    /// 获取 <c>Component</c>。
+    /// </summary>
     public T GetComponent<T>() where T : BasePlayerComponent
     {
         return Components.OfType<T>().FirstOrDefault() ??
@@ -504,11 +558,17 @@ public partial class PlayerInstance(PlayerData data)
 
     #region Serialization
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public PlayerBasicInfo ToProto()
     {
         return Data.ToProto();
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>SimpleProto</c>。
+    /// </summary>
     public PlayerSimpleInfo ToSimpleProto()
     {
         return Data.ToSimpleProto(FriendOnlineStatus.Online);

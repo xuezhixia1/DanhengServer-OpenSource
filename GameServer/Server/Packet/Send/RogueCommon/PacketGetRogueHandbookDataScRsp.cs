@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.RogueCommon;
 
 public class PacketGetRogueHandbookDataScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>GetRogueHandbookDataScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketGetRogueHandbookDataScRsp() : base(CmdIds.GetRogueHandbookDataScRsp)
     {
         var proto = new GetRogueHandbookDataScRsp

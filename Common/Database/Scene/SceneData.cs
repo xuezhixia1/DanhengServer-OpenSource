@@ -49,6 +49,9 @@ public class SceneData : BaseDatabaseDataHelper
     [SugarColumn(IsJson = true, ColumnDataType = "TEXT")]
     public Dictionary<int, SwitchHandInfo> SwitchHandData { get; set; } = new();
 
+    /// <summary>
+    /// 获取 <c>FloorSavedValue</c>。
+    /// </summary>
     public int GetFloorSavedValue(int floorId, string key)
     {
         if (FloorSavedData.TryGetValue(floorId, out var data) && data.TryGetValue(key, out var value)) return value;
@@ -61,6 +64,9 @@ public class SceneData : BaseDatabaseDataHelper
         return savedValue?.DefaultValue ?? 0;
     }
 
+    /// <summary>
+    /// 获取 <c>FloorSavedValues</c>。
+    /// </summary>
     public Dictionary<string, int> GetFloorSavedValues(int floorId)
     {
         var floor = GameData.GetFloorInfo(floorId);
@@ -82,6 +88,9 @@ public class SwitchHandInfo
     public uint State { get; set; } = 101;
     public byte[] ByteValue { get; set; } = [];
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public HandInfo ToProto()
     {
         return new HandInfo
@@ -124,6 +133,9 @@ public class ScenePropTimelineData
     public bool BoolValue { get; set; }
     public string ByteValue { get; set; } = ""; // Base64
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public PropTimelineInfo ToProto()
     {
         return new PropTimelineInfo
@@ -141,6 +153,9 @@ public class SceneMarkedChestData
     public int FloorId { get; set; }
     public int PlaneId { get; set; }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public MarkChestInfo ToProto()
     {
         return new MarkChestInfo

@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Friend;
 
 public class PacketGetFriendRecommendListInfoScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>GetFriendRecommendListInfoScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketGetFriendRecommendListInfoScRsp(List<PlayerData> friends)
         : base(CmdIds.GetFriendRecommendListInfoScRsp)
     {

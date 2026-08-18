@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.SwitchHand;
 
 public class PacketSwitchHandUpdateScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>SwitchHandUpdateScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketSwitchHandUpdateScRsp(SwitchHandInfo info, HandOperationInfo? operationInfo) : base(
         CmdIds.SwitchHandUpdateScRsp)
     {
@@ -17,6 +20,9 @@ public class PacketSwitchHandUpdateScRsp : BasePacket
         SetData(proto);
     }
 
+    /// <summary>
+    /// 构造 <c>SwitchHandUpdateScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketSwitchHandUpdateScRsp(Retcode ret, HandOperationInfo? operationInfo) : base(
         CmdIds.SwitchHandUpdateScRsp)
     {

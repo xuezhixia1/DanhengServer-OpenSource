@@ -33,11 +33,17 @@ public class DanhengListener
     private static IKcpMultiplexConnection? Multiplex => KCPTransport?.Connection;
     private static uint PORT => ConfigManager.Config.GameServer.Port;
 
+    /// <summary>
+    /// 获取 <c>ConnectionByEndPoint</c>。
+    /// </summary>
     public static DanhengConnection? GetConnectionByEndPoint(IPEndPoint ep)
     {
         return Connections.Values.FirstOrDefault(c => c.RemoteEndPoint.Equals(ep));
     }
 
+    /// <summary>
+    /// 启动 <c>Listener</c>。
+    /// </summary>
     public static void StartListener()
     {
         ListenAddress = new IPEndPoint(IPAddress.Parse(ConfigManager.Config.GameServer.BindAddress), (int)PORT);
@@ -49,12 +55,18 @@ public class DanhengListener
             ConfigManager.Config.GameServer.GetDisplayAddress()));
     }
 
+    /// <summary>
+    /// 注册 <c>Connection</c>。
+    /// </summary>
     private static void RegisterConnection(DanhengConnection con)
     {
         if (!con.ConversationId.HasValue) return;
         Connections[con.ConversationId.Value] = con;
     }
 
+    /// <summary>
+    /// 注销 <c>Connection</c>。
+    /// </summary>
     public static void UnregisterConnection(DanhengConnection con)
     {
         if (!con.ConversationId.HasValue) return;
@@ -66,6 +78,9 @@ public class DanhengListener
         }
     }
 
+    /// <summary>
+    /// 处理 <c>Handshake</c>。
+    /// </summary>
     public static async Task HandleHandshake(UdpReceiveResult rcv)
     {
         try
@@ -118,6 +133,9 @@ public class DanhengListener
         }
     }
 
+    /// <summary>
+    /// 接取或接受 <c>Connection</c>。
+    /// </summary>
     private static async Task AcceptConnection(UdpReceiveResult rcv, int enet)
     {
         var convId = Connections.GetNextAvailableIndex();
@@ -128,6 +146,9 @@ public class DanhengListener
         await SendHandshakeResponse(con, enet);
     }
 
+    /// <summary>
+    /// 发送 <c>HandshakeResponse</c>。
+    /// </summary>
     private static async Task SendHandshakeResponse(DanhengConnection user, int enet)
     {
         if (user == null || UDPClient == null || !user.ConversationId.HasValue) return;
@@ -142,6 +163,9 @@ public class DanhengListener
         await UDPClient.SendAsync(data, data.Length, user.RemoteEndPoint);
     }
 
+    /// <summary>
+    /// 发送 <c>DisconnectPacket</c>。
+    /// </summary>
     public static async Task SendDisconnectPacket(DanhengConnection user, int code)
     {
         if (user == null || UDPClient == null || !user.ConversationId.HasValue) return;

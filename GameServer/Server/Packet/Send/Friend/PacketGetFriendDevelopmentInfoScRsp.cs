@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Friend;
 
 public class PacketGetFriendDevelopmentInfoScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>GetFriendDevelopmentInfoScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketGetFriendDevelopmentInfoScRsp(Retcode code) : base(CmdIds.GetFriendDevelopmentInfoScRsp)
     {
         var proto = new GetFriendDevelopmentInfoScRsp
@@ -17,6 +20,9 @@ public class PacketGetFriendDevelopmentInfoScRsp : BasePacket
         SetData(proto);
     }
 
+    /// <summary>
+    /// 构造 <c>GetFriendDevelopmentInfoScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketGetFriendDevelopmentInfoScRsp(FriendRecordData data) : base(CmdIds.GetFriendDevelopmentInfoScRsp)
     {
         foreach (var friendDevelopmentInfoPb in data.DevelopmentInfos.ToArray())

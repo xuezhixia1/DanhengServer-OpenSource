@@ -8,6 +8,9 @@ public class SceneTaskTrigger(PlayerInstance player)
 {
     public PlayerInstance Player { get; } = player;
 
+    /// <summary>
+    /// 触发 <c>Floor</c>。
+    /// </summary>
     public void TriggerFloor(int planeId, int floorId)
     {
         GameData.GetFloorInfo(planeId, floorId, out var floor);
@@ -24,6 +27,9 @@ public class SceneTaskTrigger(PlayerInstance player)
         }
     }
 
+    /// <summary>
+    /// 触发 <c>Group</c>。
+    /// </summary>
     public void TriggerGroup(int planeId, int floorId, int groupId)
     {
         GameData.GetFloorInfo(planeId, floorId, out var floor);

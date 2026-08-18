@@ -9,6 +9,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Scene;
 
 public class PacketGetSceneMapInfoScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>GetSceneMapInfoScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketGetSceneMapInfoScRsp(GetSceneMapInfoCsReq req, PlayerInstance player) : base(
         CmdIds.GetSceneMapInfoScRsp)
     {

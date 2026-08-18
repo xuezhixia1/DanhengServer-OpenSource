@@ -12,6 +12,9 @@ public class SummonUnitLevelTask
 {
     #region Task Condition
 
+    /// <summary>
+    /// 判断 <c>IsContainAdventureModifier</c> 条件是否成立。
+    /// </summary>
     public async ValueTask<object?> ByIsContainAdventureModifier(TaskConfigInfo act,
         List<BaseGameEntity> targetEntities,
         EntitySummonUnit? summonUnit)
@@ -25,12 +28,18 @@ public class SummonUnitLevelTask
 
     #region Manage
 
+    /// <summary>
+    /// 触发 <c>Tasks</c>。
+    /// </summary>
     public void TriggerTasks(List<TaskConfigInfo> tasks, List<BaseGameEntity> targetEntities,
         EntitySummonUnit? summonUnit)
     {
         foreach (var task in tasks) TriggerTask(task, targetEntities, summonUnit);
     }
 
+    /// <summary>
+    /// 触发 <c>Task</c>。
+    /// </summary>
     public void TriggerTask(TaskConfigInfo act, List<BaseGameEntity> targetEntities, EntitySummonUnit? summonUnit)
     {
         try
@@ -49,6 +58,9 @@ public class SummonUnitLevelTask
         }
     }
 
+    /// <summary>
+    /// 获取 <c>ExecuteTask</c>；不存在时创建。
+    /// </summary>
     private ExecuteTask? GetOrCreateExecuteTask(string methodName)
     {
         // try to get from cache
@@ -71,6 +83,9 @@ public class SummonUnitLevelTask
 
     #region Task
 
+    /// <summary>
+    /// 筛选或判断 <c>TaskList</c>。
+    /// </summary>
     public async ValueTask<object?> PredicateTaskList(TaskConfigInfo act, List<BaseGameEntity> targetEntities,
         EntitySummonUnit? summonUnit)
     {
@@ -94,6 +109,9 @@ public class SummonUnitLevelTask
         return null;
     }
 
+    /// <summary>
+    /// 添加 <c>MazeBuff</c>。
+    /// </summary>
     public async ValueTask<object?> AddMazeBuff(TaskConfigInfo act, List<BaseGameEntity> targetEntities,
         EntitySummonUnit? summonUnit)
     {
@@ -117,6 +135,9 @@ public class SummonUnitLevelTask
         return null;
     }
 
+    /// <summary>
+    /// 移除 <c>MazeBuff</c>。
+    /// </summary>
     public async ValueTask<object?> RemoveMazeBuff(TaskConfigInfo act, List<BaseGameEntity> targetEntities,
         EntitySummonUnit? summonUnit)
     {
@@ -132,6 +153,9 @@ public class SummonUnitLevelTask
         return null;
     }
 
+    /// <summary>
+    /// 刷新 <c>MazeBuffTime</c>。
+    /// </summary>
     public async ValueTask<object?> RefreshMazeBuffTime(TaskConfigInfo act, List<BaseGameEntity> targetEntities,
         EntitySummonUnit? summonUnit)
     {
@@ -153,6 +177,9 @@ public class SummonUnitLevelTask
         return null;
     }
 
+    /// <summary>
+    /// 触发 <c>HitProp</c>。
+    /// </summary>
     public async ValueTask<object?> TriggerHitProp(TaskConfigInfo act, List<BaseGameEntity> targetEntities,
         EntitySummonUnit? summonUnit)
     {

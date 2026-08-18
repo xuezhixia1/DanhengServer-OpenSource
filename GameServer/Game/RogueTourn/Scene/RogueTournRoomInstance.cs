@@ -19,6 +19,9 @@ public class RogueTournRoomInstance(int roomIndex, RogueTournLevelInstance level
 
     public RogueTournRoomConfig? Config { get; set; }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public RogueTournRoomList ToProto()
     {
         return new RogueTournRoomList
@@ -29,6 +32,9 @@ public class RogueTournRoomInstance(int roomIndex, RogueTournLevelInstance level
         };
     }
 
+    /// <summary>
+    /// 初始化当前组件。
+    /// </summary>
     public void Init(RogueTournRoomTypeEnum type)
     {
         if (Status is RogueTournRoomStatus.Processing or RogueTournRoomStatus.Finish)
@@ -85,6 +91,9 @@ public class RogueTournRoomInstance(int roomIndex, RogueTournLevelInstance level
             .RandomElement();
     }
 
+    /// <summary>
+    /// 获取 <c>LoadGroupList</c>。
+    /// </summary>
     public List<int> GetLoadGroupList()
     {
         var groupList = new List<int>();

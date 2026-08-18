@@ -16,6 +16,9 @@ namespace EggLink.DanhengServer.GameServer.Game.MultiPlayer.MarbleGame;
 
 public class MarbleGameRoomInstance : BaseMultiPlayerGameRoomInstance
 {
+    /// <summary>
+    /// 初始化 <c>MarbleGameRoomInstance</c> 实例。
+    /// </summary>
     public MarbleGameRoomInstance(long roomId, LobbyRoomInstance parentLobby) : base(roomId, parentLobby)
     {
         // random move team type
@@ -33,6 +36,9 @@ public class MarbleGameRoomInstance : BaseMultiPlayerGameRoomInstance
     public int TurnCount { get; set; }
     public long WaitingOperationEndTime { get; set; }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public MarbleGameInfo ToProto()
     {
         return new MarbleGameInfo
@@ -55,16 +61,25 @@ public class MarbleGameRoomInstance : BaseMultiPlayerGameRoomInstance
 
     #region Player
 
+    /// <summary>
+    /// 向房间广播 <c>ToRoom</c>。
+    /// </summary>
     public async ValueTask BroadCastToRoom(BasePacket packet)
     {
         foreach (var player in Players) await player.SendPacket(packet);
     }
 
+    /// <summary>
+    /// 向房间广播 <c>ToRoomPlayer</c>。
+    /// </summary>
     public async ValueTask BroadCastToRoomPlayer(BasePacket packet)
     {
         foreach (var player in Players.Where(x => !x.LeaveGame)) await player.LobbyPlayer.Player.SendPacket(packet);
     }
 
+    /// <summary>
+    /// 进入 <c>Game</c>。
+    /// </summary>
     public async ValueTask EnterGame(int uid)
     {
         var player = GetPlayerById(uid);
@@ -79,6 +94,9 @@ public class MarbleGameRoomInstance : BaseMultiPlayerGameRoomInstance
                 MarbleNetWorkMsgEnum.GameStart, this));
     }
 
+    /// <summary>
+    /// 处理 <c>PlayerHeartBeat</c> 事件。
+    /// </summary>
     public async ValueTask OnPlayerHeartBeat()
     {
         var curTime = Extensions.GetUnixMs();
@@ -87,6 +105,9 @@ public class MarbleGameRoomInstance : BaseMultiPlayerGameRoomInstance
             await SwitchTurn();
     }
 
+    /// <summary>
+    /// 检查 <c>PlayerWin</c> 是否满足要求。
+    /// </summary>
     public List<MarbleGameBaseSyncData> CheckPlayerWin()
     {
         var winPlayer = Players.OfType<MarbleGamePlayerInstance>().FirstOrDefault(x => x.Score >= 6);
@@ -100,6 +121,9 @@ public class MarbleGameRoomInstance : BaseMultiPlayerGameRoomInstance
         return syncData;
     }
 
+    /// <summary>
+    /// 结束 <c>Game</c>。
+    /// </summary>
     public async ValueTask EndGame()
     {
         // end game
@@ -119,6 +143,9 @@ public class MarbleGameRoomInstance : BaseMultiPlayerGameRoomInstance
 
     #region Handler
 
+    /// <summary>
+    /// 处理 <c>GeneralRequest</c>。
+    /// </summary>
     public async ValueTask HandleGeneralRequest(MarbleGamePlayerInstance player, uint msgType, byte[] reqData)
     {
         var messageType = (MarbleNetWorkMsgEnum)msgType;
@@ -147,6 +174,9 @@ public class MarbleGameRoomInstance : BaseMultiPlayerGameRoomInstance
         }
     }
 
+    /// <summary>
+    /// 加载 <c>Finish</c> 数据。
+    /// </summary>
     public async ValueTask LoadFinish(MarbleGamePlayerInstance player)
     {
         player.Phase = MarblePlayerPhaseEnum.LoadFinish;
@@ -157,6 +187,9 @@ public class MarbleGameRoomInstance : BaseMultiPlayerGameRoomInstance
                 [new MarblePerformanceSyncData(MarbleNetWorkMsgEnum.SyncNotify)]));
     }
 
+    /// <summary>
+    /// 执行 <c>anceFinish</c>。
+    /// </summary>
     public async ValueTask PerformanceFinish(MarbleGamePlayerInstance player)
     {
         player.Phase = MarblePlayerPhaseEnum.PerformanceFinish;
@@ -166,6 +199,9 @@ public class MarbleGameRoomInstance : BaseMultiPlayerGameRoomInstance
             await RoundStart();
     }
 
+    /// <summary>
+    /// 处理 <c>SimulateFinish</c>。
+    /// </summary>
     public async ValueTask HandleSimulateFinish(MarbleGamePlayerInstance player)
     {
         player.Phase = MarblePlayerPhaseEnum.SimulateFinish;
@@ -179,6 +215,9 @@ public class MarbleGameRoomInstance : BaseMultiPlayerGameRoomInstance
 
     #region Round
 
+    /// <summary>
+    /// 开始当前回合并同步回合状态。
+    /// </summary>
     public async ValueTask RoundStart()
     {
         CurRound++;
@@ -197,6 +236,9 @@ public class MarbleGameRoomInstance : BaseMultiPlayerGameRoomInstance
         TurnCount++;
     }
 
+    /// <summary>
+    /// 切换 <c>Turn</c>。
+    /// </summary>
     public async ValueTask SwitchTurn()
     {
         var moveCount = Players.OfType<MarbleGamePlayerInstance>()
@@ -223,6 +265,9 @@ public class MarbleGameRoomInstance : BaseMultiPlayerGameRoomInstance
         TurnCount++;
     }
 
+    /// <summary>
+    /// 结束当前回合并执行结算。
+    /// </summary>
     public async ValueTask RoundEnd()
     {
         FirstMoveTeamType = FirstMoveTeamType == MarbleTeamType.TeamA ? MarbleTeamType.TeamB : MarbleTeamType.TeamA;
@@ -245,6 +290,9 @@ public class MarbleGameRoomInstance : BaseMultiPlayerGameRoomInstance
 
     #region Collision
 
+    /// <summary>
+    /// 处理 <c>Launch</c>。
+    /// </summary>
     public async ValueTask HandleLaunch(int itemId, Vector2 rotation)
     {
         WaitingOperationEndTime = 0;
@@ -454,6 +502,9 @@ public class MarbleGameRoomInstance : BaseMultiPlayerGameRoomInstance
         if (winData.Count > 0) await EndGame();
     }
 
+    /// <summary>
+    /// 执行 <c>Damage</c>。
+    /// </summary>
     public List<BaseMarbleGameSyncData> DoDamage(MarbleGameSealInstance attacker, MarbleGameSealInstance target,
         float time)
     {
@@ -483,6 +534,9 @@ public class MarbleGameRoomInstance : BaseMultiPlayerGameRoomInstance
         return syncData;
     }
 
+    /// <summary>
+    /// 复活本局中已失效的全部印章单位。
+    /// </summary>
     public List<BaseMarbleGameSyncData> ReviveAllDeadSeals(float time)
     {
         List<BaseMarbleGameSyncData> syncData = [];

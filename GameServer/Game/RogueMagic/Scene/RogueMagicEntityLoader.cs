@@ -22,6 +22,9 @@ public class RogueMagicEntityLoader(SceneInstance scene, PlayerInstance player) 
     public PlayerInstance Player = player;
     public List<int> RogueDoorPropIds = [1033, 1034, 1035, 1036, 1037, 1000, 1053, 1054, 1055, 1056, 1057];
 
+    /// <summary>
+    /// 加载 <c>Entity</c> 数据。
+    /// </summary>
     public override async ValueTask LoadEntity()
     {
         if (Scene.IsLoaded) return;
@@ -41,6 +44,9 @@ public class RogueMagicEntityLoader(SceneInstance scene, PlayerInstance player) 
         Scene.IsLoaded = true;
     }
 
+    /// <summary>
+    /// 加载 <c>Group</c> 数据。
+    /// </summary>
     public override async ValueTask<List<BaseGameEntity>?> LoadGroup(GroupInfo info, bool forceLoad = false)
     {
         var entityList = new List<BaseGameEntity>();
@@ -74,6 +80,9 @@ public class RogueMagicEntityLoader(SceneInstance scene, PlayerInstance player) 
         return entityList;
     }
 
+    /// <summary>
+    /// 加载 <c>Npc</c> 数据。
+    /// </summary>
     public override async ValueTask<EntityNpc?> LoadNpc(NpcInfo info, GroupInfo group, bool sendPacket = false)
     {
         if (info.IsClientOnly || info.IsDelete) return null;
@@ -94,6 +103,9 @@ public class RogueMagicEntityLoader(SceneInstance scene, PlayerInstance player) 
         return npc;
     }
 
+    /// <summary>
+    /// 加载 <c>Monster</c> 数据。
+    /// </summary>
     public override async ValueTask<EntityMonster?> LoadMonster(MonsterInfo info, GroupInfo group,
         bool sendPacket = false)
     {
@@ -175,6 +187,9 @@ public class RogueMagicEntityLoader(SceneInstance scene, PlayerInstance player) 
         return entity;
     }
 
+    /// <summary>
+    /// 加载 <c>Prop</c> 数据。
+    /// </summary>
     public override async ValueTask<EntityProp?> LoadProp(PropInfo info, GroupInfo group, bool sendPacket = false)
     {
         var room = Player.RogueMagicManager?.RogueMagicInstance?.CurLevel?.CurRoom;

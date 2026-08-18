@@ -5,6 +5,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Mission;
 
 public class PacketAcceptMainMissionScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>AcceptMainMissionScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketAcceptMainMissionScRsp(uint missionId) : base(CmdIds.AcceptMainMissionScRsp)
     {
         var proto = new AcceptMainMissionScRsp

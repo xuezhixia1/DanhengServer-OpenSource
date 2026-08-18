@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Scene;
 [Opcode(CmdIds.SceneCastSkillCostMpCsReq)]
 public class HandlerSceneCastSkillCostMpCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>SceneCastSkillCostMpCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = SceneCastSkillCostMpCsReq.Parser.ParseFrom(data);

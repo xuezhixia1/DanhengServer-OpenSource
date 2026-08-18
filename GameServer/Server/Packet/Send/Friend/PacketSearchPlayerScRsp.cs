@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Friend;
 
 public class PacketSearchPlayerScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>SearchPlayerScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketSearchPlayerScRsp() : base(CmdIds.SearchPlayerScRsp)
     {
         var proto = new SearchPlayerScRsp
@@ -16,6 +19,9 @@ public class PacketSearchPlayerScRsp : BasePacket
         SetData(proto);
     }
 
+    /// <summary>
+    /// 构造 <c>SearchPlayerScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketSearchPlayerScRsp(List<PlayerData> data) : base(CmdIds.SearchPlayerScRsp)
     {
         var proto = new SearchPlayerScRsp();

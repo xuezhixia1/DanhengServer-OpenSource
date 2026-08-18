@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Tutorial;
 
 public class PacketGetTutorialGuideScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>GetTutorialGuideScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketGetTutorialGuideScRsp(PlayerInstance player) : base(CmdIds.GetTutorialGuideScRsp)
     {
         var proto = new GetTutorialGuideScRsp();

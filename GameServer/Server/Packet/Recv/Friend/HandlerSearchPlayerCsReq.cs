@@ -8,6 +8,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Friend;
 [Opcode(CmdIds.SearchPlayerCsReq)]
 public class HandlerSearchPlayerCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>SearchPlayerCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = SearchPlayerCsReq.Parser.ParseFrom(data);

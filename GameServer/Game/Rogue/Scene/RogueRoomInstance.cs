@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Game.Rogue.Scene;
 
 public class RogueRoomInstance
 {
+    /// <summary>
+    /// 初始化 <c>RogueRoomInstance</c> 实例。
+    /// </summary>
     public RogueRoomInstance(RogueMapExcel excel)
     {
         SiteId = excel.SiteID;
@@ -23,6 +26,9 @@ public class RogueRoomInstance
     public List<int> NextSiteIds { get; set; }
     public RogueRoomExcel Excel { get; set; }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public RogueRoom ToProto()
     {
         return new RogueRoom

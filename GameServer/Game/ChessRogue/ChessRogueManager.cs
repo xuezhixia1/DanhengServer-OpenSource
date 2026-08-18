@@ -17,6 +17,9 @@ public class ChessRogueManager(PlayerInstance player) : BasePlayerManager(player
 
     #region Game Management
 
+    /// <summary>
+    /// 启动 <c>Rogue</c>。
+    /// </summary>
     public async ValueTask StartRogue(int aeonId, List<uint> avatarIds, int areaId, int branchId,
         List<int> difficultyIds, List<int> disableAeonIdList)
     {
@@ -53,6 +56,9 @@ public class ChessRogueManager(PlayerInstance player) : BasePlayerManager(player
 
     #region Dice Management
 
+    /// <summary>
+    /// 获取 <c>Dice</c>。
+    /// </summary>
     public ChessRogueNousDiceData GetDice(int branchId)
     {
         ChessRogueNousData.RogueDiceData.TryGetValue(branchId, out var diceData);
@@ -69,6 +75,9 @@ public class ChessRogueManager(PlayerInstance player) : BasePlayerManager(player
         return diceData;
     }
 
+    /// <summary>
+    /// 设置 <c>Dice</c>。
+    /// </summary>
     public ChessRogueNousDiceData SetDice(int branchId, Dictionary<int, int> surfaceId)
     {
         ChessRogueNousData.RogueDiceData.TryGetValue(branchId, out var diceData);
@@ -91,6 +100,9 @@ public class ChessRogueManager(PlayerInstance player) : BasePlayerManager(player
         return diceData;
     }
 
+    /// <summary>
+    /// 设置 <c>Dice</c>。
+    /// </summary>
     public ChessRogueNousDiceData SetDice(int branchId, int index, int surfaceId)
     {
         ChessRogueNousData.RogueDiceData.TryGetValue(branchId, out var diceData);
@@ -111,6 +123,9 @@ public class ChessRogueManager(PlayerInstance player) : BasePlayerManager(player
         return diceData;
     }
 
+    /// <summary>
+    /// 设置 <c>Dice</c>。
+    /// </summary>
     public ChessRogueNousDiceData SetDice(ChessRogueDice dice)
     {
         var branchId = (int)dice.BranchId;
@@ -137,6 +152,9 @@ public class ChessRogueManager(PlayerInstance player) : BasePlayerManager(player
 
     #region Serialization
 
+    /// <summary>
+    /// 将当前对象转换为 <c>GetInfo</c>。
+    /// </summary>
     public ChessRogueGetInfo ToGetInfo()
     {
         var info = new ChessRogueGetInfo
@@ -159,6 +177,9 @@ public class ChessRogueManager(PlayerInstance player) : BasePlayerManager(player
         return info;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>GameInfo</c>。
+    /// </summary>
     public ChessRogueGameInfo ToGameInfo()
     {
         if (RogueInstance != null) return RogueInstance.ToRogueGameInfo();
@@ -182,6 +203,9 @@ public class ChessRogueManager(PlayerInstance player) : BasePlayerManager(player
         return info;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>QueryInfo</c>。
+    /// </summary>
     public ChessRogueQueryInfo ToQueryInfo()
     {
         var info = new ChessRogueQueryInfo
@@ -204,6 +228,9 @@ public class ChessRogueManager(PlayerInstance player) : BasePlayerManager(player
         return info;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>LevelInfo</c>。
+    /// </summary>
     public ChessRogueLevelInfo ToLevelInfo()
     {
         var proto = new ChessRogueLevelInfo
@@ -219,6 +246,9 @@ public class ChessRogueManager(PlayerInstance player) : BasePlayerManager(player
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>AeonInfo</c>。
+    /// </summary>
     public ChessRogueQueryAeonInfo ToAeonInfo()
     {
         var proto = new ChessRogueQueryAeonInfo();
@@ -235,6 +265,9 @@ public class ChessRogueManager(PlayerInstance player) : BasePlayerManager(player
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>RogueAeonInfo</c>。
+    /// </summary>
     public ChessRogueAeonInfo ToRogueAeonInfo()
     {
         var proto = new ChessRogueAeonInfo
@@ -252,6 +285,9 @@ public class ChessRogueManager(PlayerInstance player) : BasePlayerManager(player
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>DiceInfo</c>。
+    /// </summary>
     public ChessRogueQueryDiceInfo ToDiceInfo()
     {
         var proto = new ChessRogueQueryDiceInfo
@@ -269,6 +305,9 @@ public class ChessRogueManager(PlayerInstance player) : BasePlayerManager(player
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>RogueDiceInfo</c>。
+    /// </summary>
     public ChessRogueDiceInfo ToRogueDiceInfo()
     {
         var proto = new ChessRogueDiceInfo();
@@ -276,6 +315,9 @@ public class ChessRogueManager(PlayerInstance player) : BasePlayerManager(player
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>TalentInfo</c>。
+    /// </summary>
     public ChessRogueTalentInfo ToTalentInfo()
     {
         var talentInfo = new RogueTalentInfoList();
@@ -295,6 +337,9 @@ public class ChessRogueManager(PlayerInstance player) : BasePlayerManager(player
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>LineupInfo</c>。
+    /// </summary>
     public ChessRogueLineupInfo ToLineupInfo()
     {
         var proto = new ChessRogueLineupInfo

@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Game.Activity.Activities;
 
 public class TrialActivityInstance : BaseActivityInstance
 {
+    /// <summary>
+    /// 初始化 <c>TrialActivityInstance</c> 实例。
+    /// </summary>
     public TrialActivityInstance(ActivityManager manager) : base(manager)
     {
         Data = ActivityManager.Data.TrialActivityData;
@@ -14,6 +17,9 @@ public class TrialActivityInstance : BaseActivityInstance
 
     public TrialActivityData Data { get; set; }
 
+    /// <summary>
+    /// 启动 <c>Activity</c>。
+    /// </summary>
     public async ValueTask StartActivity(int stageId)
     {
         var player = ActivityManager.Player;
@@ -31,6 +37,9 @@ public class TrialActivityInstance : BaseActivityInstance
         await player.SendPacket(new PacketStartTrialActivityScRsp((uint)stageId));
     }
 
+    /// <summary>
+    /// 结束 <c>Activity</c>。
+    /// </summary>
     public async ValueTask EndActivity(TrialActivityStatus status = TrialActivityStatus.None)
     {
         var player = ActivityManager.Player!;

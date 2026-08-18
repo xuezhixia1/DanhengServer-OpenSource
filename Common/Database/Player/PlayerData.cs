@@ -59,12 +59,18 @@ public class PlayerData : BaseDatabaseDataHelper
     [SugarColumn(IsJson = true)] public List<int> TakenLevelReward { get; set; } = [];
     [SugarColumn(IsJson = true)] public PrivacySettingsPb PrivacySettings { get; set; } = new();
 
+    /// <summary>
+    /// 获取 <c>PlayerByUid</c>。
+    /// </summary>
     public static PlayerData? GetPlayerByUid(long uid)
     {
         var result = DatabaseHelper.Instance?.GetInstance<PlayerData>((int)uid);
         return result;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public PlayerBasicInfo ToProto()
     {
         return new PlayerBasicInfo
@@ -80,6 +86,9 @@ public class PlayerData : BaseDatabaseDataHelper
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>LobbyProto</c>。
+    /// </summary>
     public LobbyPlayerBasicInfo ToLobbyProto()
     {
         return new LobbyPlayerBasicInfo
@@ -92,6 +101,9 @@ public class PlayerData : BaseDatabaseDataHelper
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>SimpleProto</c>。
+    /// </summary>
     public PlayerSimpleInfo ToSimpleProto(FriendOnlineStatus status)
     {
         if (!GameData.ChatBubbleConfigData.ContainsKey(ChatBubble)) // to avoid npe
@@ -149,6 +161,9 @@ public class PlayerData : BaseDatabaseDataHelper
         return info;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>DetailProto</c>。
+    /// </summary>
     public PlayerDetailInfo ToDetailProto()
     {
         var info = new PlayerDetailInfo
@@ -224,6 +239,9 @@ public class PlayerHeadFrameInfo
     public long HeadFrameExpireTime { get; set; }
     public uint HeadFrameId { get; set; }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public HeadFrameInfo ToProto()
     {
         return new HeadFrameInfo
@@ -242,6 +260,9 @@ public class PrivacySettingsPb
     public bool DisplayBattleRecord { get; set; } = true;
     public bool DisplayCollection { get; set; } = true;
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public PrivacySettings ToProto()
     {
         return new PrivacySettings
@@ -254,6 +275,9 @@ public class PrivacySettingsPb
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>SettingProto</c>。
+    /// </summary>
     public PlayerSettingInfo ToSettingProto()
     {
         return new PlayerSettingInfo

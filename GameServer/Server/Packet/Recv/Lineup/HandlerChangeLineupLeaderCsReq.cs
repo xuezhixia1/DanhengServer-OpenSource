@@ -8,6 +8,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Lineup;
 [Opcode(CmdIds.ChangeLineupLeaderCsReq)]
 public class HandlerChangeLineupLeaderCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>ChangeLineupLeaderCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = ChangeLineupLeaderCsReq.Parser.ParseFrom(data);

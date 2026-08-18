@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Recommend;
 [Opcode(CmdIds.RelicSmartWearUpdatePlanCsReq)]
 public class HandlerRelicSmartWearUpdatePlanCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>RelicSmartWearUpdatePlanCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = RelicSmartWearUpdatePlanCsReq.Parser.ParseFrom(data);

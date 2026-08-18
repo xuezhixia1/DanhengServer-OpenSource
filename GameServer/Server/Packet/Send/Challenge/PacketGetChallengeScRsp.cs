@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Challenge;
 
 public class PacketGetChallengeScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>GetChallengeScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketGetChallengeScRsp(PlayerInstance player) : base(CmdIds.GetChallengeScRsp)
     {
         var proto = new GetChallengeScRsp

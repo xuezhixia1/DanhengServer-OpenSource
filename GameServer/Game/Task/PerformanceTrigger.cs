@@ -8,12 +8,18 @@ public class PerformanceTrigger(PlayerInstance player)
 {
     public PlayerInstance Player { get; } = player;
 
+    /// <summary>
+    /// 触发 <c>PerformanceE</c>。
+    /// </summary>
     public void TriggerPerformanceE(int performanceEId, SubMissionData subMission)
     {
         GameData.PerformanceEData.TryGetValue(performanceEId, out var excel);
         if (excel != null) TriggerPerformanceE(excel, subMission);
     }
 
+    /// <summary>
+    /// 触发 <c>PerformanceE</c>。
+    /// </summary>
     public void TriggerPerformanceE(PerformanceEExcel excel, SubMissionData subMission)
     {
         if (excel.ActInfo == null) return;
@@ -23,12 +29,18 @@ public class PerformanceTrigger(PlayerInstance player)
             Player.TaskManager?.LevelTask.TriggerStartAct(act, subMission);
     }
 
+    /// <summary>
+    /// 触发 <c>PerformanceD</c>。
+    /// </summary>
     public void TriggerPerformanceD(int performanceDId, SubMissionData subMission)
     {
         GameData.PerformanceDData.TryGetValue(performanceDId, out var excel);
         if (excel != null) TriggerPerformanceD(excel, subMission);
     }
 
+    /// <summary>
+    /// 触发 <c>PerformanceD</c>。
+    /// </summary>
     public void TriggerPerformanceD(PerformanceDExcel excel, SubMissionData subMission)
     {
         if (excel.ActInfo == null) return;

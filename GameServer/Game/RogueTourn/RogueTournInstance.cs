@@ -26,6 +26,9 @@ public class RogueTournInstance : BaseRogueInstance
 {
     #region Initializer
 
+    /// <summary>
+    /// 初始化 <c>RogueTournInstance</c> 实例。
+    /// </summary>
     public RogueTournInstance(PlayerInstance player, int areaId) : base(player, RogueSubModeEnum.TournRogue, 0)
     {
         // generate levels
@@ -81,6 +84,9 @@ public class RogueTournInstance : BaseRogueInstance
 
     #region Scene
 
+    /// <summary>
+    /// 进入 <c>NextLayer</c>。
+    /// </summary>
     public async ValueTask EnterNextLayer(int roomIndex, RogueTournRoomTypeEnum type)
     {
         var curInd = Levels.Keys.ToList().IndexOf(CurLayerId);
@@ -92,6 +98,9 @@ public class RogueTournInstance : BaseRogueInstance
         await EnterRoom(1, type);
     }
 
+    /// <summary>
+    /// 进入 <c>Room</c>。
+    /// </summary>
     public async ValueTask EnterRoom(int roomIndex, RogueTournRoomTypeEnum type)
     {
         if (CurLevel == null) return;
@@ -142,6 +151,9 @@ public class RogueTournInstance : BaseRogueInstance
     }
 
 
+    /// <summary>
+    /// 退出 <c>Rogue</c>。
+    /// </summary>
     public async ValueTask QuitRogue()
     {
         Player.LineupManager?.SetExtraLineup(ExtraLineupType.LineupNone, []);
@@ -162,6 +174,9 @@ public class RogueTournInstance : BaseRogueInstance
     public RogueTitanTypeEnum TitanType { get; set; } = RogueTitanTypeEnum.None;
     public RogueTitanBlessInstance RogueTitanBlessInstance { get; set; } = new();
 
+    /// <summary>
+    /// 随机抽取 <c>TitanBless</c>。
+    /// </summary>
     public async ValueTask RollTitanBless(int amount, bool selectType)
     {
         for (var i = 0; i < amount; i++)
@@ -178,6 +193,9 @@ public class RogueTournInstance : BaseRogueInstance
         await Player.SendPacket(new PacketRogueTournTitanUpdateTitanBlessProgressScNotify(this));
     }
 
+    /// <summary>
+    /// 处理 <c>TitanBlessSelect</c>。
+    /// </summary>
     public async ValueTask HandleTitanBlessSelect(int blessId, int location)
     {
         if (RogueActions.Count == 0) return;
@@ -219,6 +237,9 @@ public class RogueTournInstance : BaseRogueInstance
         await UpdateMenu();
     }
 
+    /// <summary>
+    /// 处理 <c>RerollTitanBless</c>。
+    /// </summary>
     public async ValueTask HandleRerollTitanBless(int location)
     {
         if (RogueActions.Count == 0) return;
@@ -236,11 +257,17 @@ public class RogueTournInstance : BaseRogueInstance
 
     #region Buff & Formula
 
+    /// <summary>
+    /// 随机抽取 <c>Buff</c>。
+    /// </summary>
     public override async ValueTask RollBuff(int amount)
     {
         await RollBuff(amount, 2000101);
     }
 
+    /// <summary>
+    /// 随机抽取 <c>Formula</c>。
+    /// </summary>
     public async ValueTask RollFormula(int amount, List<RogueFormulaCategoryEnum> categories)
     {
         var formulaList = GameData.RogueTournFormulaData.Values
@@ -257,6 +284,9 @@ public class RogueTournInstance : BaseRogueInstance
         await UpdateMenu();
     }
 
+    /// <summary>
+    /// 处理 <c>BuffSelect</c>。
+    /// </summary>
     public override async ValueTask HandleBuffSelect(int buffId, int location)
     {
         if (RogueActions.Count == 0) return;
@@ -291,6 +321,9 @@ public class RogueTournInstance : BaseRogueInstance
         await Player.SendPacket(new PacketHandleRogueCommonPendingActionScRsp(action.QueuePosition, location, true));
     }
 
+    /// <summary>
+    /// 添加 <c>Buff</c>。
+    /// </summary>
     public override async ValueTask<RogueCommonActionResult?> AddBuff(int buffId, int level = 1,
         RogueCommonActionResultSourceType source = RogueCommonActionResultSourceType.Dialogue,
         RogueCommonActionResultDisplayType displayType = RogueCommonActionResultDisplayType.Single,
@@ -303,6 +336,9 @@ public class RogueTournInstance : BaseRogueInstance
         return res;
     }
 
+    /// <summary>
+    /// 移除 <c>Buff</c>。
+    /// </summary>
     public override async ValueTask<RogueCommonActionResult?> RemoveBuff(int buffId,
         RogueCommonActionResultSourceType source = RogueCommonActionResultSourceType.Dialogue,
         RogueCommonActionResultDisplayType displayType = RogueCommonActionResultDisplayType.Single,
@@ -315,6 +351,9 @@ public class RogueTournInstance : BaseRogueInstance
         return res;
     }
 
+    /// <summary>
+    /// 添加 <c>BuffList</c>。
+    /// </summary>
     public override async ValueTask AddBuffList(List<BaseRogueBuffExcel> excel)
     {
         await base.AddBuffList(excel);
@@ -322,6 +361,9 @@ public class RogueTournInstance : BaseRogueInstance
         await ExpandFormula();
     }
 
+    /// <summary>
+    /// 展开并激活指定方程。
+    /// </summary>
     public async ValueTask ExpandFormula()
     {
         // expand formula
@@ -366,6 +408,9 @@ public class RogueTournInstance : BaseRogueInstance
         }, RogueCommonActionResultDisplayType.Single));
     }
 
+    /// <summary>
+    /// 处理 <c>FormulaSelect</c>。
+    /// </summary>
     public async ValueTask HandleFormulaSelect(int formulaId, int location)
     {
         if (RogueActions.Count == 0) return;
@@ -393,6 +438,9 @@ public class RogueTournInstance : BaseRogueInstance
             new PacketHandleRogueCommonPendingActionScRsp(action.QueuePosition, location, selectFormula: true));
     }
 
+    /// <summary>
+    /// 移除 <c>Formula</c>。
+    /// </summary>
     public virtual async ValueTask<RogueCommonActionResult?> RemoveFormula(int formulaId,
         RogueCommonActionResultSourceType source = RogueCommonActionResultSourceType.Dialogue,
         RogueCommonActionResultDisplayType displayType = RogueCommonActionResultDisplayType.Single,
@@ -419,6 +467,9 @@ public class RogueTournInstance : BaseRogueInstance
 
     #region Handlers
 
+    /// <summary>
+    /// 处理 <c>BattleStart</c> 事件。
+    /// </summary>
     public override void OnBattleStart(BattleInstance battle)
     {
         base.OnBattleStart(battle);
@@ -487,6 +538,9 @@ public class RogueTournInstance : BaseRogueInstance
         RogueTitanBlessInstance.OnBattleStart(battle);
     }
 
+    /// <summary>
+    /// 处理 <c>BattleEnd</c> 事件。
+    /// </summary>
     public override async ValueTask OnBattleEnd(BattleInstance battle, PVEBattleResultCsReq req)
     {
         foreach (var miracle in RogueMiracles.Values) miracle.OnEndBattle(battle);
@@ -522,6 +576,9 @@ public class RogueTournInstance : BaseRogueInstance
 
     #region Workbench
 
+    /// <summary>
+    /// 处理 <c>Func</c>。
+    /// </summary>
     public async ValueTask<Retcode> HandleFunc(RogueWorkbenchFunc func, RogueWorkbenchContentInfo content)
     {
         switch (func.Excel.FuncType)
@@ -535,6 +592,9 @@ public class RogueTournInstance : BaseRogueInstance
         return Retcode.RetSucc;
     }
 
+    /// <summary>
+    /// 处理 <c>BuffEnhance</c>。
+    /// </summary>
     public async ValueTask<Retcode> HandleBuffEnhance(RogueWorkbenchFunc func, RogueWorkbenchContentInfo content)
     {
         var buffId = content.EnhanceBuffFunc.TargetBuffId;
@@ -553,6 +613,9 @@ public class RogueTournInstance : BaseRogueInstance
         return Retcode.RetSucc;
     }
 
+    /// <summary>
+    /// 处理 <c>BuffReforge</c>。
+    /// </summary>
     public async ValueTask<Retcode> HandleBuffReforge(RogueWorkbenchFunc func, RogueWorkbenchContentInfo content)
     {
         var buffId = content.ReforgeBuffFunc.TargetReforgeBuffId;
@@ -582,6 +645,9 @@ public class RogueTournInstance : BaseRogueInstance
 
     #region Serilization
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public RogueTournCurInfo ToProto()
     {
         return new RogueTournCurInfo
@@ -591,6 +657,9 @@ public class RogueTournInstance : BaseRogueInstance
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>CurGameInfo</c>。
+    /// </summary>
     public RogueTournCurGameInfo ToCurGameInfo()
     {
         return new RogueTournCurGameInfo
@@ -612,6 +681,9 @@ public class RogueTournInstance : BaseRogueInstance
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>BuffInfo</c>。
+    /// </summary>
     public ChessRogueBuffInfo ToBuffInfo()
     {
         return new ChessRogueBuffInfo
@@ -623,6 +695,9 @@ public class RogueTournInstance : BaseRogueInstance
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>GameItemValueInfo</c>。
+    /// </summary>
     public RogueGameItemValue ToGameItemValueInfo()
     {
         return new RogueGameItemValue
@@ -631,6 +706,9 @@ public class RogueTournInstance : BaseRogueInstance
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>LineupInfo</c>。
+    /// </summary>
     public RogueTournLineupInfo ToLineupInfo()
     {
         return new RogueTournLineupInfo
@@ -653,6 +731,9 @@ public class RogueTournInstance : BaseRogueInstance
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>MiracleInfo</c>。
+    /// </summary>
     public ChessRogueMiracleInfo ToMiracleInfo()
     {
         var proto = new ChessRogueMiracleInfo
@@ -667,6 +748,9 @@ public class RogueTournInstance : BaseRogueInstance
     }
 
 
+    /// <summary>
+    /// 将当前对象转换为 <c>LevelInfo</c>。
+    /// </summary>
     public RogueTournLevelInfo ToLevelInfo()
     {
         var proto = new RogueTournLevelInfo
@@ -681,6 +765,9 @@ public class RogueTournInstance : BaseRogueInstance
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>FormulaInfo</c>。
+    /// </summary>
     public RogueTournFormulaInfo ToFormulaInfo()
     {
         var proto = new RogueTournFormulaInfo
@@ -694,6 +781,9 @@ public class RogueTournInstance : BaseRogueInstance
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>GameAreaInfo</c>。
+    /// </summary>
     public RogueTournGameAreaInfo ToGameAreaInfo()
     {
         var proto = new RogueTournGameAreaInfo
@@ -704,6 +794,9 @@ public class RogueTournInstance : BaseRogueInstance
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>CurAreaInfo</c>。
+    /// </summary>
     public RogueTournCurAreaInfo ToCurAreaInfo()
     {
         var proto = new RogueTournCurAreaInfo
@@ -718,6 +811,9 @@ public class RogueTournInstance : BaseRogueInstance
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>CurSceneInfo</c>。
+    /// </summary>
     public RogueTournCurSceneInfo ToCurSceneInfo()
     {
         return new RogueTournCurSceneInfo

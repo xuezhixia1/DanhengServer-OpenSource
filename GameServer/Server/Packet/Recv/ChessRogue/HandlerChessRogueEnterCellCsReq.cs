@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.ChessRogue;
 [Opcode(CmdIds.ChessRogueEnterCellCsReq)]
 public class HandlerChessRogueEnterCellCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>ChessRogueEnterCellCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = ChessRogueEnterCellCsReq.Parser.ParseFrom(data);

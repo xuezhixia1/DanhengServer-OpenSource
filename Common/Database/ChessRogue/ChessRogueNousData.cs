@@ -16,6 +16,9 @@ public class ChessRogueNousDiceData
     public int AreaId { get; set; }
     public int DifficultyLevel { get; set; }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public ChessRogueDice ToProto()
     {
         return new ChessRogueDice

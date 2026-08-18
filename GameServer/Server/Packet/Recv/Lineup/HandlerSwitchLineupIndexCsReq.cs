@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Lineup;
 [Opcode(CmdIds.SwitchLineupIndexCsReq)]
 public class HandlerSwitchLineupIndexCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>SwitchLineupIndexCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = SwitchLineupIndexCsReq.Parser.ParseFrom(data);

@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Tutorial;
 [Opcode(CmdIds.UnlockTutorialCsReq)]
 public class HandlerUnlockTutorialCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>UnlockTutorialCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = UnlockTutorialCsReq.Parser.ParseFrom(data);

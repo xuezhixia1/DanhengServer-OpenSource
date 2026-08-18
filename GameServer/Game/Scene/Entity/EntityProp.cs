@@ -22,6 +22,9 @@ public class EntityProp(SceneInstance scene, MazePropExcel excel, GroupInfo grou
     public override int EntityId { get; set; }
     public override int GroupId { get; set; } = group.Id;
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public override SceneEntityInfo ToProto()
     {
         var prop = new ScenePropInfo
@@ -50,12 +53,18 @@ public class EntityProp(SceneInstance scene, MazePropExcel excel, GroupInfo grou
         };
     }
 
+    /// <summary>
+    /// 设置 <c>State</c>。
+    /// </summary>
     public async ValueTask SetState(PropStateEnum state)
     {
         if (state == State) return;
         await SetState(state, Scene.IsLoaded);
     }
 
+    /// <summary>
+    /// 设置 <c>State</c>。
+    /// </summary>
     public async ValueTask SetState(PropStateEnum state, bool sendPacket)
     {
         //if (State == PropStateEnum.Open) return;  // already open   DO NOT CLOSE AGAIN

@@ -17,11 +17,17 @@ public class LobbyRoomInstance(PlayerInstance owner, long roomId, FightGameMode 
     public int LobbyMode { get; set; } = lobbyMode;
     public bool IsInGame { get; set; }
 
+    /// <summary>
+    /// 向房间广播 <c>ToRoom</c>。
+    /// </summary>
     public async ValueTask BroadCastToRoom(BasePacket packet)
     {
         foreach (var player in Players) await player.Player.SendPacket(packet);
     }
 
+    /// <summary>
+    /// 添加 <c>Player</c>。
+    /// </summary>
     public async ValueTask AddPlayer(PlayerInstance player, List<int> sealList, LobbyCharacterType characterType)
     {
         await AddPlayer(new LobbyPlayerInstance(player, characterType, this)
@@ -30,6 +36,9 @@ public class LobbyRoomInstance(PlayerInstance owner, long roomId, FightGameMode 
         });
     }
 
+    /// <summary>
+    /// 添加 <c>Player</c>。
+    /// </summary>
     public async ValueTask AddPlayer(LobbyPlayerInstance player)
     {
         if (Players.Any(x => x.Player.Uid == player.Player.Uid)) return;
@@ -37,6 +46,9 @@ public class LobbyRoomInstance(PlayerInstance owner, long roomId, FightGameMode 
         Players.Add(player);
     }
 
+    /// <summary>
+    /// 移除 <c>Player</c>。
+    /// </summary>
     public async ValueTask RemovePlayer(int uid)
     {
         var remove = Players.RemoveAll(x => x.Player.Uid == uid);
@@ -48,6 +60,9 @@ public class LobbyRoomInstance(PlayerInstance owner, long roomId, FightGameMode 
             ServerUtils.LobbyServerManager.RemoveLobbyRoom(RoomId);
     }
 
+    /// <summary>
+    /// 在大厅中启动战斗流程。
+    /// </summary>
     public async ValueTask<Retcode> LobbyStartFight()
     {
         // check status
@@ -76,6 +91,9 @@ public class LobbyRoomInstance(PlayerInstance owner, long roomId, FightGameMode 
         return Retcode.RetSucc;
     }
 
+    /// <summary>
+    /// 启动 <c>Fight</c>。
+    /// </summary>
     public async ValueTask<Retcode> StartFight()
     {
         // alrdy check status in lobby start fight
@@ -96,6 +114,9 @@ public class LobbyRoomInstance(PlayerInstance owner, long roomId, FightGameMode 
         return Retcode.RetSucc;
     }
 
+    /// <summary>
+    /// 结束 <c>Fight</c>。
+    /// </summary>
     public async ValueTask<Retcode> EndFight(LobbyPlayerInstance player)
     {
         // alrdy check status in lobby start fight
@@ -105,6 +126,9 @@ public class LobbyRoomInstance(PlayerInstance owner, long roomId, FightGameMode 
         return Retcode.RetSucc;
     }
 
+    /// <summary>
+    /// 获取 <c>PlayerByUid</c>。
+    /// </summary>
     public LobbyPlayerInstance? GetPlayerByUid(int uid)
     {
         var player = Players.FirstOrDefault(x => x.Player.Uid == uid);

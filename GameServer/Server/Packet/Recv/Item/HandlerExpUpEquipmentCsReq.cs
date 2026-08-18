@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Item;
 [Opcode(CmdIds.ExpUpEquipmentCsReq)]
 public class HandlerExpUpEquipmentCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>ExpUpEquipmentCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = ExpUpEquipmentCsReq.Parser.ParseFrom(data);

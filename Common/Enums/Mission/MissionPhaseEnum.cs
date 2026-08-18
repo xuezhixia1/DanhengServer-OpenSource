@@ -13,6 +13,9 @@ public enum MissionPhaseEnum
 
 public static class MissionStatusExtensions
 {
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public static MissionStatus ToProto(this MissionPhaseEnum status)
     {
         return status switch
@@ -25,6 +28,9 @@ public static class MissionStatusExtensions
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>StateEnum</c>。
+    /// </summary>
     public static SubMissionStateEnum ToStateEnum(this MissionPhaseEnum status)
     {
         return status switch

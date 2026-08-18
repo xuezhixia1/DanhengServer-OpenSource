@@ -5,12 +5,18 @@ namespace EggLink.DanhengServer.GameServer.Game.MultiPlayer.MarbleGame.Seal;
 
 public abstract class BaseMarbleGameSyncData
 {
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public abstract MarbleGameSyncData ToProto();
 }
 
 public class MarbleGameScoreSyncData(int playerAScore, int playerBScore, MarbleFrameType frameType)
     : BaseMarbleGameSyncData
 {
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public override MarbleGameSyncData ToProto()
     {
         return new MarbleGameSyncData
@@ -28,6 +34,9 @@ public class MarbleGameHpChangeSyncData(
     int changeValue,
     float time = 0f) : MarbleGameSealSyncData(inst, frameType)
 {
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public override MarbleGameSyncData ToProto()
     {
         return new MarbleGameSyncData
@@ -49,6 +58,9 @@ public class MarbleGameEffectSyncData(
     int skillId,
     float time = 0f) : MarbleGameSealSyncData(inst, frameType)
 {
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public override MarbleGameSyncData ToProto()
     {
         return new MarbleGameSyncData
@@ -67,6 +79,9 @@ public class MarbleGameSealSyncData(MarbleGameSealInstance inst, MarbleFrameType
     public MarbleGameSealInstance Instance { get; set; } = inst.Clone();
     public MarbleFrameType FrameType { get; set; } = frameType;
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public override MarbleGameSyncData ToProto()
     {
         return new MarbleGameSyncData
@@ -87,6 +102,9 @@ public class MarbleGameSealSyncData(MarbleGameSealInstance inst, MarbleFrameType
 public class MarbleGameSealActionSyncData(MarbleGameSealInstance inst, MarbleFrameType frameType, float time = 0)
     : MarbleGameSealSyncData(inst, frameType)
 {
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public override MarbleGameSyncData ToProto()
     {
         return new MarbleGameSyncData
@@ -108,6 +126,9 @@ public class MarbleGameSealActionSyncData(MarbleGameSealInstance inst, MarbleFra
 public class MarbleGameSealLaunchStopSyncData(MarbleGameSealInstance inst, MarbleFrameType frameType, float time = 0)
     : MarbleGameSealSyncData(inst, frameType)
 {
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public override MarbleGameSyncData ToProto()
     {
         return new MarbleGameSyncData
@@ -133,6 +154,9 @@ public class MarbleGameSealCollisionSyncData(
     Vector2 collidePos,
     MarbleSealVector? targetVelocity) : MarbleGameSealSyncData(inst, MarbleFrameType.Collide)
 {
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public override MarbleGameSyncData ToProto()
     {
         return new MarbleGameSyncData

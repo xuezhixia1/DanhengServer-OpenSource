@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Message;
 
 public class PacketGetNpcStatusScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>GetNpcStatusScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketGetNpcStatusScRsp(PlayerInstance player) : base(CmdIds.GetNpcStatusScRsp)
     {
         var proto = new GetNpcStatusScRsp();

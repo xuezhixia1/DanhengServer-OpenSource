@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Music;
 
 public class PacketMusicRhythmUnlockTrackScNotify : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>MusicRhythmUnlockTrackScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketMusicRhythmUnlockTrackScNotify() : base(CmdIds.MusicRhythmUnlockTrackScNotify)
     {
         var proto = new MusicRhythmUnlockTrackScNotify();

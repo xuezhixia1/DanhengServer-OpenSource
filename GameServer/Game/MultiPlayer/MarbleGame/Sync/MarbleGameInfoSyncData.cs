@@ -10,6 +10,9 @@ public class MarbleGameInfoSyncData(
     MarbleGameRoomInstance room,
     List<MarbleGameSealSyncData> syncDatas) : MarbleGameBaseSyncData(type)
 {
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public override FightGameInfo ToProto()
     {
         return new FightGameInfo
@@ -42,6 +45,9 @@ public class MarbleGameInfoLaunchingSyncData(
     MarbleGameRoomInstance room,
     List<BaseMarbleGameSyncData> syncDatas) : MarbleGameBaseSyncData(type)
 {
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public override FightGameInfo ToProto()
     {
         return new FightGameInfo

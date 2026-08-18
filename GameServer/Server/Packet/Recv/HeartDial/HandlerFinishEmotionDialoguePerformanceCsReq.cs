@@ -8,6 +8,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.HeartDial;
 [Opcode(CmdIds.FinishEmotionDialoguePerformanceCsReq)]
 public class HandlerFinishEmotionDialoguePerformanceCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>FinishEmotionDialoguePerformanceCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = FinishEmotionDialoguePerformanceCsReq.Parser.ParseFrom(data);

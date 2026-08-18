@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.RogueCommon;
 
 public class PacketSelectRogueCommonDialogueOptionScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>SelectRogueCommonDialogueOptionScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketSelectRogueCommonDialogueOptionScRsp(RogueEventInstance rogueEvent) : base(
         CmdIds.SelectRogueCommonDialogueOptionScRsp)
     {
@@ -32,6 +35,9 @@ public class PacketSelectRogueCommonDialogueOptionScRsp : BasePacket
         SetData(proto);
     }
 
+    /// <summary>
+    /// 构造 <c>SelectRogueCommonDialogueOptionScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketSelectRogueCommonDialogueOptionScRsp() : base(CmdIds.SelectRogueCommonDialogueOptionScRsp)
     {
         var proto = new SelectRogueCommonDialogueOptionScRsp

@@ -15,12 +15,18 @@ public class RogueNpc(SceneInstance scene, GroupInfo group, NpcInfo npcInfo) : E
 
     public RogueEventInstance? RogueEvent { get; set; }
 
+    /// <summary>
+    /// 完成 <c>Dialogue</c>。
+    /// </summary>
     public async ValueTask FinishDialogue()
     {
         IsFinish = true;
         await Scene.Player.SendPacket(new PacketSceneGroupRefreshScNotify(Scene.Player, this));
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public override SceneEntityInfo ToProto()
     {
         var proto = base.ToProto();

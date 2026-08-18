@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Challenge;
 [Opcode(CmdIds.GetCurChallengeCsReq)]
 public class HandlerGetCurChallengeCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>GetCurChallengeCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         // Send packet first

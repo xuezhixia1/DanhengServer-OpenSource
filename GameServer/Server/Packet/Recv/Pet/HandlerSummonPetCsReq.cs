@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Pet;
 [Opcode(CmdIds.SummonPetCsReq)]
 public class HandlerSummonPetCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>SummonPetCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = SummonPetCsReq.Parser.ParseFrom(data);

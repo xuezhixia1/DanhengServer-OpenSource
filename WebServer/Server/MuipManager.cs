@@ -37,6 +37,9 @@ public static class MuipManager
     public static event ServerInformationDelegate? OnGetServerInformation;
     public static event GetPlayerStatusDelegate? OnGetPlayerStatus;
 
+    /// <summary>
+    /// 创建 <c>Session</c>。
+    /// </summary>
     public static CreateSessionResponse CreateSession(string keyType)
     {
         if (ConfigManager.Config.MuipServer.AdminKey == "")
@@ -65,6 +68,9 @@ public static class MuipManager
         return new CreateSessionResponse(0, "Created!", data);
     }
 
+    /// <summary>
+    /// 校验 <c>Admin</c> 的访问权限。
+    /// </summary>
     public static AuthAdminKeyResponse AuthAdmin(string sessionId, string key)
     {
         if (Sessions.TryGetValue(sessionId, out var value))
@@ -108,6 +114,9 @@ public static class MuipManager
         return new AuthAdminKeyResponse(4, "Session not found!", null);
     }
 
+    /// <summary>
+    /// 获取 <c>Session</c>。
+    /// </summary>
     public static MuipSession? GetSession(string sessionId)
     {
         if (Sessions.TryGetValue(sessionId, out var value))
@@ -125,6 +134,9 @@ public static class MuipManager
         return null;
     }
 
+    /// <summary>
+    /// 执行 <c>Command</c>。
+    /// </summary>
     public static ExecuteCommandResponse ExecuteCommand(string sessionId, string command, int targetUid)
     {
         if (Sessions.TryGetValue(sessionId, out var value))
@@ -174,6 +186,9 @@ public static class MuipManager
         return new ExecuteCommandResponse(2, "Session not found!");
     }
 
+    /// <summary>
+    /// 获取 <c>Information</c>。
+    /// </summary>
     public static ServerInformationResponse GetInformation(string sessionId)
     {
         if (Sessions.TryGetValue(sessionId, out var value))
@@ -229,6 +244,9 @@ public static class MuipManager
         return new ServerInformationResponse(2, "Session not found!");
     }
 
+    /// <summary>
+    /// 获取 <c>PlayerInformation</c>。
+    /// </summary>
     public static PlayerInformationResponse GetPlayerInformation(string sessionId, int uid)
     {
         if (Sessions.TryGetValue(sessionId, out var value))
@@ -326,6 +344,9 @@ public static class MuipManager
     }
 
 
+    /// <summary>
+    /// 将 XML 公钥转换为 PEM 格式。
+    /// </summary>
     public static string XMLToPEM_Pub(string xmlpubkey)
     {
         var rsa = new RSACryptoServiceProvider();
@@ -339,6 +360,9 @@ public static class MuipManager
     }
 
 
+    /// <summary>
+    /// 格式化并返回指定内容。
+    /// </summary>
     private static string Format(string key, bool type)
     {
         var result = string.Empty;
@@ -365,6 +389,9 @@ public static class MuipManager
         return result;
     }
 
+    /// <summary>
+    /// 获取 <c>TotalMemoryWindows</c>。
+    /// </summary>
     public static float GetTotalMemoryWindows()
     {
         if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
@@ -380,6 +407,9 @@ public static class MuipManager
         return 0;
     }
 
+    /// <summary>
+    /// 获取 <c>AvailableMemoryWindows</c>。
+    /// </summary>
     public static float GetAvailableMemoryWindows()
     {
         if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
@@ -391,6 +421,9 @@ public static class MuipManager
         return 0;
     }
 
+    /// <summary>
+    /// 获取 <c>TotalMemoryLinux</c>。
+    /// </summary>
     public static float GetTotalMemoryLinux()
     {
         var lines = File.ReadAllLines("/proc/meminfo");
@@ -400,6 +433,9 @@ public static class MuipManager
         return 0;
     }
 
+    /// <summary>
+    /// 获取 <c>AvailableMemoryLinux</c>。
+    /// </summary>
     public static float GetAvailableMemoryLinux()
     {
         var lines = File.ReadAllLines("/proc/meminfo");
@@ -409,6 +445,9 @@ public static class MuipManager
         return 0;
     }
 
+    /// <summary>
+    /// 获取 <c>CpuUsage</c>。
+    /// </summary>
     public static float GetCpuUsage()
     {
         if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
@@ -417,6 +456,9 @@ public static class MuipManager
         throw new NotSupportedException("Unsupported OS platform");
     }
 
+    /// <summary>
+    /// 获取 <c>CpuUsageLinux</c>。
+    /// </summary>
     private static float GetCpuUsageLinux()
     {
         var lines = File.ReadAllLines("/proc/stat");
@@ -429,6 +471,9 @@ public static class MuipManager
         return 100 * (1 - idleTime / totalTime);
     }
 
+    /// <summary>
+    /// 获取 <c>CpuUsageWindows</c>。
+    /// </summary>
     private static float GetCpuUsageWindows()
     {
         if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
@@ -440,6 +485,9 @@ public static class MuipManager
         return cpuCounter.NextValue();
     }
 
+    /// <summary>
+    /// 获取 <c>CpuDetails</c>。
+    /// </summary>
     public static (string ModelName, int Cores, float Frequency) GetCpuDetails()
     {
         if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
@@ -448,6 +496,9 @@ public static class MuipManager
         throw new NotSupportedException("Unsupported OS platform");
     }
 
+    /// <summary>
+    /// 获取 <c>CpuDetailsLinux</c>。
+    /// </summary>
     private static (string ModelName, int Cores, float Frequency) GetCpuDetailsLinux()
     {
         var lines = File.ReadAllLines("/proc/cpuinfo");
@@ -465,6 +516,9 @@ public static class MuipManager
         return (modelName, cores, frequency);
     }
 
+    /// <summary>
+    /// 获取 <c>CpuDetailsWindows</c>。
+    /// </summary>
     private static (string ModelName, int Cores, float Frequency) GetCpuDetailsWindows()
     {
         if (!RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
@@ -485,6 +539,9 @@ public static class MuipManager
         return (modelName, cores, frequency);
     }
 
+    /// <summary>
+    /// 获取 <c>SystemVersion</c>。
+    /// </summary>
     public static string GetSystemVersion()
     {
         if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
@@ -494,11 +551,17 @@ public static class MuipManager
         throw new PlatformNotSupportedException("This method only supports Windows and Linux.");
     }
 
+    /// <summary>
+    /// 获取 <c>WindowsVersion</c>。
+    /// </summary>
     private static string GetWindowsVersion()
     {
         return Environment.OSVersion.VersionString;
     }
 
+    /// <summary>
+    /// 获取 <c>LinuxVersion</c>。
+    /// </summary>
     private static string GetLinuxVersion()
     {
         var version = string.Empty;

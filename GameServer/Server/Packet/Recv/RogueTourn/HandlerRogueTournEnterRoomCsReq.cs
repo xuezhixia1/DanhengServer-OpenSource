@@ -9,6 +9,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.RogueTourn;
 [Opcode(CmdIds.RogueTournEnterRoomCsReq)]
 public class HandlerRogueTournEnterRoomCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>RogueTournEnterRoomCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = RogueTournEnterRoomCsReq.Parser.ParseFrom(data);

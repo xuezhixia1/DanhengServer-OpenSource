@@ -10,22 +10,34 @@ public class RogueBuffGroupExcel : BaseRogueBuffGroupExcel
     [JsonProperty("IDLBMIHBAPB")] public int GroupID { get; set; }
     [JsonProperty("GNGDPDOMDFH")] public List<int> BuffTagList { get; set; } = [];
 
+    /// <summary>
+    /// 获取当前资源的唯一标识。
+    /// </summary>
     public override int GetId()
     {
         return GroupID;
     }
 
+    /// <summary>
+    /// 在当前资源加载后登记或补充派生数据。
+    /// </summary>
     public override void Loaded()
     {
         GameData.RogueBuffGroupData.Add(GetId(), this);
         LoadBuff();
     }
 
+    /// <summary>
+    /// 在全部同类资源加载完成后执行收尾处理。
+    /// </summary>
     public override void AfterAllDone()
     {
         LoadBuff();
     }
 
+    /// <summary>
+    /// 加载 <c>Buff</c> 数据。
+    /// </summary>
     public void LoadBuff()
     {
         if (IsLoaded) return;

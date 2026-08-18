@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Shop;
 [Opcode(CmdIds.BuyGoodsCsReq)]
 public class HandlerBuyGoodsCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>BuyGoodsCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var player = connection.Player!;

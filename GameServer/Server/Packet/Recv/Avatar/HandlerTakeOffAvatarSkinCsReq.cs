@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Avatar;
 [Opcode(CmdIds.TakeOffAvatarSkinCsReq)]
 public class HandlerTakeOffAvatarSkinCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>TakeOffAvatarSkinCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = TakeOffAvatarSkinCsReq.Parser.ParseFrom(data);

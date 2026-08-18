@@ -8,6 +8,9 @@ namespace EggLink.DanhengServer.Command.Command.Cmd;
 [CommandInfo("mission", "Game.Command.Mission.Desc", "Game.Command.Mission.Usage", ["m"])]
 public class CommandMission : ICommand
 {
+    /// <summary>
+    /// 完成或跳过 <c>RunningMission</c>。
+    /// </summary>
     [CommandMethod("0 pass")]
     public async ValueTask PassRunningMission(CommandArg arg)
     {
@@ -23,6 +26,9 @@ public class CommandMission : ICommand
         await arg.SendMsg(I18NManager.Translate("Game.Command.Mission.AllRunningMissionsFinished", count.ToString()));
     }
 
+    /// <summary>
+    /// 完成 <c>RunningMission</c>。
+    /// </summary>
     [CommandMethod("0 finish")]
     public async ValueTask FinishRunningMission(CommandArg arg)
     {
@@ -49,6 +55,9 @@ public class CommandMission : ICommand
         await arg.SendMsg(I18NManager.Translate("Game.Command.Mission.MissionFinished", missionId.ToString()));
     }
 
+    /// <summary>
+    /// 列出 <c>RunningMission</c>。
+    /// </summary>
     [CommandMethod("0 running")]
     public async ValueTask ListRunningMission(CommandArg arg)
     {
@@ -97,6 +106,9 @@ public class CommandMission : ICommand
         await Task.CompletedTask;
     }
 
+    /// <summary>
+    /// 显示 <c>MissionList</c>。
+    /// </summary>
     public async ValueTask ShowMissionList(MissionManager mission, Dictionary<int, List<int>> missionMap,
         CommandArg arg)
     {
@@ -147,6 +159,9 @@ public class CommandMission : ICommand
         }
     }
 
+    /// <summary>
+    /// 重新接取 <c>Mission</c>。
+    /// </summary>
     [CommandMethod("0 reaccept")]
     public async ValueTask ReAcceptMission(CommandArg arg)
     {
@@ -173,6 +188,9 @@ public class CommandMission : ICommand
         await arg.SendMsg(I18NManager.Translate("Game.Command.Mission.MissionReAccepted", missionId.ToString()));
     }
 
+    /// <summary>
+    /// 完成 <c>MainMission</c>。
+    /// </summary>
     [CommandMethod("0 finishmain")]
     public async ValueTask FinishMainMission(CommandArg arg)
     {

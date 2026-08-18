@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.Command.Command.Cmd;
 [CommandInfo("windy", "Kinda windy today!", "/windy <lua>")]
 public class CommandWindy : ICommand
 {
+    /// <summary>
+    /// 读取指定 Lua 字节码并作为握手包发送给目标玩家。
+    /// </summary>
     [CommandDefault]
     public async ValueTask Windy(CommandArg arg)
     {

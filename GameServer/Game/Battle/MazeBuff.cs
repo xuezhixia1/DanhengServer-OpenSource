@@ -5,6 +5,9 @@ namespace EggLink.DanhengServer.GameServer.Game.Battle;
 
 public class MazeBuff(int buffID, int buffLevel, int owner)
 {
+    /// <summary>
+    /// 初始化 <c>MazeBuff</c> 实例。
+    /// </summary>
     public MazeBuff(SceneBuff buff) : this(buff.BuffId, buff.BuffLevel, 0)
     {
         Duration = buff.Duration;
@@ -21,11 +24,17 @@ public class MazeBuff(int buffID, int buffLevel, int owner)
     public int Duration { get; private set; } = -1;
     public Dictionary<string, float> DynamicValues { get; } = [];
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public BattleBuff ToProto(BattleInstance battle)
     {
         return ToProto(battle, WaveFlag ?? -1);
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public BattleBuff ToProto(BattleInstance instance, int waveFlag)
     {
         var buffInfo = new BattleBuff

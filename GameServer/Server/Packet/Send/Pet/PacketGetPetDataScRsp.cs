@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Pet;
 
 public class PacketGetPetDataScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>GetPetDataScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketGetPetDataScRsp(PlayerInstance player) : base(CmdIds.GetPetDataScRsp)
     {
         var proto = new GetPetDataScRsp

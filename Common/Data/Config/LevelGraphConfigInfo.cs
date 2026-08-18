@@ -7,6 +7,9 @@ public class LevelGraphConfigInfo
     public List<LevelInitSequeceConfigInfo> OnInitSequece { get; set; } = [];
     public List<LevelStartSequeceConfigInfo> OnStartSequece { get; set; } = [];
 
+    /// <summary>
+    /// 加载 <c>FromJsonObject</c> 数据。
+    /// </summary>
     public static LevelGraphConfigInfo LoadFromJsonObject(JObject obj)
     {
         LevelGraphConfigInfo info = new();

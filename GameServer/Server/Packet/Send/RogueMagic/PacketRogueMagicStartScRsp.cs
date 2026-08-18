@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.RogueMagic;
 
 public class PacketRogueMagicStartScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>RogueMagicStartScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketRogueMagicStartScRsp(Retcode retcode, RogueMagicInstance? instance) : base(CmdIds.RogueMagicStartScRsp)
     {
         var rsp = new RogueMagicStartScRsp

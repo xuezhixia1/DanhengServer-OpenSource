@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Item;
 
 public class PacketUseItemScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>UseItemScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketUseItemScRsp(Retcode retCode, uint itemId, uint count, List<ItemData>? returnItems) : base(
         CmdIds.UseItemScRsp)
     {

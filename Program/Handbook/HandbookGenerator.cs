@@ -10,6 +10,9 @@ namespace EggLink.DanhengServer.Program.Handbook;
 
 public static class HandbookGenerator
 {
+    /// <summary>
+    /// 生成 <c>All</c>。
+    /// </summary>
     public static void GenerateAll()
     {
         var config = ConfigManager.Config;
@@ -41,6 +44,9 @@ public static class HandbookGenerator
             .Info(I18NManager.Translate("Server.ServerInfo.GeneratedItem", I18NManager.Translate("Word.Handbook")));
     }
 
+    /// <summary>
+    /// 生成当前模块负责的输出数据。
+    /// </summary>
     public static void Generate(string lang)
     {
         var config = ConfigManager.Config;
@@ -150,6 +156,9 @@ public static class HandbookGenerator
         WriteToFile(lang, builder.ToString());
     }
 
+    /// <summary>
+    /// 生成 <c>Cmd</c>。
+    /// </summary>
     public static void GenerateCmd(StringBuilder builder, string lang)
     {
         foreach (var cmd in EntryPoint.CommandManager.CommandInfo)
@@ -160,6 +169,9 @@ public static class HandbookGenerator
         }
     }
 
+    /// <summary>
+    /// 生成 <c>Item</c>。
+    /// </summary>
     public static void GenerateItem(StringBuilder builder, Dictionary<BigInteger, string> map,
         Dictionary<BigInteger, string> fallback, bool setName)
     {
@@ -173,6 +185,9 @@ public static class HandbookGenerator
         }
     }
 
+    /// <summary>
+    /// 生成 <c>Avatar</c>。
+    /// </summary>
     public static void GenerateAvatar(StringBuilder builder, Dictionary<BigInteger, string> map,
         Dictionary<BigInteger, string> fallback, bool setName)
     {
@@ -186,6 +201,9 @@ public static class HandbookGenerator
         }
     }
 
+    /// <summary>
+    /// 生成 <c>MainMissionId</c>。
+    /// </summary>
     public static void GenerateMainMissionId(StringBuilder builder, Dictionary<BigInteger, string> map,
         Dictionary<BigInteger, string> fallback)
     {
@@ -197,6 +215,9 @@ public static class HandbookGenerator
         }
     }
 
+    /// <summary>
+    /// 生成 <c>SubMissionId</c>。
+    /// </summary>
     public static void GenerateSubMissionId(StringBuilder builder, Dictionary<BigInteger, string> map,
         Dictionary<BigInteger, string> fallback)
     {
@@ -208,6 +229,9 @@ public static class HandbookGenerator
         }
     }
 
+    /// <summary>
+    /// 生成 <c>StageId</c>。
+    /// </summary>
     public static void GenerateStageId(StringBuilder builder, Dictionary<BigInteger, string> map,
         Dictionary<BigInteger, string> fallback)
     {
@@ -219,6 +243,9 @@ public static class HandbookGenerator
         }
     }
 
+    /// <summary>
+    /// 生成 <c>RogueBuff</c>。
+    /// </summary>
     public static void GenerateRogueBuff(StringBuilder builder, Dictionary<BigInteger, string> map,
         Dictionary<BigInteger, string> fallback, bool setName)
     {
@@ -235,6 +262,9 @@ public static class HandbookGenerator
         }
     }
 
+    /// <summary>
+    /// 生成 <c>RogueMiracleDisplay</c>。
+    /// </summary>
     public static void GenerateRogueMiracleDisplay(StringBuilder builder, Dictionary<BigInteger, string> map,
         Dictionary<BigInteger, string> fallback, bool setName)
     {
@@ -251,6 +281,9 @@ public static class HandbookGenerator
         }
     }
 
+    /// <summary>
+    /// 生成 <c>CurrencyWarRole</c>。
+    /// </summary>
     public static void GenerateCurrencyWarRole(StringBuilder builder, Dictionary<BigInteger, string> map,
         Dictionary<BigInteger, string> fallback)
     {
@@ -264,6 +297,9 @@ public static class HandbookGenerator
         }
     }
 
+    /// <summary>
+    /// 生成 <c>CurrencyWarEquipment</c>。
+    /// </summary>
     public static void GenerateCurrencyWarEquipment(StringBuilder builder, Dictionary<BigInteger, string> map,
         Dictionary<BigInteger, string> fallback)
     {
@@ -277,6 +313,9 @@ public static class HandbookGenerator
         }
     }
 
+    /// <summary>
+    /// 生成 <c>CurrencyWarConsumable</c>。
+    /// </summary>
     public static void GenerateCurrencyWarConsumable(StringBuilder builder, Dictionary<BigInteger, string> map,
         Dictionary<BigInteger, string> fallback)
     {
@@ -290,6 +329,9 @@ public static class HandbookGenerator
         }
     }
 
+    /// <summary>
+    /// 生成 <c>CurrencyWarOrb</c>。
+    /// </summary>
     public static void GenerateCurrencyWarOrb(StringBuilder builder, Dictionary<BigInteger, string> map,
         Dictionary<BigInteger, string> fallback)
     {
@@ -301,6 +343,9 @@ public static class HandbookGenerator
         }
     }
 
+    /// <summary>
+    /// 获取 <c>NameFromTextMap</c>。
+    /// </summary>
     public static string GetNameFromTextMap(BigInteger key, Dictionary<BigInteger, string> map,
         Dictionary<BigInteger, string> fallback)
     {
@@ -309,12 +354,18 @@ public static class HandbookGenerator
         return $"[{key}]";
     }
 
+    /// <summary>
+    /// 写入 <c>ToFile</c>。
+    /// </summary>
     public static void WriteToFile(string lang, string content)
     {
         File.WriteAllText($"GM Handbook/GM Handbook {lang}.txt", content);
     }
 
 #if DEBUG
+    /// <summary>
+    /// 生成 <c>RogueDiceSurfaceDisplay</c>。
+    /// </summary>
     public static void GenerateRogueDiceSurfaceDisplay(StringBuilder builder, Dictionary<BigInteger, string> map,
         Dictionary<BigInteger, string> fallback)
     {
@@ -330,6 +381,9 @@ public static class HandbookGenerator
         }
     }
 
+    /// <summary>
+    /// 生成 <c>RogueDialogueDisplay</c>。
+    /// </summary>
     public static void GenerateRogueDialogueDisplay(StringBuilder builder, Dictionary<BigInteger, string> map,
         Dictionary<BigInteger, string> fallback)
     {

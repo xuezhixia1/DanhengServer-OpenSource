@@ -11,6 +11,9 @@ public class StoryLineEntityLoader(SceneInstance scene) : SceneEntityLoader(scen
 {
     public int DimensionId;
 
+    /// <summary>
+    /// 加载 <c>Entity</c> 数据。
+    /// </summary>
     public override async ValueTask LoadEntity()
     {
         if (Scene.IsLoaded) return;
@@ -41,6 +44,9 @@ public class StoryLineEntityLoader(SceneInstance scene) : SceneEntityLoader(scen
         Scene.IsLoaded = true;
     }
 
+    /// <summary>
+    /// 加载 <c>Group</c> 数据。
+    /// </summary>
     public override async ValueTask<List<BaseGameEntity>?> LoadGroup(GroupInfo info, bool forceLoad = false)
     {
         if (!LoadGroups.Contains(info.Id)) return null;

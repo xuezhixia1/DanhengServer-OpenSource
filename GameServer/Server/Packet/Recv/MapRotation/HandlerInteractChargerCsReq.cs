@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.MapRotation;
 [Opcode(CmdIds.InteractChargerCsReq)]
 public class HandlerInteractChargerCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>InteractChargerCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = InteractChargerCsReq.Parser.ParseFrom(data);

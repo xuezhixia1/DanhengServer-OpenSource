@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.ChessRogue;
 
 public class PacketEnhanceChessRogueBuffScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>EnhanceChessRogueBuffScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketEnhanceChessRogueBuffScRsp(ChessRogueInstance rogue, uint buffId) : base(
         CmdIds.EnhanceChessRogueBuffScRsp)
     {

@@ -8,6 +8,9 @@ namespace EggLink.DanhengServer.WebServer.Handler;
 
 public class UsernameLoginHandler
 {
+    /// <summary>
+    /// 执行当前处理器的核心处理流程。
+    /// </summary>
     public JsonResult Handle(string account, string password, bool isCrypto)
     {
         LoginResJson res = new();

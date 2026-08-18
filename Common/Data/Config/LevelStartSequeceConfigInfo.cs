@@ -9,6 +9,9 @@ public class LevelStartSequeceConfigInfo
     public bool IsLoop { get; set; }
     public int Order { get; set; }
 
+    /// <summary>
+    /// 加载 <c>FromJsonObject</c> 数据。
+    /// </summary>
     public static LevelStartSequeceConfigInfo LoadFromJsonObject(JObject obj)
     {
         LevelStartSequeceConfigInfo info = new();

@@ -17,6 +17,9 @@ public class MarbleGameSealInstance(int itemId, int sealId)
     public MarbleSealVector Rotation { get; set; } = new();
     public MarbleSealVector Velocity { get; set; } = new();
 
+    /// <summary>
+    /// 创建当前对象的独立副本。
+    /// </summary>
     public MarbleGameSealInstance Clone()
     {
         return new MarbleGameSealInstance(Id, SealId)

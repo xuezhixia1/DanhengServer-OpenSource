@@ -7,6 +7,9 @@ public class LevelInitSequeceConfigInfo
 {
     public List<TaskConfigInfo> TaskList { get; set; } = [];
 
+    /// <summary>
+    /// 加载 <c>FromJsonObject</c> 数据。
+    /// </summary>
     public static LevelInitSequeceConfigInfo LoadFromJsonObject(JObject obj)
     {
         LevelInitSequeceConfigInfo info = new();

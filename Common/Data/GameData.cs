@@ -457,11 +457,17 @@ public static class GameData
 
     #region Actions
 
+    /// <summary>
+    /// 获取 <c>FloorInfo</c>。
+    /// </summary>
     public static void GetFloorInfo(int planeId, int floorId, out FloorInfo outer)
     {
         FloorInfoData.TryGetValue("P" + planeId + "_F" + floorId, out outer!);
     }
 
+    /// <summary>
+    /// 获取 <c>FloorInfo</c>。
+    /// </summary>
     public static FloorInfo? GetFloorInfo(int floorId)
     {
         var entrance = MapEntranceData.FirstOrDefault(x => x.Value.FloorID == floorId);
@@ -471,6 +477,9 @@ public static class GameData
         return floorInfo;
     }
 
+    /// <summary>
+    /// 获取 <c>PlayerExpRequired</c>。
+    /// </summary>
     public static int GetPlayerExpRequired(int level)
     {
         var excel = PlayerLevelConfigData[level];
@@ -478,18 +487,27 @@ public static class GameData
         return excel != null && prevExcel != null ? excel.PlayerExp - prevExcel.PlayerExp : 0;
     }
 
+    /// <summary>
+    /// 获取 <c>AvatarExpRequired</c>。
+    /// </summary>
     public static int GetAvatarExpRequired(int group, int level)
     {
         ExpTypeData.TryGetValue(group * 100 + level, out var expType);
         return expType?.Exp ?? 0;
     }
 
+    /// <summary>
+    /// 获取 <c>EquipmentExpRequired</c>。
+    /// </summary>
     public static int GetEquipmentExpRequired(int group, int level)
     {
         EquipmentExpTypeData.TryGetValue(group * 100 + level, out var expType);
         return expType?.Exp ?? 0;
     }
 
+    /// <summary>
+    /// 获取 <c>MinPromotionForLevel</c>。
+    /// </summary>
     public static int GetMinPromotionForLevel(int level)
     {
         return Math.Max(Math.Min((int)((level - 11) / 10D), 6), 0);

@@ -19,6 +19,9 @@ public class EntitySummonUnit : BaseGameEntity
     public override int EntityId { get; set; }
     public override int GroupId { get; set; } = 0;
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public override SceneEntityInfo ToProto()
     {
         return new SceneEntityInfo

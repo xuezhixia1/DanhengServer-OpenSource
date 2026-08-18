@@ -18,6 +18,9 @@ public class DynamicFloat
     public bool IsDynamic { get; set; }
     public FixedValueInfo<int> FixedValue { get; set; } = new();
 
+    /// <summary>
+    /// 获取 <c>Value</c>。
+    /// </summary>
     public int GetValue()
     {
         return IsDynamic ? 0 : FixedValue.Value;

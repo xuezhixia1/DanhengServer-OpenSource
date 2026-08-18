@@ -10,6 +10,9 @@ namespace EggLink.DanhengServer.Command.Command.Cmd;
 [CommandInfo("avatar", "Game.Command.Avatar.Desc", "Game.Command.Avatar.Usage", ["av", "ava"])]
 public class CommandAvatar : ICommand
 {
+    /// <summary>
+    /// 设置 <c>Talent</c>。
+    /// </summary>
     [CommandMethod("talent")]
     public async ValueTask SetTalent(CommandArg arg)
     {
@@ -90,6 +93,9 @@ public class CommandAvatar : ICommand
             I18NManager.Translate("Word.Talent"), level.ToString()));
     }
 
+    /// <summary>
+    /// 获取 <c>Avatar</c>。
+    /// </summary>
     [CommandMethod("get")]
     public async ValueTask GetAvatar(CommandArg arg)
     {
@@ -113,6 +119,9 @@ public class CommandAvatar : ICommand
         await arg.SendMsg(I18NManager.Translate("Game.Command.Avatar.AvatarGet", excel.Name ?? id.ToString()));
     }
 
+    /// <summary>
+    /// 设置 <c>Rank</c>。
+    /// </summary>
     [CommandMethod("rank")]
     public async ValueTask SetRank(CommandArg arg)
     {
@@ -177,6 +186,9 @@ public class CommandAvatar : ICommand
         }
     }
 
+    /// <summary>
+    /// 设置 <c>Level</c>。
+    /// </summary>
     [CommandMethod("level")]
     public async ValueTask SetLevel(CommandArg arg)
     {
@@ -237,6 +249,9 @@ public class CommandAvatar : ICommand
         }
     }
 
+    /// <summary>
+    /// 设置 <c>Path</c>。
+    /// </summary>
     [CommandMethod("path")]
     public async ValueTask SetPath(CommandArg arg)
     {

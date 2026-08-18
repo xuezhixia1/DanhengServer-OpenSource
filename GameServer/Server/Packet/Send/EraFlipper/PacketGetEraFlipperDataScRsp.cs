@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.EraFlipper;
 
 public class PacketGetEraFlipperDataScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>GetEraFlipperDataScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketGetEraFlipperDataScRsp(PlayerInstance player) : base(CmdIds.GetEraFlipperDataScRsp)
     {
         var proto = new GetEraFlipperDataScRsp

@@ -10,6 +10,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Friend;
 
 public class PacketGetFriendBattleRecordDetailScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>GetFriendBattleRecordDetailScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketGetFriendBattleRecordDetailScRsp(FriendRecordData recordData, ChallengeData challengeData,
         AvatarData avatarData) : base(
         CmdIds.GetFriendBattleRecordDetailScRsp)
@@ -96,6 +99,9 @@ public class PacketGetFriendBattleRecordDetailScRsp : BasePacket
         SetData(proto);
     }
 
+    /// <summary>
+    /// 构造 <c>GetFriendBattleRecordDetailScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketGetFriendBattleRecordDetailScRsp(Retcode code) : base(CmdIds.GetFriendBattleRecordDetailScRsp)
     {
         var proto = new GetFriendBattleRecordDetailScRsp

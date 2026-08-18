@@ -11,6 +11,9 @@ public class RogueNPCConfigInfo
 
     public List<RogueNPCDialogueConfigInfo> DialogueList { get; set; } = [];
 
+    /// <summary>
+    /// 在当前资源加载后登记或补充派生数据。
+    /// </summary>
     public void Loaded()
     {
         if (DialogueList.Count == 0) return;

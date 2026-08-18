@@ -27,6 +27,9 @@ public class MailInfo
     public int TemplateID { get; set; }
     public MailAttachmentInfo Attachment { get; set; } = new();
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public ClientMail ToProto()
     {
         return new ClientMail
@@ -49,6 +52,9 @@ public class MailAttachmentInfo
 {
     public List<ItemData> Items { get; set; } = [];
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public ItemList ToProto()
     {
         return new ItemList

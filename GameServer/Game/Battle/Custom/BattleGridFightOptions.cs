@@ -24,6 +24,9 @@ public class BattleGridFightOptions(GridFightGameSectionInfo curSection, GridFig
     public GridFightGameSectionInfo CurSection { get; set; } = curSection;
     public PlayerInstance Player { get; set; } = player;
 
+    /// <summary>
+    /// 处理 <c>Proto</c>。
+    /// </summary>
     public void HandleProto(SceneBattleInfo proto, BattleInstance battle)
     {
         var avatars = RoleComponent.GetForegroundAvatarInfos();

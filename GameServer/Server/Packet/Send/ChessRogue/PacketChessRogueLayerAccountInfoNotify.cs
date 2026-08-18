@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.ChessRogue;
 
 public class PacketChessRogueLayerAccountInfoNotify : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>ChessRogueLayerAccountInfoNotify</c> 协议包并写入数据。
+    /// </summary>
     public PacketChessRogueLayerAccountInfoNotify(ChessRogueInstance rogue) : base(CmdIds
         .ChessRogueLayerAccountInfoNotify)
     {

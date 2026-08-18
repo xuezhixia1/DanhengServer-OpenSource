@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.RogueCommon;
 
 public class PacketSyncRogueCommonVirtualItemInfoScNotify : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>SyncRogueCommonVirtualItemInfoScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketSyncRogueCommonVirtualItemInfoScNotify(BaseRogueInstance instance) : base(
         CmdIds.SyncRogueCommonVirtualItemInfoScNotify)
     {

@@ -16,11 +16,17 @@ public class BaseRogueBuffExcel : ExcelResource
 
     public int RogueBuffTag { get; set; }
 
+    /// <summary>
+    /// 获取当前资源的唯一标识。
+    /// </summary>
     public override int GetId()
     {
         return MazeBuffID * 100 + MazeBuffLevel;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public RogueCommonBuff ToProto()
     {
         return new RogueCommonBuff

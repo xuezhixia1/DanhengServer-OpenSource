@@ -10,6 +10,9 @@ public static class PacketLogHelper
 {
     private static ConcurrentDictionary<ushort, ParseIMessage> CachedParsers { get; } = [];
 
+    /// <summary>
+    /// 转换 <c>PacketToJson</c>。
+    /// </summary>
     public static string ConvertPacketToJson(ushort opcode, byte[] payload)
     {
         var descriptor = GetParser(opcode);
@@ -21,6 +24,9 @@ public static class PacketLogHelper
         return asJson ?? throw new Exception();
     }
 
+    /// <summary>
+    /// 获取 <c>Parser</c>。
+    /// </summary>
     private static ParseIMessage? GetParser(ushort opcode)
     {
         if (CachedParsers.TryGetValue(opcode, out var parser)) return parser;

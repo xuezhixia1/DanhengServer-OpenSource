@@ -8,6 +8,9 @@ public class LoginResJson
 
     public class VerifyData
     {
+        /// <summary>
+        /// 初始化 <c>VerifyData</c> 实例。
+        /// </summary>
         public VerifyData(string accountUid, string email, string token)
         {
             account.uid = accountUid;

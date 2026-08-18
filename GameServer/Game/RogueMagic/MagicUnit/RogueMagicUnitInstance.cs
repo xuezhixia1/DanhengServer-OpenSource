@@ -8,6 +8,9 @@ public class RogueMagicUnitInstance(RogueMagicUnitExcel excel)
     public RogueMagicUnitExcel Excel { get; set; } = excel;
     public int UniqueId { get; set; }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public RogueMagicGameUnitInfo ToProto()
     {
         return new RogueMagicGameUnitInfo
@@ -17,6 +20,9 @@ public class RogueMagicUnitInstance(RogueMagicUnitExcel excel)
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>BasicInfo</c>。
+    /// </summary>
     public RogueMagicGameUnit ToBasicInfo()
     {
         return new RogueMagicGameUnit
@@ -26,6 +32,9 @@ public class RogueMagicUnitInstance(RogueMagicUnitExcel excel)
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>GetInfo</c>。
+    /// </summary>
     public RogueCommonActionResult ToGetInfo(RogueCommonActionResultSourceType source)
     {
         return new RogueCommonActionResult
@@ -38,6 +47,9 @@ public class RogueMagicUnitInstance(RogueMagicUnitExcel excel)
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>RemoveInfo</c>。
+    /// </summary>
     public RogueCommonActionResult ToRemoveInfo(RogueCommonActionResultSourceType source)
     {
         return new RogueCommonActionResult

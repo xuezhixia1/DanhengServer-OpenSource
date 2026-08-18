@@ -12,6 +12,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Activity;
 [Opcode(CmdIds.TakeTrialActivityRewardCsReq)]
 public class HandlerTakeTrialActivityRewardCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>TakeTrialActivityRewardCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = TakeTrialActivityRewardCsReq.Parser.ParseFrom(data);

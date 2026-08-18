@@ -9,6 +9,9 @@ namespace EggLink.DanhengServer.WebServer.Controllers;
 [Route("/")]
 public class ServerExchangeRoutes
 {
+    /// <summary>
+    /// 获取 <c>AccountInfo</c>。
+    /// </summary>
     [HttpGet("/get_account_info")]
     public async ValueTask<ContentResult> GetAccountInfo([FromQuery] string accountUid)
     {

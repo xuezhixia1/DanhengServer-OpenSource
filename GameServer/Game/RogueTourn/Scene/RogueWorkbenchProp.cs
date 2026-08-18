@@ -11,6 +11,9 @@ namespace EggLink.DanhengServer.GameServer.Game.RogueTourn.Scene;
 public class RogueWorkbenchProp(SceneInstance scene, MazePropExcel excel, GroupInfo group, PropInfo prop)
     : RogueProp(scene, excel, group, prop)
 {
+    /// <summary>
+    /// 初始化 <c>RogueWorkbenchProp</c> 实例。
+    /// </summary>
     public RogueWorkbenchProp(EntityProp prop) : this(prop.Scene, prop.Excel, prop.Group, prop.PropInfo)
     {
     }
@@ -18,6 +21,9 @@ public class RogueWorkbenchProp(SceneInstance scene, MazePropExcel excel, GroupI
     public int WorkbenchId { get; set; }
     public List<RogueWorkbenchFunc> WorkbenchFuncs { get; set; } = [];
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public override SceneEntityInfo ToProto()
     {
         var proto = base.ToProto();
@@ -65,6 +71,9 @@ public class RogueWorkbenchFunc(RogueTournWorkbenchFuncExcel excel)
         _ => 0
     };
 
+    /// <summary>
+    /// 将当前对象转换为 <c>IdInfo</c>。
+    /// </summary>
     public WorkbenchFuncIdInfo ToIdInfo()
     {
         return new WorkbenchFuncIdInfo
@@ -74,6 +83,9 @@ public class RogueWorkbenchFunc(RogueTournWorkbenchFuncExcel excel)
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public WorkbenchFuncInfo ToProto()
     {
         var proto = new WorkbenchFuncInfo();

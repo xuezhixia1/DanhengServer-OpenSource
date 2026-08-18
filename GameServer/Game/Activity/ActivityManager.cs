@@ -9,6 +9,9 @@ namespace EggLink.DanhengServer.GameServer.Game.Activity;
 
 public class ActivityManager : BasePlayerManager
 {
+    /// <summary>
+    /// 初始化 <c>ActivityManager</c> 实例。
+    /// </summary>
     public ActivityManager(PlayerInstance player) : base(player)
     {
         Data = DatabaseHelper.Instance!.GetInstanceOrCreateNew<ActivityData>(player.Uid);
@@ -28,6 +31,9 @@ public class ActivityManager : BasePlayerManager
 
     #endregion
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public List<ActivityScheduleData> ToProto()
     {
         var proto = new List<ActivityScheduleData>();

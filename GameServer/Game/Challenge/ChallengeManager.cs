@@ -27,6 +27,9 @@ public class ChallengeManager(PlayerInstance player) : BasePlayerManager(player)
 
     #region Management
 
+    /// <summary>
+    /// 启动 <c>Challenge</c>。
+    /// </summary>
     public async ValueTask StartChallenge(int challengeId, ChallengeStoryBuffInfo? storyBuffs,
         ChallengeBossBuffInfo? bossBuffs)
     {
@@ -175,6 +178,9 @@ public class ChallengeManager(PlayerInstance player) : BasePlayerManager(player)
         SaveInstance(instance);
     }
 
+    /// <summary>
+    /// 添加 <c>History</c>。
+    /// </summary>
     public void AddHistory(int challengeId, int stars, int score)
     {
         if (stars <= 0) return;
@@ -188,6 +194,9 @@ public class ChallengeManager(PlayerInstance player) : BasePlayerManager(player)
         info.Score = score;
     }
 
+    /// <summary>
+    /// 领取或取出 <c>Rewards</c>。
+    /// </summary>
     public async ValueTask<List<TakenChallengeRewardInfo>?> TakeRewards(int groupId)
     {
         // Get excels
@@ -266,17 +275,26 @@ public class ChallengeManager(PlayerInstance player) : BasePlayerManager(player)
         return rewardInfos;
     }
 
+    /// <summary>
+    /// 保存 <c>Instance</c> 数据。
+    /// </summary>
     public void SaveInstance(BaseChallengeInstance instance)
     {
         ChallengeData.ChallengeInstance = Convert.ToBase64String(instance.Data.ToByteArray());
     }
 
+    /// <summary>
+    /// 清空 <c>Instance</c>。
+    /// </summary>
     public void ClearInstance()
     {
         ChallengeData.ChallengeInstance = null;
         ChallengeInstance = null;
     }
 
+    /// <summary>
+    /// 复活 <c>Instance</c>。
+    /// </summary>
     public void ResurrectInstance()
     {
         if (ChallengeData.ChallengeInstance == null) return;
@@ -296,6 +314,9 @@ public class ChallengeManager(PlayerInstance player) : BasePlayerManager(player)
             ChallengeData.ChallengeInstance = null;
     }
 
+    /// <summary>
+    /// 保存 <c>BattleRecord</c> 数据。
+    /// </summary>
     public void SaveBattleRecord(BaseLegacyChallengeInstance inst)
     {
         switch (inst)

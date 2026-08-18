@@ -17,6 +17,9 @@ public class AvatarManager(PlayerInstance player) : BasePlayerManager(player)
 {
     public AvatarData AvatarData { get; } = DatabaseHelper.Instance!.GetInstanceOrCreateNew<AvatarData>(player.Uid);
 
+    /// <summary>
+    /// 添加 <c>Avatar</c>。
+    /// </summary>
     public async ValueTask<AvatarConfigExcel?> AddAvatar(int avatarId, bool sync = true, bool notify = true,
         bool isGacha = false)
     {
@@ -65,6 +68,9 @@ public class AvatarManager(PlayerInstance player) : BasePlayerManager(player)
         return avatarExcel;
     }
 
+    /// <summary>
+    /// 获取 <c>FormalAvatar</c>。
+    /// </summary>
     public FormalAvatarInfo? GetFormalAvatar(int avatarId)
     {
         GameData.MultiplePathAvatarConfigData.TryGetValue(avatarId, out var multiPathAvatar);
@@ -72,6 +78,9 @@ public class AvatarManager(PlayerInstance player) : BasePlayerManager(player)
                                                        (multiPathAvatar?.BaseAvatarID ?? avatarId));
     }
 
+    /// <summary>
+    /// 获取 <c>TrialAvatar</c>。
+    /// </summary>
     public SpecialAvatarInfo? GetTrialAvatar(int avatarId, bool refresh = false)
     {
         var avatar = AvatarData.TrialAvatars.Find(avatar => avatar.SpecialAvatarId == avatarId);
@@ -115,11 +124,17 @@ public class AvatarManager(PlayerInstance player) : BasePlayerManager(player)
         return avatar;
     }
 
+    /// <summary>
+    /// 获取 <c>Hero</c>。
+    /// </summary>
     public FormalAvatarInfo? GetHero()
     {
         return AvatarData.FormalAvatars.Find(avatar => avatar.BaseAvatarId == 8001);
     }
 
+    /// <summary>
+    /// 重铸 <c>Relic</c>。
+    /// </summary>
     public async ValueTask ReforgeRelic(int uniqueId)
     {
         var relic = Player.InventoryManager!.Data.RelicItems.FirstOrDefault(x => x.UniqueId == uniqueId);
@@ -143,6 +158,9 @@ public class AvatarManager(PlayerInstance player) : BasePlayerManager(player)
         await Player.SendPacket(new PacketPlayerSyncScNotify(relic));
     }
 
+    /// <summary>
+    /// 确认 <c>ReforgeRelic</c>。
+    /// </summary>
     public async ValueTask ConfirmReforgeRelic(int uniqueId, bool isCancel)
     {
         var relic = Player.InventoryManager!.Data.RelicItems.FirstOrDefault(x => x.UniqueId == uniqueId);
@@ -156,6 +174,9 @@ public class AvatarManager(PlayerInstance player) : BasePlayerManager(player)
         await Player.SendPacket(new PacketPlayerSyncScNotify(relic));
     }
 
+    /// <summary>
+    /// 获取 <c>RelicPlan</c>。
+    /// </summary>
     public List<RelicSmartWearPlan> GetRelicPlan(int avatarId)
     {
         var planList = new List<RelicSmartWearPlan>();
@@ -176,6 +197,9 @@ public class AvatarManager(PlayerInstance player) : BasePlayerManager(player)
         return planList;
     }
 
+    /// <summary>
+    /// 添加 <c>RelicPlan</c>。
+    /// </summary>
     public RelicSmartWearPlan AddRelicPlan(RelicSmartWearPlan plan)
     {
         var curUnique = Player.InventoryManager!.Data.RelicPlans.Keys;
@@ -191,6 +215,9 @@ public class AvatarManager(PlayerInstance player) : BasePlayerManager(player)
         return plan;
     }
 
+    /// <summary>
+    /// 更新 <c>RelicPlan</c>。
+    /// </summary>
     public void UpdateRelicPlan(RelicSmartWearPlan plan)
     {
         Player.InventoryManager!.Data.RelicPlans[(int)plan.UniqueId] = new RelicPlanData
@@ -201,6 +228,9 @@ public class AvatarManager(PlayerInstance player) : BasePlayerManager(player)
         };
     }
 
+    /// <summary>
+    /// 删除 <c>RelicPlan</c>。
+    /// </summary>
     public void DeleteRelicPlan(int uniqueId)
     {
         Player.InventoryManager!.Data.RelicPlans[uniqueId] = new RelicPlanData();

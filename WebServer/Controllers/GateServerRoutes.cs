@@ -8,6 +8,9 @@ namespace EggLink.DanhengServer.WebServer.Controllers;
 [Route("/")]
 public class GateServerRoutes
 {
+    /// <summary>
+    /// 查询 <c>Gateway</c>。
+    /// </summary>
     [HttpGet("/query_gateway")]
     public async ValueTask<ContentResult> QueryGateway([FromQuery] GateWayRequest req)
     {

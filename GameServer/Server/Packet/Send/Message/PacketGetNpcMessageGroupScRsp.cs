@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Message;
 
 public class PacketGetNpcMessageGroupScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>GetNpcMessageGroupScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketGetNpcMessageGroupScRsp(IEnumerable<uint> contactIdList, PlayerInstance instance) : base(
         CmdIds.GetNpcMessageGroupScRsp)
     {

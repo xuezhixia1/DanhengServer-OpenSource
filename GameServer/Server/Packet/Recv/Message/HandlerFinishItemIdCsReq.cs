@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Message;
 [Opcode(CmdIds.FinishItemIdCsReq)]
 public class HandlerFinishItemIdCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>FinishItemIdCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = FinishItemIdCsReq.Parser.ParseFrom(data);

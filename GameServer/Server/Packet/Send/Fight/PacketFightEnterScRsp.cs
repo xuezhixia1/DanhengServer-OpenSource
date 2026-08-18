@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Fight;
 
 public class PacketFightEnterScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>FightEnterScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketFightEnterScRsp(Retcode code) : base(CmdIds.FightEnterScRsp)
     {
         var proto = new FightEnterScRsp
@@ -16,6 +19,9 @@ public class PacketFightEnterScRsp : BasePacket
         SetData(proto);
     }
 
+    /// <summary>
+    /// 构造 <c>FightEnterScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketFightEnterScRsp(ulong keySeed) : base(CmdIds.FightEnterScRsp)
     {
         var proto = new FightEnterScRsp

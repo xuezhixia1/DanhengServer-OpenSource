@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.GridFight;
 
 public class PacketGridFightStartGamePlayScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>GridFightStartGamePlayScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketGridFightStartGamePlayScRsp(Retcode ret, GridFightInstance? inst) : base(CmdIds.GridFightStartGamePlayScRsp)
     {
         var rsp = new GridFightStartGamePlayScRsp

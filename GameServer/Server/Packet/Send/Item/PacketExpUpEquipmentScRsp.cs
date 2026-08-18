@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Item;
 
 public class PacketExpUpEquipmentScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>ExpUpEquipmentScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketExpUpEquipmentScRsp(List<ItemData> returnItem) : base(CmdIds.ExpUpEquipmentScRsp)
     {
         var proto = new ExpUpEquipmentScRsp();

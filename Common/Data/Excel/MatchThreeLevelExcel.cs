@@ -15,11 +15,17 @@ public class MatchThreeLevelExcel : ExcelResource
     public int PlayerBirdID { get; set; }
     public int RewardID { get; set; }
 
+    /// <summary>
+    /// 获取当前资源的唯一标识。
+    /// </summary>
     public override int GetId()
     {
         return LevelID * 10 + Mode;
     }
 
+    /// <summary>
+    /// 在当前资源加载后登记或补充派生数据。
+    /// </summary>
     public override void Loaded()
     {
         GameData.MatchThreeLevelData.TryAdd(LevelID * 10 + Mode, this);

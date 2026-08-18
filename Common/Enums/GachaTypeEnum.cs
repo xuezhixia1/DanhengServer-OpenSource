@@ -11,6 +11,9 @@ public enum GachaTypeEnum
 
 public static class GachaTypeEnumExtensions
 {
+    /// <summary>
+    /// 获取 <c>CostItemId</c>。
+    /// </summary>
     public static int GetCostItemId(this GachaTypeEnum type)
     {
         return type switch

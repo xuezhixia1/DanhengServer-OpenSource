@@ -5,6 +5,9 @@ namespace EggLink.DanhengServer.Command.Command.Cmd;
 [CommandInfo("relic", "Game.Command.Relic.Desc", "Game.Command.Relic.Usage")]
 public class CommandRelic : ICommand
 {
+    /// <summary>
+    /// 向目标发放 <c>Relic</c>。
+    /// </summary>
     [CommandDefault]
     public async ValueTask GiveRelic(CommandArg arg)
     {

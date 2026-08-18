@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Game.MultiPlayer.MarbleGame.Sync;
 public class MarbleGameFinishSyncData(MarbleGamePlayerInstance player, bool isWin)
     : MarbleGameBaseSyncData(MarbleNetWorkMsgEnum.GameFinish)
 {
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public override FightGameInfo ToProto()
     {
         return new FightGameInfo

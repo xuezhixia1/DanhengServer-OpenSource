@@ -9,6 +9,9 @@ public class RogueTitanBlessInstance
 
     public List<RogueTournTitanBlessExcel> EnhanceBlessList { get; } = [];
 
+    /// <summary>
+    /// 处理 <c>BattleStart</c> 事件。
+    /// </summary>
     public void OnBattleStart(BattleInstance inst)
     {
         foreach (var bless in BlessTypeExcel)

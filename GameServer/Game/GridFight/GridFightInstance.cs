@@ -19,6 +19,9 @@ public class GridFightInstance(PlayerInstance player, uint season, uint division
     public List<BaseGridFightComponent> Components { get; } = [];
     public PlayerInstance Player { get; } = player;
 
+    /// <summary>
+    /// 启动 <c>Battle</c>。
+    /// </summary>
     public BattleInstance? StartBattle()
     {
         var battle = Player.BattleManager!.StartGridFightBattle(this);
@@ -26,6 +29,9 @@ public class GridFightInstance(PlayerInstance player, uint season, uint division
         return battle;
     }
 
+    /// <summary>
+    /// 结束 <c>Battle</c>。
+    /// </summary>
     public async ValueTask EndBattle(BattleInstance battle, PVEBattleResultCsReq req)
     {
         if (battle.BattleEndStatus == BattleEndStatus.BattleEndQuit) return;
@@ -119,6 +125,9 @@ public class GridFightInstance(PlayerInstance player, uint season, uint division
         }
     }
 
+    /// <summary>
+    /// 初始化 <c>Components</c>。
+    /// </summary>
     public void InitializeComponents()
     {
         Components.Add(new GridFightBasicComponent(this));
@@ -137,11 +146,17 @@ public class GridFightInstance(PlayerInstance player, uint season, uint division
         _ = CreatePendingAction<GridFightReturnPreparationPendingAction>(sendPacket: false);
     }
 
+    /// <summary>
+    /// 获取 <c>Component</c>。
+    /// </summary>
     public T GetComponent<T>() where T : BaseGridFightComponent
     {
         return (T)Components.First(c => c is T);
     }
 
+    /// <summary>
+    /// 获取 <c>DivisionDifficulty</c>。
+    /// </summary>
     public uint GetDivisionDifficulty()
     {
         return GameData.GridFightDivisionStageData.TryGetValue(DivisionId, out var excel)
@@ -149,6 +164,9 @@ public class GridFightInstance(PlayerInstance player, uint season, uint division
             : 0;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public GridFightCurrentInfo ToProto()
     {
         return new GridFightCurrentInfo
@@ -163,6 +181,9 @@ public class GridFightInstance(PlayerInstance player, uint season, uint division
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>FinishInfo</c>。
+    /// </summary>
     public GridFightFinishInfo ToFinishInfo()
     {
         var roleComp = GetComponent<GridFightRoleComponent>();
@@ -195,11 +216,17 @@ public class GridFightInstance(PlayerInstance player, uint season, uint division
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>GameInfos</c>。
+    /// </summary>
     public List<GridFightGameInfo> ToGameInfos()
     {
         return (from c in Components select c.ToProto()).ToList();
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>GameDataInfo</c>。
+    /// </summary>
     public GridFightGameData ToGameDataInfo()
     {
         return new GridFightGameData();
@@ -210,6 +237,9 @@ public class GridFightInstance(PlayerInstance player, uint season, uint division
     public SortedDictionary<uint, BaseGridFightPendingAction> PendingActions { get; set; } = new();
     private uint _curQueuePos = 1;
 
+    /// <summary>
+    /// 获取 <c>CurAction</c>。
+    /// </summary>
     public BaseGridFightPendingAction GetCurAction()
     {
         if (PendingActions.Count > 0)
@@ -220,6 +250,9 @@ public class GridFightInstance(PlayerInstance player, uint season, uint division
         return new GridFightEmptyPendingAction(this);
     }
 
+    /// <summary>
+    /// 添加 <c>PendingAction</c>。
+    /// </summary>
     public uint AddPendingAction(BaseGridFightPendingAction action)
     {
         var pos = _curQueuePos++;
@@ -230,6 +263,9 @@ public class GridFightInstance(PlayerInstance player, uint season, uint division
         return pos;
     }
 
+    /// <summary>
+    /// 创建 <c>PendingAction</c>。
+    /// </summary>
     public async ValueTask<List<BaseGridFightSyncData>> CreatePendingAction<T>(GridFightSrc src = GridFightSrc.KGridFightSrcEnterNode, bool sendPacket = true, params object[] initializeParam) where T: BaseGridFightPendingAction
     {
         object[] paramList = [this, ..initializeParam];
@@ -248,6 +284,9 @@ public class GridFightInstance(PlayerInstance player, uint season, uint division
         return [res, new GridFightLockInfoSyncData(src, basicComp.Data.Clone())];
     }
 
+    /// <summary>
+    /// 处理 <c>ResultRequest</c>。
+    /// </summary>
     public async ValueTask HandleResultRequest(GridFightHandlePendingActionCsReq req)
     {
         var basicComp = GetComponent<GridFightBasicComponent>();
@@ -402,6 +441,9 @@ public class GridFightInstance(PlayerInstance player, uint season, uint division
         await Player.SendPacket(new PacketGridFightSyncUpdateResultScNotify(syncs));
     }
 
+    /// <summary>
+    /// 检查 <c>CurNodeFinish</c> 是否满足要求。
+    /// </summary>
     public async ValueTask<List<BaseGridFightSyncData>> CheckCurNodeFinish(GridFightSrc src)
     {
         var levelComp = GetComponent<GridFightLevelComponent>();

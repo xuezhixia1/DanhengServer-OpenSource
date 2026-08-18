@@ -13,6 +13,9 @@ public class TrialActivityEntityLoader(SceneInstance scene, PlayerInstance playe
 {
     public PlayerInstance Player = player;
 
+    /// <summary>
+    /// 加载 <c>Entity</c> 数据。
+    /// </summary>
     public override async ValueTask LoadEntity()
     {
         if (Scene.IsLoaded) return;
@@ -39,6 +42,9 @@ public class TrialActivityEntityLoader(SceneInstance scene, PlayerInstance playe
         Scene.IsLoaded = true;
     }
 
+    /// <summary>
+    /// 加载 <c>Monster</c> 数据。
+    /// </summary>
     public override async ValueTask<EntityMonster?> LoadMonster(MonsterInfo info, GroupInfo group,
         bool sendPacket = false)
     {
@@ -75,6 +81,9 @@ public class TrialActivityEntityLoader(SceneInstance scene, PlayerInstance playe
         return entity;
     }
 
+    /// <summary>
+    /// 加载 <c>Npc</c> 数据。
+    /// </summary>
     public override async ValueTask<EntityNpc?> LoadNpc(NpcInfo info, GroupInfo group, bool sendPacket = false)
     {
         await System.Threading.Tasks.Task.CompletedTask;

@@ -22,6 +22,9 @@ public class RogueTournRoomConfig
 
     public List<int> SubMonsterGroup { get; set; } = []; // combine with DefaultLoadGroup
 
+    /// <summary>
+    /// 创建当前对象的独立副本。
+    /// </summary>
     public RogueTournRoomConfig Clone(RogueTournRoomTypeEnum type)
     {
         return new RogueTournRoomConfig

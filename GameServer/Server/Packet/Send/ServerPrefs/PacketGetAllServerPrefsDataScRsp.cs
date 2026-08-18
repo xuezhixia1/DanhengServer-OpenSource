@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.ServerPrefs;
 
 public class PacketGetAllServerPrefsDataScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>GetAllServerPrefsDataScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketGetAllServerPrefsDataScRsp(List<ServerPrefsInfo> infos) : base(CmdIds.GetAllServerPrefsDataScRsp)
     {
         var proto = new GetAllServerPrefsDataScRsp();

@@ -22,17 +22,29 @@ namespace EggLink.DanhengServer.Util
 
         public static event Action<string>? OnConsoleExcuteCommand;
 
+        /// <summary>
+        /// 初始化 <c>Console</c>。
+        /// </summary>
         public static void InitConsole()
         {
             Console.Title = "Danheng Server";
         }
 
+        /// <summary>
+        /// 获取 <c>Width</c>。
+        /// </summary>
         public static int GetWidth(string str)
             => str.ToCharArray().Sum(EastAsianWidth.GetLength);
 
+        /// <summary>
+        /// 重绘控制台的当前输入内容。
+        /// </summary>
         public static void RedrawInput(List<char> input, bool hasPrefix = true)
             => RedrawInput(new string([.. input]), hasPrefix);
 
+        /// <summary>
+        /// 重绘控制台的当前输入内容。
+        /// </summary>
         public static void RedrawInput(string input, bool hasPrefix = true)
         {
             // check validity
@@ -55,6 +67,9 @@ namespace EggLink.DanhengServer.Util
         }
 
         // check validity and update
+        /// <summary>
+        /// 更新 <c>CommandValidity</c>。
+        /// </summary>
         private static void UpdateCommandValidity(string input)
         {
             IsCommandValid = CheckCommandValid(input);
@@ -62,6 +77,9 @@ namespace EggLink.DanhengServer.Util
 
         #region Handlers
 
+        /// <summary>
+        /// 处理 <c>Enter</c>。
+        /// </summary>
         public static void HandleEnter()
         {
             var input = new string([.. Input]);
@@ -84,6 +102,9 @@ namespace EggLink.DanhengServer.Util
             IsCommandValid = true;
         }
 
+        /// <summary>
+        /// 处理 <c>Backspace</c>。
+        /// </summary>
         public static void HandleBackspace()
         {
             if (CursorIndex <= 0) return;
@@ -107,6 +128,9 @@ namespace EggLink.DanhengServer.Util
             }
         }
 
+        /// <summary>
+        /// 处理 <c>UpArrow</c>。
+        /// </summary>
         public static void HandleUpArrow()
         {
             if (InputHistory.Count == 0) return;
@@ -122,6 +146,9 @@ namespace EggLink.DanhengServer.Util
             RedrawInput(Input);
         }
 
+        /// <summary>
+        /// 处理 <c>DownArrow</c>。
+        /// </summary>
         public static void HandleDownArrow()
         {
             if (HistoryIndex >= InputHistory.Count) return;
@@ -145,6 +172,9 @@ namespace EggLink.DanhengServer.Util
             RedrawInput(Input);
         }
 
+        /// <summary>
+        /// 处理 <c>LeftArrow</c>。
+        /// </summary>
         public static void HandleLeftArrow()
         {
             if (CursorIndex <= 0) return;
@@ -154,6 +184,9 @@ namespace EggLink.DanhengServer.Util
             Console.SetCursorPosition(left - GetWidth(Input[CursorIndex].ToString()), Console.CursorTop);
         }
 
+        /// <summary>
+        /// 处理 <c>RightArrow</c>。
+        /// </summary>
         public static void HandleRightArrow()
         {
             if (CursorIndex >= Input.Count) return;
@@ -163,6 +196,9 @@ namespace EggLink.DanhengServer.Util
             Console.SetCursorPosition(left + GetWidth(Input[CursorIndex - 1].ToString()), Console.CursorTop);
         }
 
+        /// <summary>
+        /// 处理 <c>Input</c>。
+        /// </summary>
         public static void HandleInput(ConsoleKeyInfo keyInfo)
         {
             if (char.IsControl(keyInfo.KeyChar)) return;
@@ -171,6 +207,9 @@ namespace EggLink.DanhengServer.Util
             HandleInput(keyInfo.KeyChar);
         }
 
+        /// <summary>
+        /// 处理 <c>Input</c>。
+        /// </summary>
         public static void HandleInput(char keyChar)
         {
             Input.Insert(CursorIndex, keyChar);
@@ -195,6 +234,9 @@ namespace EggLink.DanhengServer.Util
 
         #endregion
 
+        /// <summary>
+        /// 列出 <c>enConsole</c>。
+        /// </summary>
         public static string ListenConsole()
         {
             while (true)
@@ -230,6 +272,9 @@ namespace EggLink.DanhengServer.Util
             }
         }
 
+        /// <summary>
+        /// 检查 <c>CommandValid</c> 是否满足要求。
+        /// </summary>
         private static bool CheckCommandValid(string input)
         {
             if (string.IsNullOrEmpty(input))

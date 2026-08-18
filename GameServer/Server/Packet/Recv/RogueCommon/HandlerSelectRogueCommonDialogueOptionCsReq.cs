@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.RogueCommon;
 [Opcode(CmdIds.SelectRogueCommonDialogueOptionCsReq)]
 public class HandlerSelectRogueCommonDialogueOptionCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>SelectRogueCommonDialogueOptionCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = SelectRogueCommonDialogueOptionCsReq.Parser.ParseFrom(data);

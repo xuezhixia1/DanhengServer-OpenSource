@@ -5,6 +5,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.RollShop;
 
 public class PacketDoGachaInRollShopScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>DoGachaInRollShopScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketDoGachaInRollShopScRsp(uint RollShopId, ItemList reward, uint type) : base(
         CmdIds.DoGachaInRollShopScRsp)
     {

@@ -15,6 +15,9 @@ public class RogueBuffExcel : BaseRogueBuffExcel
 
     public bool IsAeonBuff => BattleEventBuffType != RogueBuffAeonTypeEnum.Normal;
 
+    /// <summary>
+    /// 在当前资源加载后登记或补充派生数据。
+    /// </summary>
     public override void Loaded()
     {
         GameData.RogueBuffData.Add(GetId(), this);

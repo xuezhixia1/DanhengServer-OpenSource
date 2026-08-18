@@ -19,6 +19,9 @@ public class RogueBuffSelectMenu(BaseRogueInstance rogue)
     public int TotalCount { get; set; } = 1;
     public List<BaseRogueBuffExcel> BuffPool { get; set; } = [];
 
+    /// <summary>
+    /// 随机抽取 <c>Buff</c>。
+    /// </summary>
     public void RollBuff(List<BaseRogueBuffExcel> buffs, int count = 3)
     {
         BuffPool.Clear();
@@ -48,6 +51,9 @@ public class RogueBuffSelectMenu(BaseRogueInstance rogue)
         Buffs = result;
     }
 
+    /// <summary>
+    /// 重新随机抽取 <c>Buff</c>。
+    /// </summary>
     public async ValueTask RerollBuff()
     {
         if (RollFreeCount > 0)
@@ -64,6 +70,9 @@ public class RogueBuffSelectMenu(BaseRogueInstance rogue)
         RollBuff(BuffPool.ToList());
     }
 
+    /// <summary>
+    /// 获取 <c>ActionInstance</c>。
+    /// </summary>
     public RogueActionInstance GetActionInstance()
     {
         rogue.CurActionQueuePosition += QueueAppend;
@@ -74,6 +83,9 @@ public class RogueBuffSelectMenu(BaseRogueInstance rogue)
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public RogueCommonBuffSelectInfo ToProto()
     {
         var info = new RogueCommonBuffSelectInfo
@@ -111,6 +123,9 @@ public class RogueBuffSelectMenu(BaseRogueInstance rogue)
         return info;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>ReforgeProto</c>。
+    /// </summary>
     public RogueCommonBuffReforgeSelectInfo ToReforgeProto()
     {
         return new RogueCommonBuffReforgeSelectInfo

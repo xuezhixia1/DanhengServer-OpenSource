@@ -10,6 +10,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Avatar;
 [Opcode(CmdIds.UnlockSkilltreeCsReq)]
 public class HandlerUnlockSkilltreeCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>UnlockSkilltreeCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = UnlockSkilltreeCsReq.Parser.ParseFrom(data);

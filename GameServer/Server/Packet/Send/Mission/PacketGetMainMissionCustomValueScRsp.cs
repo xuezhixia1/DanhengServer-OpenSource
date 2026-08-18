@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Mission;
 
 public class PacketGetMainMissionCustomValueScRsp : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>GetMainMissionCustomValueScRsp</c> 响应包并写入协议数据。
+    /// </summary>
     public PacketGetMainMissionCustomValueScRsp(GetMainMissionCustomValueCsReq req, PlayerInstance player) : base(
         CmdIds.GetMainMissionCustomValueScRsp)
     {

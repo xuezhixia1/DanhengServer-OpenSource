@@ -11,18 +11,30 @@ public abstract class BaseChallengeInstance(PlayerInstance player, ChallengeData
     public PlayerInstance Player { get; } = player;
     public ChallengeDataPb Data { get; } = data;
 
+    /// <summary>
+    /// 处理 <c>BattleStart</c> 事件。
+    /// </summary>
     public virtual void OnBattleStart(BattleInstance battle)
     {
         battle.OnBattleEnd += OnBattleEnd;
     }
 
+    /// <summary>
+    /// 处理 <c>BattleEnd</c> 事件。
+    /// </summary>
     public virtual async ValueTask OnBattleEnd(BattleInstance battle, PVEBattleResultCsReq req)
     {
         await ValueTask.CompletedTask;
     }
 
+    /// <summary>
+    /// 获取 <c>StageMonsters</c>。
+    /// </summary>
     public abstract Dictionary<int, List<ChallengeConfigExcel.ChallengeMonsterInfo>> GetStageMonsters();
 
+    /// <summary>
+    /// 处理 <c>Update</c> 事件。
+    /// </summary>
     public virtual void OnUpdate()
     {
     }

@@ -11,6 +11,9 @@ public class ServerPrefsData : BaseDatabaseDataHelper
 
     public double Version { get; set; } = 3.2;
 
+    /// <summary>
+    /// 设置 <c>Data</c>。
+    /// </summary>
     public void SetData(int prefsId, string b64Data)
     {
         ServerPrefsDict[prefsId] = new ServerPrefsInfo
@@ -26,6 +29,9 @@ public class ServerPrefsInfo
     public int ServerPrefsId { get; set; }
     public string Data { get; set; } = "";
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public ServerPrefs ToProto()
     {
         return new ServerPrefs

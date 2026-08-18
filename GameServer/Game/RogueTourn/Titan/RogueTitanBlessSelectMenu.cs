@@ -15,6 +15,9 @@ public class RogueTitanBlessSelectMenu(RogueTournInstance rogue)
     public int CurRerollCount { get; set; } = 0;
     public bool TypeSelect { get; set; }
 
+    /// <summary>
+    /// 随机抽取 <c>TitanBless</c>。
+    /// </summary>
     public void RollTitanBless(int count = 3, bool typeSelect = false)
     {
         var list = GameData.RogueTournTitanBlessData.Values.Where(x =>
@@ -64,6 +67,9 @@ public class RogueTitanBlessSelectMenu(RogueTournInstance rogue)
         Blesses = result;
     }
 
+    /// <summary>
+    /// 重新执行随机抽取。
+    /// </summary>
     public void Reroll()
     {
         if (CurRerollCount >= MaxRerollCount) return;
@@ -72,6 +78,9 @@ public class RogueTitanBlessSelectMenu(RogueTournInstance rogue)
         RollTitanBless(Blesses.Count, TypeSelect);
     }
 
+    /// <summary>
+    /// 获取 <c>ActionInstance</c>。
+    /// </summary>
     public RogueActionInstance GetActionInstance()
     {
         rogue.CurActionQueuePosition += QueueAppend;
@@ -82,6 +91,9 @@ public class RogueTitanBlessSelectMenu(RogueTournInstance rogue)
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public RogueTitanBlessSelectInfo ToProto()
     {
         return new RogueTitanBlessSelectInfo

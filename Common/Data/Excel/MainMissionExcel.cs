@@ -28,16 +28,25 @@ public class MainMissionExcel : ExcelResource
     [JsonIgnore] public MissionInfo MissionInfo { get; protected set; } = new();
     [JsonIgnore] public List<int> SubMissionIds { get; set; } = [];
 
+    /// <summary>
+    /// 获取当前资源的唯一标识。
+    /// </summary>
     public override int GetId()
     {
         return MainMissionID;
     }
 
+    /// <summary>
+    /// 在当前资源加载后登记或补充派生数据。
+    /// </summary>
     public override void Loaded()
     {
         GameData.MainMissionData[GetId()] = this;
     }
 
+    /// <summary>
+    /// 设置 <c>MissionInfo</c>。
+    /// </summary>
     public void SetMissionInfo(MissionInfo missionInfo)
     {
         MissionInfo = missionInfo;
@@ -54,6 +63,9 @@ public class MainMissionExcel : ExcelResource
             }
     }
 
+    /// <summary>
+    /// 判断是否为 <c>Equal</c>。
+    /// </summary>
     public bool IsEqual(MissionData data)
     {
         var result = TakeOperation == OperationEnum.And;
@@ -78,6 +90,9 @@ public class MissionParam
 
     public int Value { get; set; }
 
+    /// <summary>
+    /// 判断是否为 <c>Equal</c>。
+    /// </summary>
     public bool IsEqual(MissionData data)
     {
         switch (Type)

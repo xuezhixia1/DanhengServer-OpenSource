@@ -10,6 +10,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.GridFight;
 [Opcode(CmdIds.GridFightUpdateEquipTrackCsReq)]
 public class HandlerGridFightUpdateEquipTrackCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>GridFightUpdateEquipTrackCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = GridFightUpdateEquipTrackCsReq.Parser.ParseFrom(data);

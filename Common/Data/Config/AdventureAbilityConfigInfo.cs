@@ -11,6 +11,9 @@ public class AdventureAbilityConfigInfo
     public List<TaskConfigInfo> OnRemove { get; set; } = [];
     public List<TaskConfigInfo> OnStart { get; set; } = [];
 
+    /// <summary>
+    /// 加载 <c>FromJsonObject</c> 数据。
+    /// </summary>
     public static AdventureAbilityConfigInfo LoadFromJsonObject(JObject obj)
     {
         AdventureAbilityConfigInfo info = new();

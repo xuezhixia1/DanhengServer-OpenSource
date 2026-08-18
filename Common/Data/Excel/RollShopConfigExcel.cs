@@ -16,11 +16,17 @@ public class RollShopConfigExcel : ExcelResource
     public uint IntroduceID { get; set; }
     public HashName ShopName { get; set; } = new();
 
+    /// <summary>
+    /// 获取当前资源的唯一标识。
+    /// </summary>
     public override int GetId()
     {
         return RollShopID;
     }
 
+    /// <summary>
+    /// 在当前资源加载后登记或补充派生数据。
+    /// </summary>
     public override void Loaded()
     {
         GameData.RollShopConfigData.Add(GetId(), this);

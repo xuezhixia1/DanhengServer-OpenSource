@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Scene;
 [Opcode(CmdIds.ChangePropTimelineInfoCsReq)]
 public class HandlerChangePropTimelineInfoCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>ChangePropTimelineInfoCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = ChangePropTimelineInfoCsReq.Parser.ParseFrom(data);

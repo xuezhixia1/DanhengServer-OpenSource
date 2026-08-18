@@ -7,6 +7,9 @@ namespace EggLink.DanhengServer.GameServer.Game.RogueMagic.Scene;
 
 public class RogueMagicLevelInstance
 {
+    /// <summary>
+    /// 初始化 <c>RogueMagicLevelInstance</c> 实例。
+    /// </summary>
     public RogueMagicLevelInstance(int levelIndex, int layerId, int roomCount)
     {
         LevelIndex = levelIndex;
@@ -29,6 +32,9 @@ public class RogueMagicLevelInstance
 
     public int EntranceId { get; set; }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public RogueMagicLayerInfo ToProto(List<int>? updateRoomIndexList = null)
     {
         var proto = new RogueMagicLayerInfo

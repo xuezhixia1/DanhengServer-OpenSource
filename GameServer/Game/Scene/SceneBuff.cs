@@ -15,6 +15,9 @@ public class SceneBuff(int buffId, int buffLevel, int owner, int duration = -1)
 
     public int SummonUnitEntityId { get; set; } = 0;
 
+    /// <summary>
+    /// 判断是否为 <c>Expired</c>。
+    /// </summary>
     public bool IsExpired()
     {
         if (Duration < 0)
@@ -22,6 +25,9 @@ public class SceneBuff(int buffId, int buffLevel, int owner, int duration = -1)
         return Extensions.GetUnixMs() - CreatedTime >= Duration * 1000;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public BuffInfo ToProto()
     {
         var buffInfo = new BuffInfo

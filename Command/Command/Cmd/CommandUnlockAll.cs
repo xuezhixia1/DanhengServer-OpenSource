@@ -10,6 +10,9 @@ namespace EggLink.DanhengServer.Command.Command.Cmd;
 [CommandInfo("unlockall", "Game.Command.UnlockAll.Desc", "Game.Command.UnlockAll.Usage", ["ua"])]
 public class CommandUnlockAll : ICommand
 {
+    /// <summary>
+    /// 解锁 <c>AllMissions</c>。
+    /// </summary>
     [CommandMethod("0 mission")]
     public async ValueTask UnlockAllMissions(CommandArg arg)
     {
@@ -46,6 +49,9 @@ public class CommandUnlockAll : ICommand
         arg.Target!.Stop();
     }
 
+    /// <summary>
+    /// 解锁 <c>AllQuests</c>。
+    /// </summary>
     [CommandMethod("0 quest")]
     public async ValueTask UnlockAllQuests(CommandArg arg)
     {
@@ -67,6 +73,9 @@ public class CommandUnlockAll : ICommand
             I18NManager.Translate("Word.Quest")));
     }
 
+    /// <summary>
+    /// 解锁 <c>AllTutorial</c>。
+    /// </summary>
     [CommandMethod("0 tutorial")]
     public async ValueTask UnlockAllTutorial(CommandArg arg)
     {
@@ -90,6 +99,9 @@ public class CommandUnlockAll : ICommand
         arg.Target!.Stop();
     }
 
+    /// <summary>
+    /// 解锁 <c>AllRogue</c>。
+    /// </summary>
     [CommandMethod("0 rogue")]
     public async ValueTask UnlockAllRogue(CommandArg arg)
     {
@@ -121,6 +133,9 @@ public class CommandUnlockAll : ICommand
         arg.Target!.Stop();
     }
 
+    /// <summary>
+    /// 解锁 <c>AllChallenge</c>。
+    /// </summary>
     [CommandMethod("0 challenge")]
     public async ValueTask UnlockAllChallenge(CommandArg arg)
     {
@@ -146,6 +161,9 @@ public class CommandUnlockAll : ICommand
             I18NManager.Translate("Word.TypesOfChallenge")));
     }
 
+    /// <summary>
+    /// 解锁 <c>AllGrid</c>。
+    /// </summary>
     [CommandMethod("0 grid")]
     public async ValueTask UnlockAllGrid(CommandArg arg)
     {

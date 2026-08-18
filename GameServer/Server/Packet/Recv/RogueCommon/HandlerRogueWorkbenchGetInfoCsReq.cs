@@ -9,6 +9,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.RogueCommon;
 [Opcode(CmdIds.RogueWorkbenchGetInfoCsReq)]
 public class HandlerRogueWorkbenchGetInfoCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>RogueWorkbenchGetInfoCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = RogueWorkbenchGetInfoCsReq.Parser.ParseFrom(data);

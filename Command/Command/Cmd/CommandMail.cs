@@ -5,6 +5,9 @@ namespace EggLink.DanhengServer.Command.Command.Cmd;
 [CommandInfo("mail", "Game.Command.Mail.Desc", "Game.Command.Mail.Usage", permission: "egglink.manage")]
 public class CommandMail : ICommand
 {
+    /// <summary>
+    /// 向指定玩家发送邮件。
+    /// </summary>
     [CommandDefault]
     public async ValueTask Mail(CommandArg arg)
     {

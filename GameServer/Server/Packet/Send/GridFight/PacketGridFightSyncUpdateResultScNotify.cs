@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.GridFight;
 
 public class PacketGridFightSyncUpdateResultScNotify : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>GridFightSyncUpdateResultScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketGridFightSyncUpdateResultScNotify(List<BaseGridFightSyncData> data) : base(CmdIds.GridFightSyncUpdateResultScNotify)
     {
         var group = data.GroupBy(x => new { x.GroupId, x.Src });
@@ -26,6 +29,9 @@ public class PacketGridFightSyncUpdateResultScNotify : BasePacket
         SetData(proto);
     }
 
+    /// <summary>
+    /// 构造 <c>GridFightSyncUpdateResultScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketGridFightSyncUpdateResultScNotify( params BaseGridFightSyncData[] data) : this(data.ToList())
     {
     }

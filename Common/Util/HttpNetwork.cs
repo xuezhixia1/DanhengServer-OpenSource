@@ -2,6 +2,9 @@ namespace EggLink.DanhengServer.Util;
 
 public static class HttpNetwork
 {
+    /// <summary>
+    /// 发送 <c>GetRequest</c>。
+    /// </summary>
     public static async ValueTask<(int, string?)> SendGetRequest(string url, int timeout = 30)
     {
         try

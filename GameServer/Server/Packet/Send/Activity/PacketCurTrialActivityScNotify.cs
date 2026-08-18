@@ -5,6 +5,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.Activity;
 
 public class PacketCurTrialActivityScNotify : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>CurTrialActivityScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketCurTrialActivityScNotify(uint stageId, TrialActivityStatus status) : base(
         CmdIds.CurTrialActivityScNotify)
     {

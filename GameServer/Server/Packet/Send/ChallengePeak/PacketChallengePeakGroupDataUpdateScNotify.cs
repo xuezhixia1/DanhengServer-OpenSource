@@ -5,6 +5,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.ChallengePeak;
 
 public class PacketChallengePeakGroupDataUpdateScNotify : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>ChallengePeakGroupDataUpdateScNotify</c> 通知包并写入协议数据。
+    /// </summary>
     public PacketChallengePeakGroupDataUpdateScNotify(ChallengePeakLevelInfo info) : base(
         CmdIds.ChallengePeakGroupDataUpdateScNotify)
     {

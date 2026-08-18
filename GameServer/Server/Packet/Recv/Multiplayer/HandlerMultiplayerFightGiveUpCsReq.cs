@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Multiplayer;
 [Opcode(CmdIds.MultiplayerFightGiveUpCsReq)]
 public class HandlerMultiplayerFightGiveUpCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>MultiplayerFightGiveUpCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var req = MultiplayerFightGiveUpCsReq.Parser.ParseFrom(data);

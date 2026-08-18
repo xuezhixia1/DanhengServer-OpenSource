@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Recv.Rogue;
 [Opcode(CmdIds.LeaveRogueCsReq)]
 public class HandlerLeaveRogueCsReq : Handler
 {
+    /// <summary>
+    /// 处理 <c>LeaveRogueCsReq</c> 请求。
+    /// </summary>
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
         var player = connection.Player!;

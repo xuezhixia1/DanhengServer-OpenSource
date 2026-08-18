@@ -6,6 +6,9 @@ namespace EggLink.DanhengServer.GameServer.Server.Packet.Send.ChessRogue;
 
 public class PacketChessRogueCellUpdateNotify : BasePacket
 {
+    /// <summary>
+    /// 构造 <c>ChessRogueCellUpdateNotify</c> 协议包并写入数据。
+    /// </summary>
     public PacketChessRogueCellUpdateNotify(ChessRogueCellInstance cell, int boardId,
         RogueModifierSourceType source = RogueModifierSourceType.RogueModifierSourceNone,
         ChessRogueCellUpdateReason reason = ChessRogueCellUpdateReason.None) : base(
@@ -24,6 +27,9 @@ public class PacketChessRogueCellUpdateNotify : BasePacket
     }
 
 
+    /// <summary>
+    /// 构造 <c>ChessRogueCellUpdateNotify</c> 协议包并写入数据。
+    /// </summary>
     public PacketChessRogueCellUpdateNotify(List<ChessRogueCellInstance> cells, int boardId,
         RogueModifierSourceType source = RogueModifierSourceType.RogueModifierSourceNone,
         ChessRogueCellUpdateReason reason = ChessRogueCellUpdateReason.None) : base(

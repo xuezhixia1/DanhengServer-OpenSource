@@ -22,6 +22,9 @@ public class Ball(
     public int Hp { get; set; } = hp;
     public int Atk { get; set; } = atk;
 
+    /// <summary>
+    /// 获取 <c>Snapshot</c>。
+    /// </summary>
     public BallSnapshot GetSnapshot()
     {
         return new BallSnapshot

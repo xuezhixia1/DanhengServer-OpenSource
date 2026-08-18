@@ -29,6 +29,9 @@ public class MissionData : BaseDatabaseDataHelper
 
     public int TrackingMainMissionId { get; set; }
 
+    /// <summary>
+    /// 获取 <c>MainMissionStatus</c>。
+    /// </summary>
     public MissionPhaseEnum GetMainMissionStatus(int missionId)
     {
         if (FinishedMainMissionIds.Contains(missionId)) return MissionPhaseEnum.Finish;
@@ -36,6 +39,9 @@ public class MissionData : BaseDatabaseDataHelper
         return MissionPhaseEnum.None;
     }
 
+    /// <summary>
+    /// 获取 <c>SubMissionStatus</c>。
+    /// </summary>
     public MissionPhaseEnum GetSubMissionStatus(int missionId)
     {
         if (FinishedSubMissionIds.Contains(missionId)) return MissionPhaseEnum.Finish;
@@ -43,6 +49,9 @@ public class MissionData : BaseDatabaseDataHelper
         return MissionPhaseEnum.None;
     }
 
+    /// <summary>
+    /// 设置 <c>MainMissionStatus</c>。
+    /// </summary>
     public void SetMainMissionStatus(int missionId, MissionPhaseEnum phase)
     {
         if (phase == MissionPhaseEnum.Finish)
@@ -62,6 +71,9 @@ public class MissionData : BaseDatabaseDataHelper
         }
     }
 
+    /// <summary>
+    /// 设置 <c>SubMissionStatus</c>。
+    /// </summary>
     public void SetSubMissionStatus(int missionId, MissionPhaseEnum phase)
     {
         if (phase == MissionPhaseEnum.Finish)
@@ -81,6 +93,9 @@ public class MissionData : BaseDatabaseDataHelper
         }
     }
 
+    /// <summary>
+    /// 移动到或迁移 <c>FromOld</c>。
+    /// </summary>
     public void MoveFromOld()
     {
         foreach (var main in MissionInfo)

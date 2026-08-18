@@ -16,6 +16,9 @@ public class GridFightRoleComponent(GridFightInstance inst) : BaseGridFightCompo
 
     #region Role
 
+    /// <summary>
+    /// 获取 <c>EmptyPos</c>。
+    /// </summary>
     public uint GetEmptyPos()
     {
         var usedPos = Data.Roles.Select(x => x.Pos).Concat(Data.Forges.Select(x => x.Pos))
@@ -32,6 +35,9 @@ public class GridFightRoleComponent(GridFightInstance inst) : BaseGridFightCompo
         return pos;
     }
 
+    /// <summary>
+    /// 添加 <c>Avatar</c>。
+    /// </summary>
     public async ValueTask<List<BaseGridFightSyncData>> AddAvatar(uint roleId, uint tier = 1, bool sendPacket = true,
         bool checkMerge = true, GridFightSrc src = GridFightSrc.KGridFightSrcBuyGoods, uint syncGroup = 0, uint targetPos = 0, List<uint>? equipments = null, params uint[] param)
     {
@@ -91,6 +97,9 @@ public class GridFightRoleComponent(GridFightInstance inst) : BaseGridFightCompo
         return syncs;
     }
 
+    /// <summary>
+    /// 检查 <c>IfMergeRole</c> 是否满足要求。
+    /// </summary>
     public async ValueTask<List<BaseGridFightSyncData>> CheckIfMergeRole(bool sendPacket = false)
     {
         var itemsComp = Inst.GetComponent<GridFightItemsComponent>();
@@ -163,6 +172,9 @@ public class GridFightRoleComponent(GridFightInstance inst) : BaseGridFightCompo
         return syncs;
     }
 
+    /// <summary>
+    /// 出售 <c>Avatar</c>。
+    /// </summary>
     public async ValueTask<List<BaseGridFightSyncData>> SellAvatar(uint uniqueId, bool sendPacket = true)
     {
         var itemsComp = Inst.GetComponent<GridFightItemsComponent>();
@@ -205,6 +217,9 @@ public class GridFightRoleComponent(GridFightInstance inst) : BaseGridFightCompo
         return syncs;
     }
 
+    /// <summary>
+    /// 为目标装备 <c>Role</c>。
+    /// </summary>
     public async ValueTask<List<BaseGridFightSyncData>> DressRole(uint uniqueId, uint equipmentUniqueId,
         GridFightSrc src = GridFightSrc.KGridFightSrcDressEquip,
         bool sendPacket = true, params uint[] param)
@@ -240,6 +255,9 @@ public class GridFightRoleComponent(GridFightInstance inst) : BaseGridFightCompo
         return res;
     }
 
+    /// <summary>
+    /// 获取 <c>ForegroundAvatarInfos</c>。
+    /// </summary>
     public List<BaseAvatarInfo> GetForegroundAvatarInfos()
     {
         var foreground = Data.Roles.Where(x => x.Pos <= 4).OrderBy(x => x.Pos).ToList();
@@ -267,6 +285,9 @@ public class GridFightRoleComponent(GridFightInstance inst) : BaseGridFightCompo
         return res;
     }
 
+    /// <summary>
+    /// 获取 <c>BackgroundAvatarInfos</c>。
+    /// </summary>
     public List<BaseAvatarInfo> GetBackgroundAvatarInfos(uint maxAvatarNum)
     {
         var foreground = Data.Roles.Where(x => x.Pos <= maxAvatarNum && x.Pos > 4).OrderBy(x => x.Pos).ToList();
@@ -298,6 +319,9 @@ public class GridFightRoleComponent(GridFightInstance inst) : BaseGridFightCompo
 
     #region Forge
 
+    /// <summary>
+    /// 添加 <c>ForgeItem</c>。
+    /// </summary>
     public async ValueTask<List<BaseGridFightSyncData>> AddForgeItem(uint forgeItemId, bool sendPacket = true,
         GridFightSrc src = GridFightSrc.KGridFightSrcNone, uint syncGroup = 0, uint targetPos = 0, params uint[] param)
     {
@@ -386,6 +410,9 @@ public class GridFightRoleComponent(GridFightInstance inst) : BaseGridFightCompo
         return syncs;
     }
 
+    /// <summary>
+    /// 使用 <c>ForgeItem</c>。
+    /// </summary>
     public async ValueTask<List<BaseGridFightSyncData>> UseForgeItem(uint uniqueId, uint targetIndex)
     {
         var forge = Data.Forges.FirstOrDefault(x => x.UniqueId == uniqueId);
@@ -427,16 +454,25 @@ public class GridFightRoleComponent(GridFightInstance inst) : BaseGridFightCompo
 
     #region Metadata
 
+    /// <summary>
+    /// 判断是否包含 <c>AnyEmptyPos</c>。
+    /// </summary>
     public bool HasAnyEmptyPos()
     {
         return Data.Roles.Where(x => x.Pos > PrepareAreaPos).ToList().Count < 9;
     }
 
+    /// <summary>
+    /// 获取 <c>EmptyPosCount</c>。
+    /// </summary>
     public uint GetEmptyPosCount()
     {
         return (uint)(9 - Data.Roles.Where(x => x.Pos > PrepareAreaPos).ToList().Count);
     }
 
+    /// <summary>
+    /// 更新 <c>Pos</c>。
+    /// </summary>
     public async ValueTask<Retcode> UpdatePos(List<GridFightPosInfo> posList)
     {
         foreach (var pos in posList.Where(x => x.Pos <= PrepareAreaPos))
@@ -488,6 +524,9 @@ public class GridFightRoleComponent(GridFightInstance inst) : BaseGridFightCompo
 
     #endregion
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public override GridFightGameInfo ToProto()
     {
         return new GridFightGameInfo
@@ -504,6 +543,9 @@ public class GridFightRoleComponent(GridFightInstance inst) : BaseGridFightCompo
 
 public static class GridFightRoleInfoPbExtensions
 {
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public static GridGameRoleInfo ToProto(this GridFightRoleInfoPb info)
     {
         return new GridGameRoleInfo
@@ -517,6 +559,9 @@ public static class GridFightRoleInfoPbExtensions
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public static GridGameNpcInfo ToProto(this GridFightNpcInfoPb info)
     {
         return new GridGameNpcInfo
@@ -528,6 +573,9 @@ public static class GridFightRoleInfoPbExtensions
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public static GridGameForgeItemInfo ToProto(this GridFightForgeInfoPb info)
     {
         return new GridGameForgeItemInfo
@@ -539,6 +587,9 @@ public static class GridFightRoleInfoPbExtensions
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>Proto</c>。
+    /// </summary>
     public static GridFightForgeGoodsInfo ToProto(this GridFightForgeGoodsInfoPb info)
     {
         var proto = new GridFightForgeGoodsInfo();
@@ -562,6 +613,9 @@ public static class GridFightRoleInfoPbExtensions
         return proto;
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>BattleInfo</c>。
+    /// </summary>
     public static BattleGridFightRoleInfo ToBattleInfo(this GridFightRoleInfoPb info, GridFightItemsInfoPb item)
     {
         return new BattleGridFightRoleInfo
@@ -579,6 +633,9 @@ public static class GridFightRoleInfoPbExtensions
         };
     }
 
+    /// <summary>
+    /// 将当前对象转换为 <c>BattleInfo</c>。
+    /// </summary>
     public static BattleGridFightNpcInfo ToBattleInfo(this GridFightNpcInfoPb info, GridFightItemsInfoPb item)
     {
         return new BattleGridFightNpcInfo
