@@ -17,29 +17,53 @@ public class AccountData : BaseDatabaseDataHelper
 
     public static AccountData? GetAccountByUserName(string username)
     {
-        AccountData? result = null;
-        DatabaseHelper.GetAllInstance<AccountData>()?.ForEach(account =>
-        {
-            if (account.Username == username) result = account;
-        });
-        return result;
+        if (string.IsNullOrWhiteSpace(username)) return null;
+
+        foreach (var instances in DatabaseHelper.UidInstanceMap.Values)
+        foreach (var inst in instances)
+            if (inst is AccountData account &&
+                string.Equals(account.Username, username, StringComparison.Ordinal))
+                return account;
+
+        return null;
     }
 
     public static AccountData? GetAccountByUid(int uid)
     {
-        var result = DatabaseHelper.Instance?.GetInstance<AccountData>(uid);
-        return result;
+        return DatabaseHelper.Instance?.GetInstance<AccountData>(uid);
     }
 
     public string GenerateDispatchToken()
     {
         DispatchToken = Crypto.CreateSessionKey(Uid.ToString());
+        PersistTokens();
         return DispatchToken;
     }
 
     public string GenerateComboToken()
     {
         ComboToken = Crypto.CreateSessionKey(Uid.ToString());
+        PersistTokens();
         return ComboToken;
+    }
+
+    public bool MatchesDispatchToken(string? token)
+    {
+        return !string.IsNullOrEmpty(token) &&
+               !string.IsNullOrEmpty(DispatchToken) &&
+               string.Equals(DispatchToken, token, StringComparison.Ordinal);
+    }
+
+    public bool MatchesComboToken(string? token)
+    {
+        return !string.IsNullOrEmpty(token) &&
+               !string.IsNullOrEmpty(ComboToken) &&
+               string.Equals(ComboToken, token, StringComparison.Ordinal);
+    }
+
+    private void PersistTokens()
+    {
+        DatabaseHelper.ToSaveUidList.SafeAdd(Uid);
+        DatabaseHelper.SaveDatabaseType(this);
     }
 }

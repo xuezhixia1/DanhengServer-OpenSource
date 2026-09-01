@@ -9,8 +9,10 @@ public class HandlerPlayerLoginCsReq : Handler
 {
     public override async Task OnHandle(Connection connection, byte[] header, byte[] data)
     {
+        if (connection.Player == null) return;
+
         connection.State = SessionStateEnum.ACTIVE;
-        await connection.Player!.OnLogin();
+        await connection.Player.OnLogin();
         await connection.SendPacket(new PacketPlayerLoginScRsp(connection));
         await connection.SendPacket(new PacketContentPackageSyncDataScNotify());
     }

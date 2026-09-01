@@ -9,9 +9,9 @@ public class TokenLoginHandler
 {
     public JsonResult Handle(string uid, string token)
     {
-        var account = AccountData.GetAccountByUid(int.Parse(uid));
+        var account = AccountHelper.GetAccountIfDispatchTokenValid(uid, token);
         var res = new LoginResJson();
-        if (account == null || !account?.DispatchToken?.Equals(token) == true)
+        if (account == null)
         {
             res.retcode = -201;
             res.message = "Game account cache information error";
@@ -19,7 +19,8 @@ public class TokenLoginHandler
         else
         {
             res.message = "OK";
-            res.data = new VerifyData(account!.Uid.ToString(), account.Username + "@egglink.me", token);
+            res.data = new VerifyData(account.Uid.ToString(), account.Username + "@egglink.me",
+                account.DispatchToken!);
         }
 
         return new JsonResult(res);

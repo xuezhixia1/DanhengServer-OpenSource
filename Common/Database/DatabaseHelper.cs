@@ -299,8 +299,10 @@ public class DatabaseHelper
     public static void SaveInstance<T>(T instance) where T : class, new()
     {
         sqlSugarScope?.Insertable(instance).ExecuteCommand();
-        UidInstanceMap[(instance as BaseDatabaseDataHelper)!.Uid]
-            .Add((instance as BaseDatabaseDataHelper)!); // add to the map
+        var helper = (instance as BaseDatabaseDataHelper)!;
+        var list = UidInstanceMap.GetOrAdd(helper.Uid, _ => []);
+        if (!list.Contains(helper))
+            list.Add(helper);
     }
 
     public void CalcSaveDatabase() // per 5 min

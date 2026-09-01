@@ -9,16 +9,21 @@ public class ComboTokenGranterHandler
 {
     public JsonResult Handle(int app_id, int channel_id, string data, string device, string sign)
     {
-        var tokenData = JsonConvert.DeserializeObject<LoginTokenData>(data);
+        _ = app_id;
+        _ = channel_id;
+        _ = device;
+        _ = sign;
+
         var res = new ComboTokenResJson();
-        if (tokenData == null)
+        var tokenData = JsonConvert.DeserializeObject<LoginTokenData>(data);
+        if (tokenData == null || string.IsNullOrEmpty(tokenData.uid) || string.IsNullOrEmpty(tokenData.token))
         {
             res.retcode = -202;
             res.message = "Invalid login data";
             return new JsonResult(res);
         }
 
-        var account = AccountData.GetAccountByUid(int.Parse(tokenData.uid!));
+        var account = AccountHelper.GetAccountIfDispatchTokenValid(tokenData.uid, tokenData.token);
         if (account == null)
         {
             res.retcode = -201;

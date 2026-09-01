@@ -1,5 +1,4 @@
-﻿using EggLink.DanhengServer.Database;
-using EggLink.DanhengServer.Database.Account;
+﻿using EggLink.DanhengServer.Database.Account;
 using EggLink.DanhengServer.Util;
 using Microsoft.AspNetCore.Mvc;
 
@@ -10,7 +9,7 @@ namespace EggLink.DanhengServer.WebServer.Controllers;
 public class ServerExchangeRoutes
 {
     [HttpGet("/get_account_info")]
-    public async ValueTask<ContentResult> GetAccountInfo([FromQuery] string accountUid)
+    public async ValueTask<ContentResult> GetAccountInfo([FromQuery] string accountUid, [FromQuery] string? token)
     {
         if (!ConfigManager.Config.ServerOption.ServerConfig.RunDispatch)
             return new ContentResult
@@ -18,17 +17,20 @@ public class ServerExchangeRoutes
                 StatusCode = 404
             };
 
-        if (string.IsNullOrEmpty(accountUid) || !int.TryParse(accountUid, out var uid))
+        if (!AccountHelper.TryParseUid(accountUid, out var uid))
             return new ContentResult
             {
                 StatusCode = 400
             };
 
-        var account = DatabaseHelper.Instance?.GetInstance<AccountData>(uid);
+        var account = string.IsNullOrEmpty(token)
+            ? AccountData.GetAccountByUid(uid)
+            : AccountHelper.GetAccountIfComboTokenValid(accountUid, token);
+
         if (account == null)
             return new ContentResult
             {
-                StatusCode = 404,
+                StatusCode = string.IsNullOrEmpty(token) ? 404 : 401,
                 Content = "Account not found"
             };
 
